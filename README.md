@@ -59,4 +59,6 @@ python3 run_benchmarks.py --algorithm bubble-sort --langs asm c rust go --sizes 
 
 ## Interactive Visualization
 
-Open `visualizations/bubble_sort_benchmark.html` in a browser to explore the results interactively (log/linear/zoom scales, metric toggles, baseline selector, GCC `-O3` vectorization analysis, and sortable results table).
+Live demo: **https://hmdz105.github.io/Programming-Languages-Benchmark/**
+
+Or open `docs/index.html` (or `visualizations/bubble_sort_benchmark.html`) locally in a browser to explore the results interactively (log/linear/zoom scales, metric toggles, baseline selector, GCC `-O3` vectorization analysis, and sortable results table).
