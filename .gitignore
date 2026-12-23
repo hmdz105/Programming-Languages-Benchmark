@@ -1,0 +1,24 @@
+# Compiled build directories
+**/rust/target/
+**/csharp/bin/
+**/csharp/obj/
+
+# Compiled binaries
+algorithms/*/*/*-asm
+algorithms/*/*/*-c
+algorithms/*/*/*-c-clang
+algorithms/*/*/*-cpp
+algorithms/*/*/*-cpp-clang
+algorithms/*/*/*-fortran
+algorithms/*/*/*-go
+algorithms/*/*/*-cobol
+algorithms/*/*/*.class
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / editor files
+.DS_Store
+*.swp
+*.swo

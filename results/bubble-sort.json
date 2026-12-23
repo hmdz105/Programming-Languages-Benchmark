@@ -1,0 +1,128 @@
+{
+  "algorithm": "bubble-sort",
+  "seed": 42,
+  "runs": 3,
+  "warmup": 1,
+  "builds": {
+    "fortran": {
+      "lang": "fortran",
+      "cmd": [
+        "gfortran",
+        "-O3",
+        "-fwrapv",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/fortran/bubble_sort.f90",
+        "-o",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/fortran/bubble-sort-fortran"
+      ],
+      "run_cmd": [
+        "/home/antigravity/benchmark/algorithms/bubble-sort/fortran/bubble-sort-fortran"
+      ],
+      "compile_ms": 170.66800600014176,
+      "binary_bytes": 16896,
+      "artifact_label": "binary",
+      "stderr": ""
+    },
+    "cobol": {
+      "lang": "cobol",
+      "cmd": [
+        "cobc",
+        "-x",
+        "-free",
+        "-O2",
+        "-fnotrunc",
+        "-A",
+        "-O3 -fno-tree-vectorize",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/cobol/bubble_sort.cob",
+        "-o",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/cobol/bubble-sort-cobol"
+      ],
+      "run_cmd": [
+        "/home/antigravity/benchmark/algorithms/bubble-sort/cobol/bubble-sort-cobol"
+      ],
+      "compile_ms": 359.2354269999305,
+      "binary_bytes": 23696,
+      "artifact_label": "binary",
+      "stderr": "<command-line>: warning: \"_FORTIFY_SOURCE\" redefined\n<command-line>: note: this is the location of the previous definition"
+    }
+  },
+  "benchmarks": [
+    {
+      "n": 10000,
+      "results": {
+        "fortran": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "min_ms": 138.517567,
+            "max_ms": 150.499898,
+            "mean_ms": 143.58024933333334,
+            "median_ms": 141.723283,
+            "stdev_ms": 6.203249714523852,
+            "samples_ms": [
+              138.517567,
+              150.499898,
+              141.723283
+            ]
+          },
+          "wall": {
+            "min_ms": 142.5087990000975,
+            "max_ms": 154.54995200025223,
+            "mean_ms": 147.50603933346915,
+            "median_ms": 145.45936700005768,
+            "stdev_ms": 6.276065019066308,
+            "samples_ms": [
+              142.5087990000975,
+              154.54995200025223,
+              145.45936700005768
+            ]
+          }
+        },
+        "cobol": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "min_ms": 2958.507741,
+            "max_ms": 3019.241869,
+            "mean_ms": 2996.259655,
+            "median_ms": 3011.029355,
+            "stdev_ms": 32.95097274053682,
+            "samples_ms": [
+              2958.507741,
+              3011.029355,
+              3019.241869
+            ]
+          },
+          "wall": {
+            "min_ms": 3478.165861999969,
+            "max_ms": 3551.302154000041,
+            "mean_ms": 3516.7624020000403,
+            "median_ms": 3520.819190000111,
+            "stdev_ms": 36.73652744256168,
+            "samples_ms": [
+              3478.165861999969,
+              3520.819190000111,
+              3551.302154000041
+            ]
+          }
+        }
+      },
+      "fastest": "fortran",
+      "ranking": [
+        {
+          "lang": "fortran",
+          "mean_ms": 143.58024933333334,
+          "ratio": 1.0
+        },
+        {
+          "lang": "cobol",
+          "mean_ms": 2996.259655,
+          "ratio": 20.86818813111222
+        }
+      ]
+    }
+  ]
+}
