@@ -6,14 +6,20 @@
 # Compiled binaries
 algorithms/*/*/*-raw
 algorithms/*/*/*-asm
+algorithms/*/*/*-zig
 algorithms/*/*/*-c
 algorithms/*/*/*-c-clang
 algorithms/*/*/*-cpp
 algorithms/*/*/*-cpp-clang
 algorithms/*/*/*-fortran
+algorithms/*/*/*-ada
+algorithms/*/*/*-mojo
 algorithms/*/*/*-go
 algorithms/*/*/*-cobol
 algorithms/*/*/*.class
+algorithms/*/ada/*.ali
+algorithms/*/ada/*.o
+algorithms/*/ada/b~*
 
 # Python cache
 __pycache__/

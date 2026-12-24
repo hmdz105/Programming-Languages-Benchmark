@@ -4,12 +4,15 @@ A reproducible multi-language benchmark suite that implements the same algorithm
 
 ## Included Implementations (`bubble-sort`)
 
-- **Raw ELF64 Binary** (hand-encoded x86-64 machine code via `gen_elf.py`, 850 bytes, zero deps/libc, direct Linux syscalls)
+- **Zig** (`zig 0.17.1 -O ReleaseFast`)
 - **x86-64 Assembly** (GNU `as`, hand-tuned branchless `cmova` + register carry)
+- **Raw ELF64 Binary** (hand-encoded x86-64 machine code via `gen_elf.py`, 850 bytes, zero deps/libc, direct Linux syscalls)
 - **C** (`gcc -O3 -fno-tree-vectorize` and `clang -O3`)
 - **C++** (`g++ -O2 -march=native` and `clang++ -O3`)
 - **Rust** (`cargo build --release`)
 - **Fortran** (`gfortran -O3 -fwrapv`)
+- **Ada** (`gnatmake -O3 -fno-tree-vectorize -gnatp`)
+- **Mojo** (`mojo 1.3.0 build`)
 - **Go** (`go build`)
 - **JavaScript** (Node.js V8, `Float64Array` + `BigInt` checksum)
 - **Java** (OpenJDK 25)
@@ -32,7 +35,7 @@ A reproducible multi-language benchmark suite that implements the same algorithm
 │   └── bubble_sort_benchmark.html
 └── algorithms/
     └── bubble-sort/
-        ├── raw-binary/gen_elf.py
+        ├── ada/bubble_sort.adb
         ├── asm/bubble_sort.s
         ├── c/bubble_sort.c
         ├── cobol/bubble_sort.cob
@@ -42,8 +45,11 @@ A reproducible multi-language benchmark suite that implements the same algorithm
         ├── go/{go.mod,main.go}
         ├── java/BubbleSort.java
         ├── javascript/bubble_sort.js
+        ├── mojo/bubble_sort.mojo
         ├── python/bubble_sort.py
-        └── rust/{Cargo.toml,Cargo.lock,src/main.rs}
+        ├── raw-binary/gen_elf.py
+        ├── rust/{Cargo.toml,Cargo.lock,src/main.rs}
+        └── zig/bubble_sort.zig
 ```
 
 ## Usage

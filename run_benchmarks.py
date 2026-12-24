@@ -251,9 +251,69 @@ def compile_raw_binary(algo_dir: Path) -> dict:
     }
 
 
+def compile_ada(algo_dir: Path) -> dict:
+    ada_dir = algo_dir / "ada"
+    src_file = ada_dir / f"{algo_dir.name.replace('-', '_')}.adb"
+    bin_path = ada_dir / f"{algo_dir.name}-ada"
+    cmd = ["gnatmake", "-f", "-O3", "-fno-tree-vectorize", "-gnatp", str(src_file), "-o", str(bin_path)]
+    start = time.perf_counter()
+    res = subprocess.run(cmd, cwd=ada_dir, capture_output=True, text=True, check=True)
+    compile_s = time.perf_counter() - start
+    return {
+        "lang": "ada",
+        "cmd": cmd,
+        "run_cmd": [str(bin_path)],
+        "compile_ms": compile_s * 1000.0,
+        "binary_bytes": bin_path.stat().st_size,
+        "artifact_label": "binary",
+        "stderr": res.stderr.strip(),
+    }
+
+
+def compile_zig(algo_dir: Path) -> dict:
+    zig_dir = algo_dir / "zig"
+    src_file = zig_dir / f"{algo_dir.name.replace('-', '_')}.zig"
+    bin_path = zig_dir / f"{algo_dir.name}-zig"
+    zig_bin = "/home/antigravity/.local/zig/zig"
+    cmd = [zig_bin, "build-exe", "-O", "ReleaseFast", str(src_file), f"-femit-bin={bin_path}"]
+    start = time.perf_counter()
+    res = subprocess.run(cmd, cwd=zig_dir, capture_output=True, text=True, check=True)
+    compile_s = time.perf_counter() - start
+    return {
+        "lang": "zig",
+        "cmd": cmd,
+        "run_cmd": [str(bin_path)],
+        "compile_ms": compile_s * 1000.0,
+        "binary_bytes": bin_path.stat().st_size,
+        "artifact_label": "binary",
+        "stderr": res.stderr.strip(),
+    }
+
+
+def compile_mojo(algo_dir: Path) -> dict:
+    mojo_dir = algo_dir / "mojo"
+    src_file = mojo_dir / f"{algo_dir.name.replace('-', '_')}.mojo"
+    bin_path = mojo_dir / f"{algo_dir.name}-mojo"
+    mojo_bin = "/home/antigravity/.local/mojo-venv/bin/mojo"
+    cmd = [mojo_bin, "build", str(src_file), "-o", str(bin_path)]
+    start = time.perf_counter()
+    res = subprocess.run(cmd, cwd=mojo_dir, capture_output=True, text=True, check=True)
+    compile_s = time.perf_counter() - start
+    return {
+        "lang": "mojo",
+        "cmd": cmd,
+        "run_cmd": [str(bin_path)],
+        "compile_ms": compile_s * 1000.0,
+        "binary_bytes": bin_path.stat().st_size,
+        "artifact_label": "binary",
+        "stderr": res.stderr.strip(),
+    }
+
+
 COMPILERS = {
     "raw-binary": compile_raw_binary,
     "asm": compile_asm,
+    "zig": compile_zig,
     "c": compile_c,
     "c-clang": lambda d: compile_c(d, compiler="clang", flags=["-O3", "-std=c17"], lang="c-clang"),
     "cpp": compile_cpp,
@@ -261,6 +321,8 @@ COMPILERS = {
     "rust": compile_rust,
     "fortran": compile_fortran,
     "go": compile_go,
+    "ada": compile_ada,
+    "mojo": compile_mojo,
     "csharp": compile_csharp,
     "java": compile_java,
     "javascript": compile_javascript,
