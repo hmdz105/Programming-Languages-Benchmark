@@ -232,7 +232,27 @@ def compile_cobol(algo_dir: Path) -> dict:
     }
 
 
+def compile_raw_binary(algo_dir: Path) -> dict:
+    raw_dir = algo_dir / "raw-binary"
+    gen_script = raw_dir / "gen_elf.py"
+    bin_path = raw_dir / f"{algo_dir.name}-raw"
+    cmd = ["python3", str(gen_script)]
+    start = time.perf_counter()
+    res = subprocess.run(cmd, cwd=raw_dir, capture_output=True, text=True, check=True)
+    compile_s = time.perf_counter() - start
+    return {
+        "lang": "raw-binary",
+        "cmd": cmd,
+        "run_cmd": [str(bin_path)],
+        "compile_ms": compile_s * 1000.0,
+        "binary_bytes": bin_path.stat().st_size,
+        "artifact_label": "binary",
+        "stderr": res.stderr.strip(),
+    }
+
+
 COMPILERS = {
+    "raw-binary": compile_raw_binary,
     "asm": compile_asm,
     "c": compile_c,
     "c-clang": lambda d: compile_c(d, compiler="clang", flags=["-O3", "-std=c17"], lang="c-clang"),

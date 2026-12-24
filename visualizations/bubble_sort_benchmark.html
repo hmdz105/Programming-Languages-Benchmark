@@ -3,9 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bubble-Sort Benchmark — 14 Targets Compared</title>
+  <title>Bubble-Sort Benchmark — 15 Targets Compared</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
+    :root {
+      --background: #0b0f19;
+      --card: #111827;
+      --border: #243044;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --code-foreground: #7dd3fc;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #8b5cf6;
+      --chart-3: #f59e0b;
+      --chart-4: #ec4899;
+    }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --background: #f8fafc;
+        --card: #ffffff;
+        --border: #cbd5e1;
+        --card-border: #e2e8f0;
+        --foreground: #0f172a;
+        --muted-foreground: #475569;
+        --code-foreground: #0369a1;
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+        --success: #059669;
+        --warning: #d97706;
+        --error: #dc2626;
+        --chart-1: #2563eb;
+        --chart-2: #7c3aed;
+        --chart-3: #d97706;
+        --chart-4: #db2777;
+      }
+    }
+    :root[data-theme="light"] {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --code-foreground: #0369a1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #7c3aed;
+      --chart-3: #d97706;
+      --chart-4: #db2777;
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
     .bar-fill { transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease; }
     .row-item { transition: background-color 150ms ease, border-color 150ms ease; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -22,7 +81,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/30">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
-            14 / 14 Checksums Verified
+            15 / 15 Checksums Verified
           </span>
           <span class="text-xs font-mono text-[var(--muted-foreground)]">N = 10,000 · seed = 42 · FNV-1a: 11240847207549945217</span>
         </div>
@@ -30,7 +89,7 @@
           Multi-Language Bubble-Sort Benchmark
         </h1>
         <p class="text-sm text-[var(--muted-foreground)]">
-          Identical 64-bit LCG input, early-exit bubble sort, and FNV-1a checksum across native AOT, JIT, legacy compiled, and interpreted runtimes.
+          Identical 64-bit LCG input, early-exit bubble sort, and FNV-1a checksum across raw ELF64 binary, native AOT, JIT, legacy compiled, and interpreted runtimes.
         </p>
       </div>
       <div class="flex items-center gap-2 shrink-0 text-xs">
@@ -42,24 +101,24 @@
     <!-- KPI Cards -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 min-w-0">
-        <div class="text-xs text-[var(--muted-foreground)]">Fastest Target</div>
-        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">83.34 ms</div>
-        <div class="text-xs text-[var(--chart-1)] font-medium truncate">x86-64 Assembly (cmova)</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Fastest Sort / Wall</div>
+        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">80.76 ms</div>
+        <div class="text-xs text-[var(--chart-1)] font-medium truncate">Asm sort · Raw 82.93 ms wall (850 B)</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 min-w-0">
         <div class="text-xs text-[var(--muted-foreground)]">Total Spread</div>
-        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">164.7×</div>
+        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">170.0×</div>
         <div class="text-xs text-[var(--muted-foreground)] truncate">Assembly → Python 3.10.22</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 min-w-0">
-        <div class="text-xs text-[var(--muted-foreground)]">Python 3.15 vs 3.10</div>
-        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">2.38× faster</div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate">5.78 s vs 13.73 s (same script)</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Smallest Executable</div>
+        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">850 bytes</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate">Raw ELF64 (0 libc, 3 syscalls)</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 min-w-0">
         <div class="text-xs text-[var(--muted-foreground)]">GCC 13 Flag Fix</div>
-        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">2.67× faster</div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate">-fno-tree-vectorize: 326 → 122 ms</div>
+        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">2.72× faster</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate">-fno-tree-vectorize: 326 → 120 ms</div>
       </div>
     </section>
 
@@ -86,7 +145,7 @@
       <!-- Category chips + legend -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
         <div class="flex flex-wrap items-center gap-1.5" id="category-chips">
-          <button data-cat="all" class="cat-btn px-2.5 py-1 rounded-full text-xs font-medium border transition">All (14)</button>
+          <button data-cat="all" class="cat-btn px-2.5 py-1 rounded-full text-xs font-medium border transition">All (15)</button>
           <button data-cat="native" class="cat-btn px-2.5 py-1 rounded-full text-xs font-medium border transition inline-flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-[var(--chart-1)]"></span>Native / AOT
           </button>
@@ -256,59 +315,66 @@
     const DATA = [
       {
         id: 'asm', name: 'x86-64 Assembly', runtime: 'GNU as 2.42 · Intel syntax', cat: 'native',
-        mean_ms: 83.34, median_ms: 83.59, min_ms: 82.11, max_ms: 85.02, sd_ms: 1.23,
-        wall_ms: 86.44, compile_ms: 39.0, size_kb: 16.3, runs: '1 warmup + 5 runs',
+        mean_ms: 80.76, median_ms: 81.03, min_ms: 79.72, max_ms: 81.49, sd_ms: 0.68,
+        wall_ms: 83.73, compile_ms: 92.8, size_kb: 16.3, runs: '1 warmup + 5 runs',
         cmd: 'gcc bubble_sort.s -o bubble-sort-asm',
         note: 'Hand-tuned branchless inner loop using cmp + 3× cmova and carrying the running maximum in rax (only 1 load + 1 store per iteration).'
       },
       {
+        id: 'raw-binary', name: 'Raw ELF64 Binary', runtime: 'Direct x86-64 opcodes · no libc', cat: 'native',
+        mean_ms: 81.59, median_ms: 81.34, min_ms: 79.92, max_ms: 84.71, sd_ms: 1.92,
+        wall_ms: 82.93, compile_ms: 50.8, size_kb: 0.83, runs: '1 warmup + 5 runs',
+        cmd: 'python3 gen_elf.py && ./bubble-sort-raw 10000 42',
+        note: '850-byte standalone ELF64 executable emitted directly byte-for-byte with zero compiler, assembler, linker, or libc. Fastest end-to-end wall clock (82.93 ms) and only 1.34 ms startup overhead via direct Linux syscalls (228, 1, 60).'
+      },
+      {
         id: 'c', name: 'C (GCC 13)', runtime: 'gcc 13.3.0 · -O3 -fno-tree-vectorize', cat: 'native',
-        mean_ms: 121.92, median_ms: 121.08, min_ms: 118.19, max_ms: 125.60, sd_ms: 2.88,
-        wall_ms: 124.84, compile_ms: 114.0, size_kb: 16.0, runs: '1 warmup + 5 runs',
+        mean_ms: 119.90, median_ms: 119.24, min_ms: 119.02, max_ms: 121.50, sd_ms: 1.13,
+        wall_ms: 122.57, compile_ms: 238.4, size_kb: 16.0, runs: '1 warmup + 5 runs',
         cmd: 'gcc -O3 -fno-tree-vectorize -std=c17 bubble_sort.c -o bubble-sort-c',
-        note: 'Disabling GCC 13\'s SLP vectorization fixed a 2.67× regression (from 325.95 ms down to 121.92 ms) and claimed #1 among compiler-generated binaries.'
+        note: 'Disabling GCC 13\'s SLP vectorization fixed a 2.72× regression (from 325.95 ms down to 119.90 ms) and claimed #1 among compiler-generated binaries.'
       },
       {
         id: 'rust', name: 'Rust', runtime: 'rustc 1.100.0 (LLVM) · --release', cat: 'native',
-        mean_ms: 123.99, median_ms: 122.21, min_ms: 121.65, max_ms: 127.63, sd_ms: 2.96,
-        wall_ms: 127.37, compile_ms: 37.1, size_kb: 449.3, runs: '1 warmup + 5 runs',
+        mean_ms: 121.92, median_ms: 121.15, min_ms: 120.29, max_ms: 125.34, sd_ms: 2.12,
+        wall_ms: 125.48, compile_ms: 190.3, size_kb: 449.3, runs: '1 warmup + 5 runs',
         cmd: 'cargo build --release',
         note: 'LLVM automatically emitted branchless cmov instructions out of the box with zero special flags.'
       },
       {
         id: 'c-clang', name: 'C (Clang 18)', runtime: 'clang 18.1.3 (LLVM) · -O3', cat: 'native',
-        mean_ms: 125.40, median_ms: 125.91, min_ms: 122.13, max_ms: 127.46, sd_ms: 2.22,
-        wall_ms: 128.40, compile_ms: 182.4, size_kb: 16.0, runs: '1 warmup + 5 runs',
+        mean_ms: 124.36, median_ms: 124.22, min_ms: 123.03, max_ms: 125.75, sd_ms: 1.05,
+        wall_ms: 127.07, compile_ms: 784.2, size_kb: 16.0, runs: '1 warmup + 5 runs',
         cmd: 'clang -O3 -std=c17 bubble_sort.c -o bubble-sort-c-clang',
         note: 'Matches Rust and Clang++ within ~2–3 ms because all three share the LLVM optimizer backend.'
       },
       {
         id: 'cpp-clang', name: 'C++ (Clang++ 18)', runtime: 'clang++ 18.1.3 (LLVM) · -O3', cat: 'native',
-        mean_ms: 128.54, median_ms: 127.18, min_ms: 125.29, max_ms: 133.61, sd_ms: 3.54,
-        wall_ms: 133.04, compile_ms: 2010.5, size_kb: 16.7, runs: '1 warmup + 5 runs',
+        mean_ms: 126.70, median_ms: 126.36, min_ms: 125.60, max_ms: 127.86, sd_ms: 1.05,
+        wall_ms: 130.97, compile_ms: 2958.3, size_kb: 16.7, runs: '1 warmup + 5 runs',
         cmd: 'clang++ -O3 -std=c++20 bubble_sort.cpp -o bubble-sort-cpp-clang',
         note: 'Uses std::vector<uint64_t> and std::swap; virtually tied with C (Clang) and Rust.'
       },
       {
         id: 'fortran', name: 'Fortran', runtime: 'gfortran 13.3.0 · -O3 -fwrapv', cat: 'native',
-        mean_ms: 143.58, median_ms: 141.72, min_ms: 138.52, max_ms: 150.50, sd_ms: 6.20,
-        wall_ms: 147.51, compile_ms: 170.7, size_kb: 16.5, runs: '1 warmup + 3 runs',
+        mean_ms: 140.45, median_ms: 138.24, min_ms: 137.24, max_ms: 148.18, sd_ms: 4.49,
+        wall_ms: 143.91, compile_ms: 206.9, size_kb: 16.5, runs: '1 warmup + 5 runs',
         cmd: 'gfortran -O3 -fwrapv bubble_sort.f90 -o bubble-sort-fortran',
         note: 'Fortran 2008 free-form implementation outperformed Go, G++ 13, Node.js, Java 25, and C# (.NET 10) right out of the box.'
       },
       {
         id: 'go', name: 'Go', runtime: 'go1.24.3 linux/amd64', cat: 'native',
-        mean_ms: 151.55, median_ms: 151.26, min_ms: 148.75, max_ms: 154.60, sd_ms: 2.30,
-        wall_ms: 154.65, compile_ms: 93.8, size_kb: 2201.6, runs: '1 warmup + 5 runs',
+        mean_ms: 146.69, median_ms: 147.02, min_ms: 145.84, max_ms: 147.49, sd_ms: 0.76,
+        wall_ms: 150.81, compile_ms: 1107.0, size_kb: 2201.6, runs: '1 warmup + 5 runs',
         cmd: 'go build -o bubble-sort-go .',
-        note: 'Strong native performance with ~3 ms startup overhead and ~2.15 MB statically linked binary (includes Go runtime & GC).'
+        note: 'Strong native performance with ~4.1 ms startup overhead and ~2.15 MB statically linked binary (includes Go runtime & GC).'
       },
       {
         id: 'cpp', name: 'C++ (G++ 13)', runtime: 'g++ 13.3.0 · -O2 -march=native', cat: 'native',
-        mean_ms: 156.29, median_ms: 151.26, min_ms: 147.99, max_ms: 167.05, sd_ms: 9.44,
-        wall_ms: 160.80, compile_ms: 1557.0, size_kb: 16.8, runs: '1 warmup + 5 runs',
+        mean_ms: 152.18, median_ms: 150.72, min_ms: 149.66, max_ms: 157.60, sd_ms: 3.33,
+        wall_ms: 156.42, compile_ms: 2854.7, size_kb: 16.8, runs: '1 warmup + 5 runs',
         cmd: 'g++ -O2 -march=native -std=c++20 bubble_sort.cpp -o bubble-sort-cpp',
-        note: 'Nearly 2× faster than plain g++ -O3 (304.35 ms), though Clang++ 18 still edges it out by ~28 ms.'
+        note: 'Nearly 2× faster than plain g++ -O3 (304.35 ms), though Clang++ 18 still edges it out by ~25 ms.'
       },
       {
         id: 'javascript', name: 'JavaScript', runtime: 'Node.js v22.23.5 (V8)', cat: 'jit',

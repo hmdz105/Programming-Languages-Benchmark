@@ -1,9 +1,109 @@
 {
   "algorithm": "bubble-sort",
   "seed": 42,
-  "runs": 3,
+  "runs": 5,
   "warmup": 1,
   "builds": {
+    "raw-binary": {
+      "lang": "raw-binary",
+      "cmd": [
+        "python3",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/raw-binary/gen_elf.py"
+      ],
+      "run_cmd": [
+        "/home/antigravity/benchmark/algorithms/bubble-sort/raw-binary/bubble-sort-raw"
+      ],
+      "compile_ms": 50.784822000423446,
+      "binary_bytes": 850,
+      "artifact_label": "binary",
+      "stderr": ""
+    },
+    "asm": {
+      "lang": "asm",
+      "cmd": [
+        "gcc",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/asm/bubble_sort.s",
+        "-o",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/asm/bubble-sort-asm"
+      ],
+      "run_cmd": [
+        "/home/antigravity/benchmark/algorithms/bubble-sort/asm/bubble-sort-asm"
+      ],
+      "compile_ms": 92.83577899986994,
+      "binary_bytes": 16680,
+      "artifact_label": "binary",
+      "stderr": ""
+    },
+    "c": {
+      "lang": "c",
+      "cmd": [
+        "gcc",
+        "-O3",
+        "-fno-tree-vectorize",
+        "-std=c17",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/c/bubble_sort.c",
+        "-o",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/c/bubble-sort-c"
+      ],
+      "run_cmd": [
+        "/home/antigravity/benchmark/algorithms/bubble-sort/c/bubble-sort-c"
+      ],
+      "compile_ms": 238.4457249991101,
+      "binary_bytes": 16336,
+      "artifact_label": "binary",
+      "stderr": ""
+    },
+    "c-clang": {
+      "lang": "c-clang",
+      "cmd": [
+        "clang",
+        "-O3",
+        "-std=c17",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/c/bubble_sort.c",
+        "-o",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/c/bubble-sort-c-clang"
+      ],
+      "run_cmd": [
+        "/home/antigravity/benchmark/algorithms/bubble-sort/c/bubble-sort-c-clang"
+      ],
+      "compile_ms": 784.1852070014284,
+      "binary_bytes": 16368,
+      "artifact_label": "binary",
+      "stderr": ""
+    },
+    "rust": {
+      "lang": "rust",
+      "cmd": [
+        "cargo",
+        "build",
+        "--release"
+      ],
+      "run_cmd": [
+        "/home/antigravity/benchmark/algorithms/bubble-sort/rust/target/release/bubble-sort"
+      ],
+      "compile_ms": 190.33410600059142,
+      "binary_bytes": 460088,
+      "artifact_label": "binary",
+      "stderr": "Finished `release` profile [optimized] target(s) in 0.08s"
+    },
+    "cpp-clang": {
+      "lang": "cpp-clang",
+      "cmd": [
+        "clang++",
+        "-O3",
+        "-std=c++20",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/cpp/bubble_sort.cpp",
+        "-o",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/cpp/bubble-sort-cpp-clang"
+      ],
+      "run_cmd": [
+        "/home/antigravity/benchmark/algorithms/bubble-sort/cpp/bubble-sort-cpp-clang"
+      ],
+      "compile_ms": 2958.250269000928,
+      "binary_bytes": 17072,
+      "artifact_label": "binary",
+      "stderr": ""
+    },
     "fortran": {
       "lang": "fortran",
       "cmd": [
@@ -17,110 +117,405 @@
       "run_cmd": [
         "/home/antigravity/benchmark/algorithms/bubble-sort/fortran/bubble-sort-fortran"
       ],
-      "compile_ms": 170.66800600014176,
+      "compile_ms": 206.88681599858683,
       "binary_bytes": 16896,
       "artifact_label": "binary",
       "stderr": ""
     },
-    "cobol": {
-      "lang": "cobol",
+    "go": {
+      "lang": "go",
       "cmd": [
-        "cobc",
-        "-x",
-        "-free",
-        "-O2",
-        "-fnotrunc",
-        "-A",
-        "-O3 -fno-tree-vectorize",
-        "/home/antigravity/benchmark/algorithms/bubble-sort/cobol/bubble_sort.cob",
+        "go",
+        "build",
         "-o",
-        "/home/antigravity/benchmark/algorithms/bubble-sort/cobol/bubble-sort-cobol"
+        "/home/antigravity/benchmark/algorithms/bubble-sort/go/bubble-sort-go",
+        "."
       ],
       "run_cmd": [
-        "/home/antigravity/benchmark/algorithms/bubble-sort/cobol/bubble-sort-cobol"
+        "/home/antigravity/benchmark/algorithms/bubble-sort/go/bubble-sort-go"
       ],
-      "compile_ms": 359.2354269999305,
-      "binary_bytes": 23696,
+      "compile_ms": 1107.0098460004374,
+      "binary_bytes": 2250915,
       "artifact_label": "binary",
-      "stderr": "<command-line>: warning: \"_FORTIFY_SOURCE\" redefined\n<command-line>: note: this is the location of the previous definition"
+      "stderr": ""
+    },
+    "cpp": {
+      "lang": "cpp",
+      "cmd": [
+        "g++",
+        "-O2",
+        "-march=native",
+        "-std=c++20",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/cpp/bubble_sort.cpp",
+        "-o",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/cpp/bubble-sort-cpp"
+      ],
+      "run_cmd": [
+        "/home/antigravity/benchmark/algorithms/bubble-sort/cpp/bubble-sort-cpp"
+      ],
+      "compile_ms": 2854.7133159991063,
+      "binary_bytes": 17176,
+      "artifact_label": "binary",
+      "stderr": ""
     }
   },
   "benchmarks": [
     {
       "n": 10000,
       "results": {
+        "raw-binary": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "min_ms": 79.918531,
+            "max_ms": 84.713432,
+            "mean_ms": 81.591447,
+            "median_ms": 81.335475,
+            "stdev_ms": 1.920429565943125,
+            "samples_ms": [
+              80.14947,
+              81.335475,
+              79.918531,
+              81.840327,
+              84.713432
+            ]
+          },
+          "wall": {
+            "min_ms": 81.01457500015385,
+            "max_ms": 85.84726200024306,
+            "mean_ms": 82.93192900018767,
+            "median_ms": 82.86703900012071,
+            "stdev_ms": 1.858672437127084,
+            "samples_ms": [
+              81.68959400063613,
+              83.24117499978456,
+              81.01457500015385,
+              82.86703900012071,
+              85.84726200024306
+            ]
+          }
+        },
+        "asm": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "min_ms": 79.724274,
+            "max_ms": 81.487686,
+            "mean_ms": 80.75788779999999,
+            "median_ms": 81.03481,
+            "stdev_ms": 0.678596901059237,
+            "samples_ms": [
+              80.485009,
+              81.05766,
+              81.03481,
+              79.724274,
+              81.487686
+            ]
+          },
+          "wall": {
+            "min_ms": 82.34041600007913,
+            "max_ms": 84.86920299947087,
+            "mean_ms": 83.73450419967412,
+            "median_ms": 84.02370600015274,
+            "stdev_ms": 0.9880713606805562,
+            "samples_ms": [
+              83.17644299859239,
+              84.86920299947087,
+              84.02370600015274,
+              82.34041600007913,
+              84.26275300007546
+            ]
+          }
+        },
+        "c": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "min_ms": 119.023869,
+            "max_ms": 121.500965,
+            "mean_ms": 119.9049744,
+            "median_ms": 119.235412,
+            "stdev_ms": 1.1287119944236401,
+            "samples_ms": [
+              120.695667,
+              119.068959,
+              121.500965,
+              119.023869,
+              119.235412
+            ]
+          },
+          "wall": {
+            "min_ms": 121.59173899999587,
+            "max_ms": 124.17496499983827,
+            "mean_ms": 122.56970859962166,
+            "median_ms": 121.90618199929304,
+            "stdev_ms": 1.1112077900357424,
+            "samples_ms": [
+              123.28242699913972,
+              121.59173899999587,
+              124.17496499983827,
+              121.89322999984142,
+              121.90618199929304
+            ]
+          }
+        },
+        "c-clang": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "min_ms": 123.03314,
+            "max_ms": 125.751653,
+            "mean_ms": 124.3633444,
+            "median_ms": 124.218048,
+            "stdev_ms": 1.045674357546508,
+            "samples_ms": [
+              124.977897,
+              123.835984,
+              124.218048,
+              123.03314,
+              125.751653
+            ]
+          },
+          "wall": {
+            "min_ms": 125.72773899955791,
+            "max_ms": 128.36110699936398,
+            "mean_ms": 127.07141759965452,
+            "median_ms": 127.00680899979488,
+            "stdev_ms": 1.0133679601702883,
+            "samples_ms": [
+              127.69093099996098,
+              126.57050199959485,
+              127.00680899979488,
+              125.72773899955791,
+              128.36110699936398
+            ]
+          }
+        },
+        "rust": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "min_ms": 120.291508,
+            "max_ms": 125.339921,
+            "mean_ms": 121.9221484,
+            "median_ms": 121.146569,
+            "stdev_ms": 2.1198873123590363,
+            "samples_ms": [
+              121.146569,
+              120.293343,
+              122.539401,
+              125.339921,
+              120.291508
+            ]
+          },
+          "wall": {
+            "min_ms": 123.38743100008287,
+            "max_ms": 129.1469349998806,
+            "mean_ms": 125.48061439956655,
+            "median_ms": 125.11107299906143,
+            "stdev_ms": 2.1947081194823146,
+            "samples_ms": [
+              124.33901599979436,
+              125.11107299906143,
+              125.41861699901347,
+              129.1469349998806,
+              123.38743100008287
+            ]
+          }
+        },
+        "cpp-clang": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "min_ms": 125.600198,
+            "max_ms": 127.862923,
+            "mean_ms": 126.6997684,
+            "median_ms": 126.35509,
+            "stdev_ms": 1.0529605001177837,
+            "samples_ms": [
+              125.914408,
+              127.766223,
+              126.35509,
+              127.862923,
+              125.600198
+            ]
+          },
+          "wall": {
+            "min_ms": 129.69536799937487,
+            "max_ms": 132.58538999980374,
+            "mean_ms": 130.9710625995649,
+            "median_ms": 130.6027480004559,
+            "stdev_ms": 1.2529181405768197,
+            "samples_ms": [
+              130.00874699901033,
+              131.96305999917968,
+              130.6027480004559,
+              132.58538999980374,
+              129.69536799937487
+            ]
+          }
+        },
         "fortran": {
           "n": 10000,
           "seed": 42,
           "sorted": true,
           "checksum": "11240847207549945217",
           "internal": {
-            "min_ms": 138.517567,
-            "max_ms": 150.499898,
-            "mean_ms": 143.58024933333334,
-            "median_ms": 141.723283,
-            "stdev_ms": 6.203249714523852,
+            "min_ms": 137.240685,
+            "max_ms": 148.182883,
+            "mean_ms": 140.4475242,
+            "median_ms": 138.242877,
+            "stdev_ms": 4.494753108016637,
             "samples_ms": [
-              138.517567,
-              150.499898,
-              141.723283
+              137.240685,
+              148.182883,
+              140.536781,
+              138.034395,
+              138.242877
             ]
           },
           "wall": {
-            "min_ms": 142.5087990000975,
-            "max_ms": 154.54995200025223,
-            "mean_ms": 147.50603933346915,
-            "median_ms": 145.45936700005768,
-            "stdev_ms": 6.276065019066308,
+            "min_ms": 140.52863100005197,
+            "max_ms": 151.88892199876136,
+            "mean_ms": 143.90823979993002,
+            "median_ms": 141.7647840007703,
+            "stdev_ms": 4.624022431040955,
             "samples_ms": [
-              142.5087990000975,
-              154.54995200025223,
-              145.45936700005768
+              140.52863100005197,
+              151.88892199876136,
+              143.86242399996263,
+              141.4964380001038,
+              141.7647840007703
             ]
           }
         },
-        "cobol": {
+        "go": {
           "n": 10000,
           "seed": 42,
           "sorted": true,
           "checksum": "11240847207549945217",
           "internal": {
-            "min_ms": 2958.507741,
-            "max_ms": 3019.241869,
-            "mean_ms": 2996.259655,
-            "median_ms": 3011.029355,
-            "stdev_ms": 32.95097274053682,
+            "min_ms": 145.835827,
+            "max_ms": 147.493836,
+            "mean_ms": 146.69048039999998,
+            "median_ms": 147.022293,
+            "stdev_ms": 0.7585297747714266,
             "samples_ms": [
-              2958.507741,
-              3011.029355,
-              3019.241869
+              145.927241,
+              145.835827,
+              147.022293,
+              147.173205,
+              147.493836
             ]
           },
           "wall": {
-            "min_ms": 3478.165861999969,
-            "max_ms": 3551.302154000041,
-            "mean_ms": 3516.7624020000403,
-            "median_ms": 3520.819190000111,
-            "stdev_ms": 36.73652744256168,
+            "min_ms": 148.8857789991016,
+            "max_ms": 152.98800399978063,
+            "mean_ms": 150.81473319987708,
+            "median_ms": 150.54677300031472,
+            "stdev_ms": 1.524422722431643,
             "samples_ms": [
-              3478.165861999969,
-              3520.819190000111,
-              3551.302154000041
+              148.8857789991016,
+              152.98800399978063,
+              150.20229299989296,
+              151.4508170002955,
+              150.54677300031472
+            ]
+          }
+        },
+        "cpp": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "min_ms": 149.659934,
+            "max_ms": 157.60076,
+            "mean_ms": 152.1791498,
+            "median_ms": 150.715893,
+            "stdev_ms": 3.3312100207531556,
+            "samples_ms": [
+              149.659934,
+              153.113494,
+              150.715893,
+              157.60076,
+              149.805668
+            ]
+          },
+          "wall": {
+            "min_ms": 154.00408700043045,
+            "max_ms": 161.83780500068679,
+            "mean_ms": 156.41704740010027,
+            "median_ms": 154.89655300007144,
+            "stdev_ms": 3.3235563503012764,
+            "samples_ms": [
+              154.0061859996058,
+              157.3406059997069,
+              154.89655300007144,
+              161.83780500068679,
+              154.00408700043045
             ]
           }
         }
       },
-      "fastest": "fortran",
+      "fastest": "asm",
       "ranking": [
         {
-          "lang": "fortran",
-          "mean_ms": 143.58024933333334,
+          "lang": "asm",
+          "mean_ms": 80.75788779999999,
           "ratio": 1.0
         },
         {
-          "lang": "cobol",
-          "mean_ms": 2996.259655,
-          "ratio": 20.86818813111222
+          "lang": "raw-binary",
+          "mean_ms": 81.591447,
+          "ratio": 1.0103217063089163
+        },
+        {
+          "lang": "c",
+          "mean_ms": 119.9049744,
+          "ratio": 1.4847462912471072
+        },
+        {
+          "lang": "rust",
+          "mean_ms": 121.9221484,
+          "ratio": 1.5097243343206905
+        },
+        {
+          "lang": "c-clang",
+          "mean_ms": 124.3633444,
+          "ratio": 1.539952910952681
+        },
+        {
+          "lang": "cpp-clang",
+          "mean_ms": 126.6997684,
+          "ratio": 1.5688841282448698
+        },
+        {
+          "lang": "fortran",
+          "mean_ms": 140.4475242,
+          "ratio": 1.7391183452918393
+        },
+        {
+          "lang": "go",
+          "mean_ms": 146.69048039999998,
+          "ratio": 1.8164229451280918
+        },
+        {
+          "lang": "cpp",
+          "mean_ms": 152.1791498,
+          "ratio": 1.8843874443184734
         }
       ]
     }

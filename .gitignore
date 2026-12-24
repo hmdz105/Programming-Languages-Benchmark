@@ -4,6 +4,7 @@
 **/csharp/obj/
 
 # Compiled binaries
+algorithms/*/*/*-raw
 algorithms/*/*/*-asm
 algorithms/*/*/*-c
 algorithms/*/*/*-c-clang
