@@ -316,6 +316,21 @@
       "binary_bytes": 1407,
       "artifact_label": "script",
       "stderr": "Python 3.15.2"
+    },
+    "pypy": {
+      "lang": "pypy",
+      "cmd": [
+        "/home/antigravity/.local/share/uv/python/pypy-3.12.15-linux-x86_64-gnu/bin/pypy3.12",
+        "--version"
+      ],
+      "run_cmd": [
+        "/home/antigravity/.local/share/uv/python/pypy-3.12.15-linux-x86_64-gnu/bin/pypy3.12",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/python/bubble_sort.py"
+      ],
+      "compile_ms": 0.0,
+      "binary_bytes": 1407,
+      "artifact_label": "script",
+      "stderr": "Python 3.12.15 (d90944c94ad6, Oct 13 2026, 18:01:21)\n[PyPy 8.0.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]"
     }
   },
   "benchmarks": [
@@ -1177,6 +1192,54 @@
               6567.177528999309
             ]
           }
+        },
+        "pypy": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "count": 7,
+            "min_ms": 330.209535,
+            "p25_ms": 332.417964,
+            "median_ms": 454.347414,
+            "p75_ms": 487.923245,
+            "iqr_ms": 155.50528100000002,
+            "max_ms": 507.396177,
+            "mean_ms": 415.62604728571426,
+            "stdev_ms": 79.29915773790036,
+            "cv_pct": 19.07944852248099,
+            "samples_ms": [
+              460.909831,
+              332.417964,
+              336.178165,
+              487.923245,
+              507.396177,
+              454.347414,
+              330.209535
+            ]
+          },
+          "wall": {
+            "count": 7,
+            "min_ms": 381.3795519999985,
+            "p25_ms": 385.02556499952334,
+            "median_ms": 509.58165600241045,
+            "p75_ms": 630.0438310026948,
+            "iqr_ms": 245.01826600317145,
+            "max_ms": 686.3719989996753,
+            "mean_ms": 509.74891185770895,
+            "stdev_ms": 127.8204935353324,
+            "cv_pct": 25.07518712879806,
+            "samples_ms": [
+              586.3430650024384,
+              385.02556499952334,
+              389.4967149972217,
+              630.0438310026948,
+              686.3719989996753,
+              509.58165600241045,
+              381.3795519999985
+            ]
+          }
         }
       },
       "fastest": "raw-binary",
@@ -1270,6 +1333,12 @@
           "median_ms": 279.692,
           "mean_ms": 295.6316142857143,
           "ratio": 3.3640524893798385
+        },
+        {
+          "lang": "pypy",
+          "median_ms": 454.347414,
+          "mean_ms": 415.62604728571426,
+          "ratio": 5.464756049904867
         },
         {
           "lang": "cobol",

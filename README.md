@@ -18,7 +18,7 @@ A reproducible multi-language benchmark suite that implements the same algorithm
 - **Java** (OpenJDK 25)
 - **C#** (.NET 10)
 - **COBOL** (GnuCOBOL 3.1.2)
-- **Python** (`CPython 3.10.22` and `CPython 3.15.2`)
+- **Python** (`PyPy 8.0.1 / 3.12.15`, `CPython 3.10.22`, and `CPython 3.15.2`)
 
 ## Structure
 

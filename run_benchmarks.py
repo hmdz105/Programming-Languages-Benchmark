@@ -328,6 +328,7 @@ COMPILERS = {
     "java": compile_java,
     "javascript": compile_javascript,
     "cobol": compile_cobol,
+    "pypy": make_python_compiler("pypy", "/home/antigravity/.local/share/uv/python/pypy-3.12.15-linux-x86_64-gnu/bin/pypy3.12"),
     "python3.10": make_python_compiler("python3.10", "/opt/pyenv/versions/3.10.22/bin/python3"),
     "python3.15": make_python_compiler("python3.15", "/home/antigravity/.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/bin/python3.15"),
 }
