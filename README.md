@@ -1,75 +1,74 @@
 # Programming Languages Benchmark
 
-A reproducible multi-language benchmark suite that implements the same algorithm across multiple programming languages, verifies bit-exact matching output, compiles with optimizations, and compares performance.
+A reproducible multi-language benchmark suite that implements identical workloads across 19 targets, verifies exact checksum parity, runs interleaved shuffled rounds, and publishes an interactive dashboard to GitHub Pages.
 
-## Included Implementations (`bubble-sort`)
+**Live Dashboard:** https://hmdz105.github.io/Programming-Languages-Benchmark/
 
-- **Zig** (`zig 0.17.1 -O ReleaseFast`)
-- **x86-64 Assembly** (GNU `as`, hand-tuned branchless `cmova` + register carry)
+## Benchmark Suites
+
+| Suite | Workload | Targets | Runner |
+| :--- | :--- | :---: | :--- |
+| **Bubble Sort** | Early-exit bubble sort (`N = 10,000`, `seed = 42`, FNV-1a checksum) | 19 | `run_benchmarks.py --interleaved` |
+| **Matrix Multiply** | Dense `f64` `i-k-j` matrix multiply (`N = 256`, exact integer values) | 16 | `run_suite.py` |
+| **File I/O** | 16 MB seq write + `fsync`, seq read, and 20K random 4 KB reads | 13 | `run_suite.py` |
+| **Memory Alloc** | 200K varied-size buffers (64 B–4 KB) in a 1,024-slot live ring | 13 | `run_suite.py` |
+| **Launch Time** | Minimal noop startup (`N = 0`) via minimal C `fork`/`wait4` probe | 19 | `run_suite.py` (`rss_probe.c`) |
+| **Peak RSS** | True child `ru_maxrss` on `bubble-sort N = 10,000` (no Python fork floor) | 19 | `run_suite.py` (`rss_probe.c`) |
+
+## Included Languages & Runtimes
+
 - **Raw ELF64 Binary** (hand-encoded x86-64 machine code via `gen_elf.py`, 850 bytes, zero deps/libc, direct Linux syscalls)
-- **C** (`gcc -O3 -fno-tree-vectorize` and `clang -O3`)
-- **C++** (`g++ -O2 -march=native` and `clang++ -O3`)
-- **Rust** (`cargo build --release`)
-- **Fortran** (`gfortran -O3 -fwrapv`)
-- **Ada** (`gnatmake -O3 -fno-tree-vectorize -gnatp`)
+- **x86-64 Assembly** (GNU `as`, hand-tuned branchless `cmova` + register carry)
+- **Zig** (`zig 0.17.1 -O ReleaseFast`)
+- **C** (`gcc 13 -O3` / `-fno-tree-vectorize` on bubble-sort, and `clang 18 -O3`)
+- **C++** (`g++ 13 -O3` / `-O2 -march=native` on bubble-sort, and `clang++ 18 -O3`)
+- **Rust** (`rustc 1.100.0`, `cargo build --release`)
+- **Fortran** (`gfortran 13 -O3 -fwrapv`)
+- **Ada** (`gnatmake 13 -O3 -gnatp` / `-fno-tree-vectorize` on bubble-sort)
 - **Mojo** (`mojo 1.3.0 build`)
-- **Go** (`go build`)
-- **JavaScript** (Node.js V8, `Float64Array` + `BigInt` checksum)
-- **Java** (OpenJDK 25)
-- **C#** (.NET 10)
-- **COBOL** (GnuCOBOL 3.1.2)
-- **Python** (`PyPy 8.0.1 / 3.12.15`, `CPython 3.10.22`, and `CPython 3.15.2`)
+- **Go** (`go 1.24.3`)
+- **JavaScript** (Node.js `v22.23.5` V8)
+- **Java** (OpenJDK `25.0.5.1`)
+- **C#** (.NET `10.0`)
+- **COBOL** (GnuCOBOL `3.1.2`)
+- **Python** (`PyPy 8.0.1 / 3.12.15`, `CPython 3.15.2`, and `CPython 3.10.22`)
 
-## Structure
+## Repository Structure
 
 ```text
 .
 ├── README.md
-├── run_benchmarks.py
+├── run_benchmarks.py        # Bubble-sort runner (with --interleaved shuffled rounds)
+├── run_suite.py             # Extended 5-suite runner (matrix-mul, file-io, mem-alloc, launch, RSS)
+├── rss_probe.c              # Minimal C launcher to measure true child wall time & peak RSS
 ├── docs/
 │   ├── .nojekyll
-│   └── index.html
+│   └── index.html           # Live GitHub Pages 6-suite interactive dashboard
 ├── results/
-│   └── bubble-sort.json
+│   ├── bubble-sort.json
+│   └── multi-suite.json
 ├── visualizations/
 │   └── bubble_sort_benchmark.html
 └── algorithms/
-    └── bubble-sort/
-        ├── ada/bubble_sort.adb
-        ├── asm/bubble_sort.s
-        ├── c/bubble_sort.c
-        ├── cobol/bubble_sort.cob
-        ├── cpp/bubble_sort.cpp
-        ├── csharp/{bubble-sort.csproj,Program.cs}
-        ├── fortran/bubble_sort.f90
-        ├── go/{go.mod,main.go}
-        ├── java/BubbleSort.java
-        ├── javascript/bubble_sort.js
-        ├── mojo/bubble_sort.mojo
-        ├── python/bubble_sort.py
-        ├── raw-binary/gen_elf.py
-        ├── rust/{Cargo.toml,Cargo.lock,src/main.rs}
-        └── zig/bubble_sort.zig
+    ├── bubble-sort/         # 19 targets (all languages/runtimes)
+    ├── matrix-mul/          # 16 targets
+    ├── file-io/             # 13 targets
+    └── mem-alloc/           # 13 targets
 ```
 
 ## Usage
 
-Run all targets (or filter with `--langs`):
-
 ```bash
-python3 run_benchmarks.py --algorithm bubble-sort --sizes 10000 --warmup 1 --runs 5
-python3 run_benchmarks.py --algorithm bubble-sort --langs asm c rust go --sizes 10000 25000 --warmup 1 --runs 5
+# Run bubble-sort across all 19 targets in shuffled interleaved rounds
+python3 run_benchmarks.py --algorithm bubble-sort --sizes 10000 --seed 42 --warmup 1 --runs 7 --py-runs 5 --interleaved
+
+# Run the 5 extended suites (matrix-mul, file-io, mem-alloc, launch-time, peak RSS)
+python3 run_suite.py
 ```
 
 ## Fairness Guarantees
 
-- **Identical PRNG**: 64-bit LCG (`state = state * 6364136223846793005 + 1442695040888963407`, output `state >> 32`) produces the exact same input array across all languages.
-- **Identical algorithm**: Standard bubble sort with early-exit `swapped` flag over 64-bit values (or lossless 8-byte `Float64Array` in JS).
-- **Correctness check**: Every run verifies `sorted=true` and computes an FNV-1a checksum. The runner asserts all languages produce the exact same checksum (`11240847207549945217` for `N=10000, seed=42`).
-- **Dual timing**: Reports both internal sort duration (excluding data generation and verification) and end-to-end wall-clock process time.
-
-## Interactive Visualization
-
-Live demo: **https://hmdz105.github.io/Programming-Languages-Benchmark/**
-
-Or open `docs/index.html` (or `visualizations/bubble_sort_benchmark.html`) locally in a browser to explore the results interactively (log/linear/zoom scales, metric toggles, baseline selector, GCC `-O3` vectorization analysis, and sortable results table).
+- **Exact checksum verification** on every compute, I/O, and memory allocation run.
+- **Interleaved shuffled rounds** to eliminate thermal, frequency-scaling, and ordering bias.
+- **Median-primary ranking** with IQR/min/max/CV% so isolated host spikes don't skew results.
+- **Explicit caveats** noted in the dashboard for algorithm/flag differences (e.g., manual register-carry in `asm`/`raw-binary`, GCC 13 SLP vectorizer, `pread` vs `seek+read`, zero-initialization defaults in `mem-alloc`).

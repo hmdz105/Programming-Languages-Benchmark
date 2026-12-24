@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bubble-Sort Benchmark — 19 Targets Compared</title>
+  <title>Programming Languages Benchmark — 6 Suites, 19 Targets</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
@@ -23,6 +23,8 @@
       --chart-2: #8b5cf6;
       --chart-3: #f59e0b;
       --chart-4: #ec4899;
+      --chart-5: #10b981;
+      --chart-6: #06b6d4;
     }
     @media (prefers-color-scheme: light) {
       :root:not([data-theme="dark"]) {
@@ -42,6 +44,8 @@
         --chart-2: #7c3aed;
         --chart-3: #d97706;
         --chart-4: #db2777;
+        --chart-5: #059669;
+        --chart-6: #0891b2;
       }
     }
     :root[data-theme="light"] {
@@ -61,12 +65,14 @@
       --chart-2: #7c3aed;
       --chart-3: #d97706;
       --chart-4: #db2777;
+      --chart-5: #059669;
+      --chart-6: #0891b2;
     }
     body {
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .bar-fill { transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease; }
-    .row-item { transition: background-color 150ms ease, border-color 150ms ease; }
+    .bar-fill { transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease; }
+    .row-item { transition: background-color 140ms ease, border-color 140ms ease; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .scroll-thin::-webkit-scrollbar { height: 6px; width: 6px; }
     .scroll-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
@@ -81,71 +87,37 @@
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/30">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
-            19 / 19 Checksums Verified
+            6 Suites · 19 Targets · Verified Checksums
           </span>
-          <span class="text-xs font-mono text-[var(--muted-foreground)]">N = 10,000 · seed = 42 · FNV-1a: 11240847207549945217</span>
+          <a href="https://github.com/hmdz105/Programming-Languages-Benchmark" target="_blank" rel="noopener" class="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline decoration-dotted">github.com/hmdz105/Programming-Languages-Benchmark</a>
         </div>
         <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--foreground)]">
-          Multi-Language Bubble-Sort Benchmark
+          Programming Languages Benchmark
         </h1>
         <p class="text-sm text-[var(--muted-foreground)]">
-          Identical 64-bit LCG input, early-exit bubble sort, and FNV-1a checksum across raw ELF64 binary, native AOT, JIT, legacy compiled, and interpreted runtimes.
+          Interleaved, shuffled-round benchmarks across raw ELF64 machine code, native AOT, managed/JIT, legacy compiled, and interpreted runtimes on Linux x86-64.
         </p>
       </div>
       <div class="flex items-center gap-2 shrink-0 text-xs">
+        <button id="theme-toggle" type="button" class="px-2.5 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--background)] transition whitespace-nowrap">
+          Toggle Theme
+        </button>
         <label for="baseline-select" class="text-[var(--muted-foreground)] whitespace-nowrap">Baseline:</label>
         <select id="baseline-select" class="px-2.5 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40"></select>
       </div>
     </header>
 
-    <!-- KPI Cards -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 min-w-0">
-        <div class="text-xs text-[var(--muted-foreground)]">Fastest Target</div>
-        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">83.14 ms</div>
-        <div class="text-xs text-[var(--chart-1)] font-medium truncate">Raw / Zig / Asm tied (83–85 ms med)</div>
-      </div>
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 min-w-0">
-        <div class="text-xs text-[var(--muted-foreground)]">Total Spread</div>
-        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">159.5×</div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate">Raw ELF64 → Python 3.10.22 (median)</div>
-      </div>
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 min-w-0">
-        <div class="text-xs text-[var(--muted-foreground)]">Smallest Executable</div>
-        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">850 bytes</div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate">Raw ELF64 (0 libc, 3 syscalls)</div>
-      </div>
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 min-w-0">
-        <div class="text-xs text-[var(--muted-foreground)]">Mojo vs Python 3.15</div>
-        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">36.6× faster</div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate">157.7 ms vs 5.78 s (87× vs 3.10)</div>
-      </div>
-    </section>
+    <!-- Suite Tabs -->
+    <nav id="suite-tabs" class="flex items-center gap-1.5 overflow-x-auto scroll-thin pb-1"></nav>
+
+    <!-- Suite KPI Cards -->
+    <section id="kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></section>
 
     <!-- Controls Bar -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col gap-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Metric tabs -->
-        <div class="flex items-center gap-1 overflow-x-auto scroll-thin pb-0.5 max-w-full" id="metric-tabs">
-          <button data-metric="mean_ms" class="metric-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition">Sort Time</button>
-          <button data-metric="wall_ms" class="metric-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition">Wall Clock</button>
-          <button data-metric="overhead_ms" class="metric-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition">Startup Overhead</button>
-          <button data-metric="size_kb" class="metric-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition">Output Size</button>
-          <button data-metric="compile_ms" class="metric-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition">Compile Time</button>
-        </div>
-
-        <!-- Scale segmented toggle -->
-        <div class="flex items-center gap-1 bg-[var(--background)] p-1 rounded-lg border border-[var(--border)] text-xs shrink-0" id="scale-tabs">
-          <button data-scale="log" class="scale-btn px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition">Log₁₀</button>
-          <button data-scale="linear" class="scale-btn px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition">Linear</button>
-          <button data-scale="fast" class="scale-btn px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition">Zoom &lt;300ms</button>
-        </div>
-      </div>
-
-      <!-- Category chips + legend -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
         <div class="flex flex-wrap items-center gap-1.5" id="category-chips">
-          <button data-cat="all" class="cat-btn px-2.5 py-1 rounded-full text-xs font-medium border transition">All (19)</button>
+          <button data-cat="all" class="cat-btn px-2.5 py-1 rounded-full text-xs font-medium border transition">All</button>
           <button data-cat="native" class="cat-btn px-2.5 py-1 rounded-full text-xs font-medium border transition inline-flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-[var(--chart-1)]"></span>Native / AOT
           </button>
@@ -153,42 +125,52 @@
             <span class="w-2 h-2 rounded-full bg-[var(--chart-2)]"></span>JIT / Managed
           </button>
           <button data-cat="cobol" class="cat-btn px-2.5 py-1 rounded-full text-xs font-medium border transition inline-flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[var(--chart-3)]"></span>COBOL (libcob)
+            <span class="w-2 h-2 rounded-full bg-[var(--chart-3)]"></span>COBOL
           </button>
           <button data-cat="interpreted" class="cat-btn px-2.5 py-1 rounded-full text-xs font-medium border transition inline-flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-[var(--chart-4)]"></span>Interpreted
           </button>
         </div>
-        <span id="chart-hint" class="text-xs text-[var(--muted-foreground)]">Click any bar to inspect details</span>
+
+        <div class="flex items-center gap-2 shrink-0 text-xs">
+          <div id="io-mode-wrap" class="hidden bg-[var(--background)] p-1 rounded-lg border border-[var(--border)] flex items-center gap-1">
+            <button data-iomode="total" class="iomode-btn px-2 py-1 rounded-md font-medium transition">Total</button>
+            <button data-iomode="stacked" class="iomode-btn px-2 py-1 rounded-md font-medium transition">Breakdown</button>
+          </div>
+          <div class="flex items-center gap-1 bg-[var(--background)] p-1 rounded-lg border border-[var(--border)]">
+            <button data-scale="log" class="scale-btn px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition">Log₁₀</button>
+            <button data-scale="linear" class="scale-btn px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition">Linear</button>
+          </div>
+        </div>
       </div>
+      <div id="suite-meta" class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2"></div>
     </section>
 
-    <!-- Main Chart + Detail Inspector -->
+    <!-- Chart + Detail Inspector -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
-
-      <!-- Bar Chart Card -->
       <section class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
-        <div class="flex items-baseline justify-between gap-2">
-          <h2 id="chart-title" class="text-base font-semibold text-[var(--foreground)]">Internal Sort Time (ms)</h2>
-          <span id="scale-badge" class="text-xs font-mono text-[var(--muted-foreground)]">Log₁₀ scale · lower is better</span>
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="chart-title" class="text-base font-semibold text-[var(--foreground)]"></h2>
+          <span id="scale-badge" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
         </div>
-
-        <div id="bars-container" class="space-y-2 pt-1"></div>
-
-        <!-- Axis tick strip -->
-        <div id="axis-ticks" class="hidden sm:grid grid-cols-12 pt-2 border-t border-[var(--card-border)] text-xs font-mono text-[var(--muted-foreground)]">
+        <div id="io-legend" class="hidden flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-1)]"></span>Seq Write + fsync</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-5)]"></span>Seq Read</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-3)]"></span>20K Rand Reads</span>
+        </div>
+        <div id="bars-container" class="space-y-1.5 pt-1"></div>
+        <div class="hidden sm:grid grid-cols-12 pt-2 border-t border-[var(--card-border)] text-xs font-mono text-[var(--muted-foreground)]">
           <div class="col-span-4"></div>
           <div class="col-span-8 flex justify-between" id="axis-labels"></div>
         </div>
       </section>
 
-      <!-- Detail Inspector -->
-      <aside id="detail-panel" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 min-w-0 lg:sticky lg:top-4">
+      <aside class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 min-w-0 lg:sticky lg:top-4">
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span id="d-dot" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
-              <span id="d-category" class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wide"></span>
+              <span id="d-cat" class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wide"></span>
             </div>
             <h3 id="d-name" class="text-lg font-semibold text-[var(--foreground)] mt-0.5 truncate"></h3>
             <p id="d-runtime" class="text-xs font-mono text-[var(--muted-foreground)] truncate"></p>
@@ -196,11 +178,10 @@
           <span id="d-rank" class="px-2 py-0.5 rounded-md bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-mono font-semibold shrink-0">#1</span>
         </div>
 
-        <!-- Highlight metric -->
         <div class="grid grid-cols-2 gap-2.5">
           <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-3">
-            <div class="text-xs text-[var(--muted-foreground)]">Sort Mean</div>
-            <div id="d-mean" class="text-lg font-semibold tabular-nums text-[var(--foreground)]"></div>
+            <div id="d-val-label" class="text-xs text-[var(--muted-foreground)]">Median</div>
+            <div id="d-val" class="text-lg font-semibold tabular-nums text-[var(--foreground)]"></div>
           </div>
           <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-3">
             <div class="text-xs text-[var(--muted-foreground)]">vs. Baseline</div>
@@ -208,290 +189,1026 @@
           </div>
         </div>
 
-        <!-- Range whisker visual -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs">
-            <span class="text-[var(--muted-foreground)]">Run Distribution (min / median / max)</span>
-            <span id="d-sd" class="font-mono text-[var(--muted-foreground)] tabular-nums"></span>
-          </div>
-          <div class="relative h-6 bg-[var(--background)] border border-[var(--card-border)] rounded-md flex items-center px-3">
-            <div class="relative w-full h-1 bg-[var(--border)] rounded-full">
-              <div id="d-range-bar" class="absolute h-2 -top-0.5 rounded-full bg-[var(--primary)]/35 border border-[var(--primary)]"></div>
-              <div id="d-median-dot" class="absolute w-2.5 h-2.5 -top-[3px] -ml-[5px] rounded-full bg-[var(--primary)] ring-2 ring-[var(--card)]"></div>
-            </div>
-          </div>
-          <div class="flex justify-between text-xs font-mono tabular-nums text-[var(--muted-foreground)]">
-            <span id="d-min"></span>
-            <span id="d-median" class="text-[var(--foreground)] font-medium"></span>
-            <span id="d-max"></span>
-          </div>
+        <dl id="d-specs" class="grid grid-cols-2 gap-x-4 gap-y-2.5 pt-2 border-t border-[var(--card-border)] text-xs"></dl>
+
+        <div class="pt-2 border-t border-[var(--card-border)] space-y-1">
+          <div class="text-xs font-medium text-[var(--foreground)]">Fairness &amp; Methodology Note</div>
+          <p id="d-note" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
         </div>
-
-        <!-- Specs grid -->
-        <dl class="grid grid-cols-2 gap-x-4 gap-y-2.5 pt-2 border-t border-[var(--card-border)] text-xs">
-          <div>
-            <dt class="text-[var(--muted-foreground)]">Wall Clock Mean</dt>
-            <dd id="d-wall" class="font-mono tabular-nums text-[var(--foreground)] font-medium"></dd>
-          </div>
-          <div>
-            <dt class="text-[var(--muted-foreground)]">Startup Overhead</dt>
-            <dd id="d-overhead" class="font-mono tabular-nums text-[var(--foreground)] font-medium"></dd>
-          </div>
-          <div>
-            <dt class="text-[var(--muted-foreground)]">Compile Time</dt>
-            <dd id="d-compile" class="font-mono tabular-nums text-[var(--foreground)] font-medium"></dd>
-          </div>
-          <div>
-            <dt class="text-[var(--muted-foreground)]">Artifact Size</dt>
-            <dd id="d-size" class="font-mono tabular-nums text-[var(--foreground)] font-medium"></dd>
-          </div>
-        </dl>
-
-        <div class="space-y-1.5 pt-2 border-t border-[var(--card-border)]">
-          <div class="text-xs text-[var(--muted-foreground)]">Build / Run Command</div>
-          <code id="d-cmd" class="block text-xs font-mono bg-[var(--background)] border border-[var(--card-border)] rounded-md p-2 text-[var(--code-foreground)] break-all"></code>
-        </div>
-
-        <p id="d-note" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
       </aside>
     </div>
 
-    <!-- Compiler Optimization Story: GCC 13 -O3 Pitfall -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base font-semibold text-[var(--foreground)]">Compiler Deep Dive: Why GCC 13 <code class="font-mono text-sm text-[var(--code-foreground)]">-O3</code> Was 2.67× Slower</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            Default GCC 13 <code class="font-mono">-O3</code> SLP-vectorized the 2-element swap into SSE (<code class="font-mono">shufpd</code> + <code class="font-mono">movups</code>) behind a conditional branch (<code class="font-mono">jae</code>), triggering misprediction &amp; store-forwarding stalls.
-          </p>
-        </div>
-        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--warning)]/15 text-[var(--warning)] border border-[var(--warning)]/30 shrink-0">
-          Same C/C++ source code
-        </span>
-      </div>
-
-      <div id="gcc-chart" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-    </section>
-
-    <!-- Full Comparison Table -->
+    <!-- Sortable Data Table -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-semibold text-[var(--foreground)]">Complete Results Table</h2>
-        <span class="text-xs text-[var(--muted-foreground)]">Click headers to sort · N = 10,000 · seed = 42</span>
+        <h2 id="table-title" class="text-base font-semibold text-[var(--foreground)]">Complete Results Table</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">Click column headers to sort · lower is better</span>
       </div>
       <div class="overflow-x-auto scroll-thin">
         <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="border-b border-[var(--border)] bg-[var(--background)]/60 text-[var(--muted-foreground)]">
-              <th class="px-4 py-2.5 font-medium cursor-pointer hover:text-[var(--foreground)]" data-sort="rank">#</th>
-              <th class="px-3 py-2.5 font-medium cursor-pointer hover:text-[var(--foreground)]" data-sort="name">Target</th>
-              <th class="px-3 py-2.5 font-medium text-right cursor-pointer hover:text-[var(--foreground)]" data-sort="mean_ms">Sort Mean</th>
-              <th class="px-3 py-2.5 font-medium text-right cursor-pointer hover:text-[var(--foreground)]" data-sort="median_ms">Median</th>
-              <th class="px-3 py-2.5 font-medium text-right cursor-pointer hover:text-[var(--foreground)]" data-sort="ratio">vs. Baseline</th>
-              <th class="px-3 py-2.5 font-medium text-right cursor-pointer hover:text-[var(--foreground)]" data-sort="wall_ms">Wall Mean</th>
-              <th class="px-3 py-2.5 font-medium text-right cursor-pointer hover:text-[var(--foreground)]" data-sort="compile_ms">Compile</th>
-              <th class="px-4 py-2.5 font-medium text-right cursor-pointer hover:text-[var(--foreground)]" data-sort="size_kb">Size</th>
-            </tr>
-          </thead>
+          <thead id="table-head"></thead>
           <tbody id="table-body" class="divide-y divide-[var(--card-border)]"></tbody>
         </table>
       </div>
     </section>
 
+    <!-- Global Caveats -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2">
+      <h2 class="text-sm font-semibold text-[var(--foreground)]">Neutral Methodology &amp; Caveats</h2>
+      <p id="suite-caveat" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+    </section>
+
     <footer class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2 pb-2">
-      <span>Methodology: Single-session interleaved/shuffled rounds (1 warmup + 7 runs compiled/JIT, 1 warmup + 5 runs Python), ranked by median internal sort time.</span>
-      <span class="font-mono">linux/amd64 · Ubuntu 24.04</span>
+      <span>Measured via interleaved shuffled rounds &amp; minimal C probe (<code>rss_probe.c</code>) on Ubuntu 24.04 x86-64.</span>
+      <span class="font-mono">Source: results/bubble-sort.json &amp; results/multi-suite.json</span>
     </footer>
   </div>
 
   <script>
+    const RAW_DATA = {
+  "bubble_sort": {
+    "checksum": "11240847207549945217",
+    "results": {
+      "raw-binary": {
+        "median_ms": 83.14,
+        "mean_ms": 91.47,
+        "min_ms": 80.64,
+        "max_ms": 145.02,
+        "iqr_ms": 2.55,
+        "cv_pct": 25.8,
+        "wall_med_ms": 84.2,
+        "compile_ms": 55.9,
+        "size_kb": 0.83
+      },
+      "asm": {
+        "median_ms": 85.0,
+        "mean_ms": 102.69,
+        "min_ms": 81.78,
+        "max_ms": 138.53,
+        "iqr_ms": 54.83,
+        "cv_pct": 25.5,
+        "wall_med_ms": 87.94,
+        "compile_ms": 98.3,
+        "size_kb": 16.3
+      },
+      "zig": {
+        "median_ms": 83.29,
+        "mean_ms": 89.94,
+        "min_ms": 79.32,
+        "max_ms": 117.12,
+        "iqr_ms": 23.35,
+        "cv_pct": 16.3,
+        "wall_med_ms": 84.63,
+        "compile_ms": 27014.7,
+        "size_kb": 3920.0
+      },
+      "c": {
+        "median_ms": 122.96,
+        "mean_ms": 122.93,
+        "min_ms": 119.28,
+        "max_ms": 127.17,
+        "iqr_ms": 2.6,
+        "cv_pct": 2.0,
+        "wall_med_ms": 125.88,
+        "compile_ms": 154.8,
+        "size_kb": 16.0
+      },
+      "c-clang": {
+        "median_ms": 127.18,
+        "mean_ms": 127.27,
+        "min_ms": 125.25,
+        "max_ms": 129.34,
+        "iqr_ms": 2.91,
+        "cv_pct": 1.3,
+        "wall_med_ms": 130.12,
+        "compile_ms": 620.4,
+        "size_kb": 16.0
+      },
+      "cpp": {
+        "median_ms": 155.04,
+        "mean_ms": 174.17,
+        "min_ms": 148.17,
+        "max_ms": 242.08,
+        "iqr_ms": 61.96,
+        "cv_pct": 21.5,
+        "wall_med_ms": 160.05,
+        "compile_ms": 1722.9,
+        "size_kb": 16.8
+      },
+      "cpp-clang": {
+        "median_ms": 130.32,
+        "mean_ms": 133.67,
+        "min_ms": 125.14,
+        "max_ms": 145.81,
+        "iqr_ms": 17.03,
+        "cv_pct": 6.3,
+        "wall_med_ms": 134.84,
+        "compile_ms": 2067.8,
+        "size_kb": 16.7
+      },
+      "rust": {
+        "median_ms": 126.64,
+        "mean_ms": 145.29,
+        "min_ms": 121.78,
+        "max_ms": 205.79,
+        "iqr_ms": 66.96,
+        "cv_pct": 24.9,
+        "wall_med_ms": 129.93,
+        "compile_ms": 165.4,
+        "size_kb": 449.3
+      },
+      "fortran": {
+        "median_ms": 140.82,
+        "mean_ms": 142.86,
+        "min_ms": 138.86,
+        "max_ms": 147.52,
+        "iqr_ms": 5.82,
+        "cv_pct": 2.4,
+        "wall_med_ms": 144.92,
+        "compile_ms": 209.1,
+        "size_kb": 16.5
+      },
+      "go": {
+        "median_ms": 155.49,
+        "mean_ms": 154.45,
+        "min_ms": 150.22,
+        "max_ms": 159.89,
+        "iqr_ms": 6.67,
+        "cv_pct": 2.4,
+        "wall_med_ms": 159.16,
+        "compile_ms": 806.8,
+        "size_kb": 2198.2
+      },
+      "ada": {
+        "median_ms": 166.0,
+        "mean_ms": 173.65,
+        "min_ms": 155.44,
+        "max_ms": 225.53,
+        "iqr_ms": 21.04,
+        "cv_pct": 14.0,
+        "wall_med_ms": 171.91,
+        "compile_ms": 630.9,
+        "size_kb": 41.7
+      },
+      "mojo": {
+        "median_ms": 161.23,
+        "mean_ms": 162.14,
+        "min_ms": 158.32,
+        "max_ms": 169.7,
+        "iqr_ms": 4.88,
+        "cv_pct": 2.4,
+        "wall_med_ms": 176.29,
+        "compile_ms": 3178.2,
+        "size_kb": 45.7
+      },
+      "csharp": {
+        "median_ms": 279.69,
+        "mean_ms": 295.63,
+        "min_ms": 273.17,
+        "max_ms": 390.39,
+        "iqr_ms": 15.09,
+        "cv_pct": 14.3,
+        "wall_med_ms": 351.92,
+        "compile_ms": 8638.3,
+        "size_kb": 6.0
+      },
+      "java": {
+        "median_ms": 250.22,
+        "mean_ms": 250.76,
+        "min_ms": 242.48,
+        "max_ms": 262.08,
+        "iqr_ms": 3.03,
+        "cv_pct": 2.3,
+        "wall_med_ms": 334.89,
+        "compile_ms": 1126.1,
+        "size_kb": 1.79
+      },
+      "javascript": {
+        "median_ms": 216.04,
+        "mean_ms": 230.07,
+        "min_ms": 210.23,
+        "max_ms": 323.19,
+        "iqr_ms": 4.99,
+        "cv_pct": 17.9,
+        "wall_med_ms": 296.33,
+        "compile_ms": 0.0,
+        "size_kb": 1.81
+      },
+      "cobol": {
+        "median_ms": 3031.77,
+        "mean_ms": 3100.16,
+        "min_ms": 2969.63,
+        "max_ms": 3283.39,
+        "iqr_ms": 226.18,
+        "cv_pct": 4.0,
+        "wall_med_ms": 3539.56,
+        "compile_ms": 361.3,
+        "size_kb": 23.1
+      },
+      "python3.10": {
+        "median_ms": 13259.41,
+        "mean_ms": 13427.79,
+        "min_ms": 12931.11,
+        "max_ms": 14032.03,
+        "iqr_ms": 916.4,
+        "cv_pct": 3.6,
+        "wall_med_ms": 13293.87,
+        "compile_ms": 0.0,
+        "size_kb": 1.37
+      },
+      "python3.15": {
+        "median_ms": 5782.06,
+        "mean_ms": 5890.02,
+        "min_ms": 5638.86,
+        "max_ms": 6531.48,
+        "iqr_ms": 527.22,
+        "cv_pct": 6.2,
+        "wall_med_ms": 5811.22,
+        "compile_ms": 0.0,
+        "size_kb": 1.37
+      },
+      "pypy": {
+        "median_ms": 454.35,
+        "mean_ms": 415.63,
+        "min_ms": 330.21,
+        "max_ms": 507.4,
+        "iqr_ms": 155.51,
+        "cv_pct": 19.1,
+        "wall_med_ms": 509.58,
+        "compile_ms": 0.0,
+        "size_kb": 1.37
+      }
+    }
+  },
+  "matrix_mul": {
+    "checksum": "-2611575",
+    "results": {
+      "ada": {
+        "rank": 1,
+        "median_ms": 4.51,
+        "mean_ms": 4.542,
+        "min_ms": 4.362,
+        "max_ms": 4.767,
+        "wall_med_ms": 10.854,
+        "ratio": 1.0
+      },
+      "c": {
+        "rank": 2,
+        "median_ms": 5.64,
+        "mean_ms": 5.558,
+        "min_ms": 5.156,
+        "max_ms": 5.723,
+        "wall_med_ms": 9.32,
+        "ratio": 1.25
+      },
+      "cpp-clang": {
+        "rank": 3,
+        "median_ms": 5.784,
+        "mean_ms": 6.47,
+        "min_ms": 5.214,
+        "max_ms": 9.114,
+        "wall_med_ms": 11.379,
+        "ratio": 1.28
+      },
+      "rust": {
+        "rank": 4,
+        "median_ms": 6.831,
+        "mean_ms": 6.976,
+        "min_ms": 6.646,
+        "max_ms": 7.482,
+        "wall_med_ms": 10.734,
+        "ratio": 1.51
+      },
+      "c-clang": {
+        "rank": 5,
+        "median_ms": 7.039,
+        "mean_ms": 7.023,
+        "min_ms": 6.741,
+        "max_ms": 7.303,
+        "wall_med_ms": 10.842,
+        "ratio": 1.56
+      },
+      "cpp": {
+        "rank": 6,
+        "median_ms": 7.232,
+        "mean_ms": 7.268,
+        "min_ms": 7.134,
+        "max_ms": 7.437,
+        "wall_med_ms": 12.982,
+        "ratio": 1.6
+      },
+      "zig": {
+        "rank": 7,
+        "median_ms": 10.591,
+        "mean_ms": 11.066,
+        "min_ms": 10.303,
+        "max_ms": 13.265,
+        "wall_med_ms": 13.004,
+        "ratio": 2.35
+      },
+      "fortran": {
+        "rank": 8,
+        "median_ms": 17.05,
+        "mean_ms": 17.118,
+        "min_ms": 16.847,
+        "max_ms": 17.549,
+        "wall_med_ms": 22.001,
+        "ratio": 3.78
+      },
+      "go": {
+        "rank": 9,
+        "median_ms": 23.235,
+        "mean_ms": 23.286,
+        "min_ms": 22.965,
+        "max_ms": 23.908,
+        "wall_med_ms": 27.114,
+        "ratio": 5.15
+      },
+      "mojo": {
+        "rank": 10,
+        "median_ms": 26.839,
+        "mean_ms": 26.959,
+        "min_ms": 26.334,
+        "max_ms": 27.609,
+        "wall_med_ms": 42.13,
+        "ratio": 5.95
+      },
+      "java": {
+        "rank": 11,
+        "median_ms": 34.216,
+        "mean_ms": 34.425,
+        "min_ms": 32.859,
+        "max_ms": 36.853,
+        "wall_med_ms": 121.835,
+        "ratio": 7.59
+      },
+      "csharp": {
+        "rank": 12,
+        "median_ms": 62.63,
+        "mean_ms": 63.479,
+        "min_ms": 62.093,
+        "max_ms": 65.219,
+        "wall_med_ms": 130.181,
+        "ratio": 13.89
+      },
+      "pypy": {
+        "rank": 13,
+        "median_ms": 64.835,
+        "mean_ms": 64.929,
+        "min_ms": 63.341,
+        "max_ms": 66.58,
+        "wall_med_ms": 146.88,
+        "ratio": 14.38
+      },
+      "javascript": {
+        "rank": 14,
+        "median_ms": 75.052,
+        "mean_ms": 74.296,
+        "min_ms": 71.672,
+        "max_ms": 76.354,
+        "wall_med_ms": 170.39,
+        "ratio": 16.64
+      },
+      "python3.15": {
+        "rank": 15,
+        "median_ms": 1497.596,
+        "mean_ms": 1504.28,
+        "min_ms": 1496.933,
+        "max_ms": 1518.312,
+        "wall_med_ms": 1577.37,
+        "ratio": 332.04
+      },
+      "python3.10": {
+        "rank": 16,
+        "median_ms": 3892.93,
+        "mean_ms": 3872.797,
+        "min_ms": 3827.489,
+        "max_ms": 3897.971,
+        "wall_med_ms": 3991.624,
+        "ratio": 863.13
+      }
+    }
+  },
+  "file_io": {
+    "checksum": "6135652",
+    "results": {
+      "zig": {
+        "rank": 1,
+        "median_ms": 121.466,
+        "mean_ms": 125.877,
+        "min_ms": 120.504,
+        "max_ms": 135.661,
+        "wall_med_ms": 125.084,
+        "ratio": 1.0,
+        "write_med_ms": 78.536,
+        "seq_med_ms": 8.0,
+        "rand_med_ms": 35.444
+      },
+      "cpp": {
+        "rank": 2,
+        "median_ms": 121.85,
+        "mean_ms": 126.69,
+        "min_ms": 120.127,
+        "max_ms": 138.091,
+        "wall_med_ms": 128.645,
+        "ratio": 1.0,
+        "write_med_ms": 79.48,
+        "seq_med_ms": 8.104,
+        "rand_med_ms": 34.702
+      },
+      "cpp-clang": {
+        "rank": 3,
+        "median_ms": 130.345,
+        "mean_ms": 129.047,
+        "min_ms": 120.735,
+        "max_ms": 136.06,
+        "wall_med_ms": 137.901,
+        "ratio": 1.07,
+        "write_med_ms": 84.856,
+        "seq_med_ms": 8.197,
+        "rand_med_ms": 37.21
+      },
+      "c-clang": {
+        "rank": 4,
+        "median_ms": 150.305,
+        "mean_ms": 153.249,
+        "min_ms": 139.911,
+        "max_ms": 169.531,
+        "wall_med_ms": 155.227,
+        "ratio": 1.24,
+        "write_med_ms": 81.3,
+        "seq_med_ms": 8.632,
+        "rand_med_ms": 60.373
+      },
+      "c": {
+        "rank": 5,
+        "median_ms": 151.801,
+        "mean_ms": 151.998,
+        "min_ms": 141.991,
+        "max_ms": 162.201,
+        "wall_med_ms": 156.966,
+        "ratio": 1.25,
+        "write_med_ms": 81.551,
+        "seq_med_ms": 7.917,
+        "rand_med_ms": 62.333
+      },
+      "rust": {
+        "rank": 6,
+        "median_ms": 152.535,
+        "mean_ms": 152.584,
+        "min_ms": 150.055,
+        "max_ms": 155.162,
+        "wall_med_ms": 158.29,
+        "ratio": 1.26,
+        "write_med_ms": 84.964,
+        "seq_med_ms": 8.723,
+        "rand_med_ms": 59.279
+      },
+      "go": {
+        "rank": 7,
+        "median_ms": 163.463,
+        "mean_ms": 160.105,
+        "min_ms": 149.453,
+        "max_ms": 167.397,
+        "wall_med_ms": 169.186,
+        "ratio": 1.35,
+        "write_med_ms": 105.687,
+        "seq_med_ms": 10.374,
+        "rand_med_ms": 43.702
+      },
+      "javascript": {
+        "rank": 8,
+        "median_ms": 167.593,
+        "mean_ms": 167.964,
+        "min_ms": 163.814,
+        "max_ms": 172.485,
+        "wall_med_ms": 229.65,
+        "ratio": 1.38,
+        "write_med_ms": 94.622,
+        "seq_med_ms": 14.598,
+        "rand_med_ms": 57.84
+      },
+      "csharp": {
+        "rank": 9,
+        "median_ms": 174.956,
+        "mean_ms": 172.854,
+        "min_ms": 165.865,
+        "max_ms": 177.74,
+        "wall_med_ms": 233.829,
+        "ratio": 1.44,
+        "write_med_ms": 99.114,
+        "seq_med_ms": 9.305,
+        "rand_med_ms": 65.799
+      },
+      "java": {
+        "rank": 10,
+        "median_ms": 182.133,
+        "mean_ms": 183.102,
+        "min_ms": 179.509,
+        "max_ms": 187.664,
+        "wall_med_ms": 276.385,
+        "ratio": 1.5,
+        "write_med_ms": 102.337,
+        "seq_med_ms": 10.944,
+        "rand_med_ms": 69.813
+      },
+      "python3.10": {
+        "rank": 11,
+        "median_ms": 213.636,
+        "mean_ms": 213.636,
+        "min_ms": 205.032,
+        "max_ms": 222.241,
+        "wall_med_ms": 240.361,
+        "ratio": 1.76,
+        "write_med_ms": 92.386,
+        "seq_med_ms": 14.165,
+        "rand_med_ms": 107.086
+      },
+      "pypy": {
+        "rank": 12,
+        "median_ms": 283.515,
+        "mean_ms": 284.896,
+        "min_ms": 279.172,
+        "max_ms": 292.001,
+        "wall_med_ms": 331.364,
+        "ratio": 2.33,
+        "write_med_ms": 135.595,
+        "seq_med_ms": 28.977,
+        "rand_med_ms": 119.741
+      },
+      "python3.15": {
+        "rank": 13,
+        "median_ms": 356.342,
+        "mean_ms": 356.342,
+        "min_ms": 345.786,
+        "max_ms": 366.899,
+        "wall_med_ms": 380.342,
+        "ratio": 2.93,
+        "write_med_ms": 66.422,
+        "seq_med_ms": 3.962,
+        "rand_med_ms": 285.958
+      }
+    }
+  },
+  "mem_alloc": {
+    "checksum": "50993664",
+    "results": {
+      "zig": {
+        "rank": 1,
+        "median_ms": 9.553,
+        "mean_ms": 9.891,
+        "min_ms": 8.851,
+        "max_ms": 11.346,
+        "wall_med_ms": 10.699,
+        "ratio": 1.0
+      },
+      "c-clang": {
+        "rank": 2,
+        "median_ms": 27.94,
+        "mean_ms": 27.823,
+        "min_ms": 26.83,
+        "max_ms": 28.789,
+        "wall_med_ms": 30.521,
+        "ratio": 2.92
+      },
+      "c": {
+        "rank": 3,
+        "median_ms": 28.617,
+        "mean_ms": 29.553,
+        "min_ms": 27.295,
+        "max_ms": 32.753,
+        "wall_med_ms": 31.559,
+        "ratio": 3.0
+      },
+      "cpp": {
+        "rank": 4,
+        "median_ms": 43.752,
+        "mean_ms": 44.54,
+        "min_ms": 42.406,
+        "max_ms": 46.969,
+        "wall_med_ms": 49.28,
+        "ratio": 4.58
+      },
+      "cpp-clang": {
+        "rank": 5,
+        "median_ms": 46.4,
+        "mean_ms": 46.295,
+        "min_ms": 43.906,
+        "max_ms": 48.233,
+        "wall_med_ms": 50.693,
+        "ratio": 4.86
+      },
+      "rust": {
+        "rank": 6,
+        "median_ms": 51.785,
+        "mean_ms": 52.65,
+        "min_ms": 50.714,
+        "max_ms": 55.066,
+        "wall_med_ms": 54.892,
+        "ratio": 5.42
+      },
+      "csharp": {
+        "rank": 7,
+        "median_ms": 126.419,
+        "mean_ms": 130.748,
+        "min_ms": 121.969,
+        "max_ms": 152.483,
+        "wall_med_ms": 190.468,
+        "ratio": 13.23
+      },
+      "pypy": {
+        "rank": 8,
+        "median_ms": 189.996,
+        "mean_ms": 184.563,
+        "min_ms": 170.241,
+        "max_ms": 194.896,
+        "wall_med_ms": 237.173,
+        "ratio": 19.89
+      },
+      "java": {
+        "rank": 9,
+        "median_ms": 192.608,
+        "mean_ms": 218.95,
+        "min_ms": 188.261,
+        "max_ms": 324.76,
+        "wall_med_ms": 293.262,
+        "ratio": 20.16
+      },
+      "python3.15": {
+        "rank": 10,
+        "median_ms": 219.108,
+        "mean_ms": 217.552,
+        "min_ms": 210.426,
+        "max_ms": 223.124,
+        "wall_med_ms": 244.985,
+        "ratio": 22.94
+      },
+      "python3.10": {
+        "rank": 11,
+        "median_ms": 301.546,
+        "mean_ms": 309.234,
+        "min_ms": 296.499,
+        "max_ms": 329.656,
+        "wall_med_ms": 325.7,
+        "ratio": 31.57
+      },
+      "go": {
+        "rank": 12,
+        "median_ms": 319.023,
+        "mean_ms": 322.994,
+        "min_ms": 296.266,
+        "max_ms": 358.669,
+        "wall_med_ms": 323.546,
+        "ratio": 33.39
+      },
+      "javascript": {
+        "rank": 13,
+        "median_ms": 1034.006,
+        "mean_ms": 1036.816,
+        "min_ms": 1007.447,
+        "max_ms": 1077.033,
+        "wall_med_ms": 1120.879,
+        "ratio": 108.24
+      }
+    }
+  },
+  "launch_time": {
+    "raw-binary": {
+      "median_ms": 0.5,
+      "min_ms": 0.41,
+      "max_ms": 0.56
+    },
+    "asm": {
+      "median_ms": 2.27,
+      "min_ms": 2.22,
+      "max_ms": 2.44
+    },
+    "zig": {
+      "median_ms": 0.81,
+      "min_ms": 0.75,
+      "max_ms": 0.89
+    },
+    "c": {
+      "median_ms": 2.26,
+      "min_ms": 2.12,
+      "max_ms": 2.34
+    },
+    "c-clang": {
+      "median_ms": 2.23,
+      "min_ms": 2.12,
+      "max_ms": 2.53
+    },
+    "cpp": {
+      "median_ms": 3.68,
+      "min_ms": 3.64,
+      "max_ms": 3.88
+    },
+    "cpp-clang": {
+      "median_ms": 3.81,
+      "min_ms": 3.78,
+      "max_ms": 4.01
+    },
+    "rust": {
+      "median_ms": 2.74,
+      "min_ms": 2.7,
+      "max_ms": 2.96
+    },
+    "fortran": {
+      "median_ms": 3.23,
+      "min_ms": 3.12,
+      "max_ms": 3.61
+    },
+    "go": {
+      "median_ms": 2.36,
+      "min_ms": 2.24,
+      "max_ms": 2.64
+    },
+    "ada": {
+      "median_ms": 4.13,
+      "min_ms": 4.01,
+      "max_ms": 4.75
+    },
+    "mojo": {
+      "median_ms": 15.01,
+      "min_ms": 14.29,
+      "max_ms": 22.79
+    },
+    "csharp": {
+      "median_ms": 89.47,
+      "min_ms": 70.52,
+      "max_ms": 105.23
+    },
+    "java": {
+      "median_ms": 149.43,
+      "min_ms": 137.26,
+      "max_ms": 177.83
+    },
+    "javascript": {
+      "median_ms": 138.87,
+      "min_ms": 66.66,
+      "max_ms": 183.63
+    },
+    "cobol": {
+      "median_ms": 13.98,
+      "min_ms": 12.73,
+      "max_ms": 15.23
+    },
+    "python3.10": {
+      "median_ms": 23.43,
+      "min_ms": 22.38,
+      "max_ms": 27.29
+    },
+    "python3.15": {
+      "median_ms": 22.55,
+      "min_ms": 22.3,
+      "max_ms": 31.61
+    },
+    "pypy": {
+      "median_ms": 42.21,
+      "min_ms": 41.0,
+      "max_ms": 44.12
+    }
+  },
+  "memory_rss": {
+    "raw-binary": {
+      "peak_rss_kb": 0,
+      "peak_rss_mb": 0.0
+    },
+    "asm": {
+      "peak_rss_kb": 640,
+      "peak_rss_mb": 0.62
+    },
+    "zig": {
+      "peak_rss_kb": 384,
+      "peak_rss_mb": 0.38
+    },
+    "c": {
+      "peak_rss_kb": 640,
+      "peak_rss_mb": 0.62
+    },
+    "c-clang": {
+      "peak_rss_kb": 640,
+      "peak_rss_mb": 0.62
+    },
+    "cpp": {
+      "peak_rss_kb": 1664,
+      "peak_rss_mb": 1.62
+    },
+    "cpp-clang": {
+      "peak_rss_kb": 1664,
+      "peak_rss_mb": 1.62
+    },
+    "rust": {
+      "peak_rss_kb": 992,
+      "peak_rss_mb": 0.97
+    },
+    "fortran": {
+      "peak_rss_kb": 1024,
+      "peak_rss_mb": 1.0
+    },
+    "go": {
+      "peak_rss_kb": 1904,
+      "peak_rss_mb": 1.86
+    },
+    "ada": {
+      "peak_rss_kb": 3564,
+      "peak_rss_mb": 3.48
+    },
+    "mojo": {
+      "peak_rss_kb": 8532,
+      "peak_rss_mb": 8.33
+    },
+    "csharp": {
+      "peak_rss_kb": 18944,
+      "peak_rss_mb": 18.5
+    },
+    "java": {
+      "peak_rss_kb": 42928,
+      "peak_rss_mb": 41.92
+    },
+    "javascript": {
+      "peak_rss_kb": 30840,
+      "peak_rss_mb": 30.12
+    },
+    "cobol": {
+      "peak_rss_kb": 4044,
+      "peak_rss_mb": 3.95
+    },
+    "python3.10": {
+      "peak_rss_kb": 6528,
+      "peak_rss_mb": 6.38
+    },
+    "python3.15": {
+      "peak_rss_kb": 10820,
+      "peak_rss_mb": 10.57
+    },
+    "pypy": {
+      "peak_rss_kb": 76800,
+      "peak_rss_mb": 75.0
+    }
+  }
+};
+
     const CAT_META = {
-      native:      { label: 'Native / AOT',    color: 'var(--chart-1)' },
-      jit:         { label: 'JIT / Managed',   color: 'var(--chart-2)' },
-      cobol:       { label: 'COBOL (libcob)',  color: 'var(--chart-3)' },
-      interpreted: { label: 'Interpreted',     color: 'var(--chart-4)' },
+      native:      { label: 'Native / AOT',  color: 'var(--chart-1)' },
+      jit:         { label: 'JIT / Managed', color: 'var(--chart-2)' },
+      cobol:       { label: 'COBOL',         color: 'var(--chart-3)' },
+      interpreted: { label: 'Interpreted',   color: 'var(--chart-4)' },
     };
 
-    const DATA = [
-      {
-        id: 'zig', name: 'Zig 0.17.1', runtime: 'zig 0.17.1 · -O ReleaseFast', cat: 'native',
-        mean_ms: 89.94, median_ms: 83.29, min_ms: 79.32, max_ms: 117.12, sd_ms: 14.65, wall_ms: 84.63, compile_ms: 27014.7, size_kb: 3920.0, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'zig build-exe -O ReleaseFast bubble_sort.zig -femit-bin=bubble-sort-zig',
-        note: '#1 overall! Out-of-the-box ReleaseFast beat hand-tuned x86-64 assembly (79.01 ms), raw ELF64 (80.97 ms), C, and Rust with only 1.41 ms startup overhead.'
-      },
-      {
-        id: 'asm', name: 'x86-64 Assembly', runtime: 'GNU as 2.42 · Intel syntax', cat: 'native',
-        mean_ms: 102.69, median_ms: 85.00, min_ms: 81.78, max_ms: 138.53, sd_ms: 26.19, wall_ms: 87.94, compile_ms: 98.3, size_kb: 16.3, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'gcc bubble_sort.s -o bubble-sort-asm',
-        note: 'Hand-tuned branchless inner loop using cmp + 3× cmova and carrying the running maximum in rax (only 1 load + 1 store per iteration).'
-      },
-      {
-        id: 'raw-binary', name: 'Raw ELF64 Binary', runtime: 'Direct x86-64 opcodes · no libc', cat: 'native',
-        mean_ms: 91.47, median_ms: 83.14, min_ms: 80.64, max_ms: 145.02, sd_ms: 23.64, wall_ms: 84.20, compile_ms: 55.9, size_kb: 0.83, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'python3 gen_elf.py && ./bubble-sort-raw 10000 42',
-        note: '850-byte standalone ELF64 executable emitted directly byte-for-byte with zero compiler, assembler, linker, or libc. Only 1.12 ms startup overhead via direct Linux syscalls (228, 1, 60).'
-      },
-      {
-        id: 'c', name: 'C (GCC 13)', runtime: 'gcc 13.3.0 · -O3 -fno-tree-vectorize', cat: 'native',
-        mean_ms: 122.93, median_ms: 122.96, min_ms: 119.28, max_ms: 127.17, sd_ms: 2.42, wall_ms: 125.88, compile_ms: 154.8, size_kb: 16.0, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'gcc -O3 -fno-tree-vectorize -std=c17 bubble_sort.c -o bubble-sort-c',
-        note: 'Disabling GCC 13\'s SLP vectorization fixed a 2.70× regression (from 325.95 ms down to 120.55 ms).'
-      },
-      {
-        id: 'rust', name: 'Rust', runtime: 'rustc 1.100.0 (LLVM) · --release', cat: 'native',
-        mean_ms: 145.29, median_ms: 126.64, min_ms: 121.78, max_ms: 205.79, sd_ms: 36.15, wall_ms: 129.93, compile_ms: 165.4, size_kb: 449.3, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'cargo build --release',
-        note: 'LLVM automatically emitted branchless cmov instructions out of the box with zero special flags.'
-      },
-      {
-        id: 'c-clang', name: 'C (Clang 18)', runtime: 'clang 18.1.3 (LLVM) · -O3', cat: 'native',
-        mean_ms: 127.27, median_ms: 127.18, min_ms: 125.25, max_ms: 129.34, sd_ms: 1.66, wall_ms: 130.12, compile_ms: 620.4, size_kb: 16.0, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'clang -O3 -std=c17 bubble_sort.c -o bubble-sort-c-clang',
-        note: 'Matches Rust and Clang++ within ~2–3 ms because all three share the LLVM optimizer backend.'
-      },
-      {
-        id: 'cpp-clang', name: 'C++ (Clang++ 18)', runtime: 'clang++ 18.1.3 (LLVM) · -O3', cat: 'native',
-        mean_ms: 133.67, median_ms: 130.32, min_ms: 125.14, max_ms: 145.81, sd_ms: 8.45, wall_ms: 134.84, compile_ms: 2067.8, size_kb: 16.7, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'clang++ -O3 -std=c++20 bubble_sort.cpp -o bubble-sort-cpp-clang',
-        note: 'Uses std::vector<uint64_t> and std::swap; virtually tied with C (Clang) and Rust.'
-      },
-      {
-        id: 'fortran', name: 'Fortran', runtime: 'gfortran 13.3.0 · -O3 -fwrapv', cat: 'native',
-        mean_ms: 142.86, median_ms: 140.82, min_ms: 138.86, max_ms: 147.52, sd_ms: 3.49, wall_ms: 144.92, compile_ms: 209.1, size_kb: 16.5, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'gfortran -O3 -fwrapv bubble_sort.f90 -o bubble-sort-fortran',
-        note: 'Fortran 2008 free-form implementation outperformed Ada, G++ 13, Mojo, Go, Node.js, Java 25, and C# (.NET 10).'
-      },
-      {
-        id: 'ada', name: 'Ada', runtime: 'GNAT 13.3.0 · -O3 -fno-tree-vectorize -gnatp', cat: 'native',
-        mean_ms: 173.65, median_ms: 166.00, min_ms: 155.44, max_ms: 225.53, sd_ms: 24.28, wall_ms: 171.91, compile_ms: 630.9, size_kb: 41.7, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'gnatmake -f -O3 -fno-tree-vectorize -gnatp bubble_sort.adb -o bubble-sort-ada',
-        note: 'Hit the exact same GCC 13 SLP vectorizer bug (310 ms at plain -O3 → 155.2 ms with -fno-tree-vectorize). Uses Interfaces.Unsigned_64 for exact modular wrapping.'
-      },
-      {
-        id: 'cpp', name: 'C++ (G++ 13)', runtime: 'g++ 13.3.0 · -O2 -march=native', cat: 'native',
-        mean_ms: 174.17, median_ms: 155.04, min_ms: 148.17, max_ms: 242.08, sd_ms: 37.40, wall_ms: 160.05, compile_ms: 1722.9, size_kb: 16.8, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'g++ -O2 -march=native -std=c++20 bubble_sort.cpp -o bubble-sort-cpp',
-        note: 'Nearly 2× faster than plain g++ -O3 (304.35 ms), virtually tied with Ada (GNAT 13).'
-      },
-      {
-        id: 'mojo', name: 'Mojo 1.3', runtime: 'Mojo 1.3.0 (MLIR/LLVM)', cat: 'native',
-        mean_ms: 162.14, median_ms: 161.23, min_ms: 158.32, max_ms: 169.70, sd_ms: 3.82, wall_ms: 176.29, compile_ms: 3178.2, size_kb: 45.7, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'mojo build bubble_sort.mojo -o bubble-sort-mojo',
-        note: 'Python-like syntax compiled to a 45.7 KB native binary! 36.6× faster than CPython 3.15 and 87.0× faster than CPython 3.10 with ultra-low variance (SD 0.75 ms).'
-      },
-      {
-        id: 'go', name: 'Go', runtime: 'go1.24.3 linux/amd64', cat: 'native',
-        mean_ms: 154.45, median_ms: 155.49, min_ms: 150.22, max_ms: 159.89, sd_ms: 3.78, wall_ms: 159.16, compile_ms: 806.8, size_kb: 2198.2, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'go build -o bubble-sort-go .',
-        note: 'Strong native performance with ~3.1 ms startup overhead and ~2.15 MB statically linked binary (includes Go runtime & GC).'
-      },
-      {
-        id: 'javascript', name: 'JavaScript', runtime: 'Node.js v22.23.5 (V8)', cat: 'jit',
-        mean_ms: 230.07, median_ms: 216.04, min_ms: 210.23, max_ms: 323.19, sd_ms: 41.14, wall_ms: 296.33, compile_ms: 0.0, size_kb: 1.81, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'node bubble_sort.js 10000 42',
-        note: 'Fastest managed/JIT runtime in this benchmark! Uses Float64Array (8 bytes/element, exact for 32-bit values) + BigInt for checksum.'
-      },
-      {
-        id: 'java', name: 'Java 25', runtime: 'OpenJDK 25.0.5.1 (HotSpot C2)', cat: 'jit',
-        mean_ms: 250.76, median_ms: 250.22, min_ms: 242.48, max_ms: 262.08, sd_ms: 5.82, wall_ms: 334.89, compile_ms: 1126.1, size_kb: 1.79, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'javac BubbleSort.java && java BubbleSort 10000 42',
-        note: 'Uses Long.compareUnsigned for exact unsigned parity. At N=25,000, JVM & .NET converge to almost identical steady-state speeds.'
-      },
-      {
-        id: 'csharp', name: 'C# (.NET 10)', runtime: '.NET SDK 10.0.115 / Runtime 10.0.15', cat: 'jit',
-        mean_ms: 295.63, median_ms: 279.69, min_ms: 273.17, max_ms: 390.39, sd_ms: 42.15, wall_ms: 351.92, compile_ms: 8638.3, size_kb: 6.0, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'dotnet build -c Release && dotnet bubble-sort.dll 10000 42',
-        note: 'Native ulong support with ~71 ms process/JIT startup overhead. Converges with Java 25 at larger N (1,758 vs 1,746 ms at N=25,000).'
-      },
-      {
-        id: 'pypy', name: 'PyPy 8.0.1 (3.12)', runtime: 'PyPy 8.0.1 · tracing JIT (Python 3.12.15)', cat: 'jit',
-        mean_ms: 415.63, median_ms: 454.35, min_ms: 330.21, max_ms: 507.40, sd_ms: 79.30,
-        wall_ms: 509.58, compile_ms: 0.0, size_kb: 1.4, runs: '1 warmup + 7 runs',
-        cmd: 'pypy3.12 bubble_sort.py 10000 42',
-        note: 'Exact same untouched bubble_sort.py script run on PyPy\'s tracing JIT: 12.7× faster than CPython 3.15.2 and 29.2× faster than CPython 3.10.22 (median), with min 330 ms!'
-      },
-      {
-        id: 'cobol', name: 'COBOL', runtime: 'GnuCOBOL 3.1.2.0 · -O2 -fnotrunc', cat: 'cobol',
-        mean_ms: 3100.16, median_ms: 3031.77, min_ms: 2969.63, max_ms: 3283.39, sd_ms: 122.77, wall_ms: 3539.56, compile_ms: 361.3, size_kb: 23.1, runs: '1 warmup + 7 shuffled runs',
-        cmd: 'cobc -x -free -O2 -fnotrunc -A "-O3 -fno-tree-vectorize" bubble_sort.cob',
-        note: 'Compiled to native code via C + libcob. Nearly 2× faster than Python 3.15, with ~520 ms untimed wall overhead from pure-COBOL 64-bit XOR checksum.'
-      },
-      {
-        id: 'python3.15', name: 'Python 3.15.2', runtime: 'CPython 3.15.2 (via uv)', cat: 'interpreted',
-        mean_ms: 5890.02, median_ms: 5782.06, min_ms: 5638.86, max_ms: 6531.48, sd_ms: 367.14, wall_ms: 5811.22, compile_ms: 0.0, size_kb: 1.37, runs: '1 warmup + 5 shuffled runs',
-        cmd: 'python3.15 bubble_sort.py 10000 42',
-        note: '2.38× faster than Python 3.10.22 on the exact same pure-Python script thanks to CPython 3.11–3.15 specializing adaptive interpreter & optimizations.'
-      },
-      {
-        id: 'python3.10', name: 'Python 3.10.22', runtime: 'CPython 3.10.22 (via pyenv)', cat: 'interpreted',
-        mean_ms: 13427.79, median_ms: 13259.41, min_ms: 12931.11, max_ms: 14032.03, sd_ms: 476.92, wall_ms: 13293.87, compile_ms: 0.0, size_kb: 1.37, runs: '1 warmup + 5 shuffled runs',
-        cmd: 'python3.10 bubble_sort.py 10000 42',
-        note: 'Baseline pre-PEP-659 interpreter. Runs the exact same bubble_sort.py file as Python 3.15.2 with bit-exact FNV-1a checksum.'
-      }
-    ].map((d, i) => ({
-      ...d,
-      rank: i + 1,
-      overhead_ms: Math.max(0, +(d.wall_ms - d.mean_ms).toFixed(2)),
-    }));
+    const LANG_META = {
+      'raw-binary': { name: 'Raw ELF64 Binary', runtime: 'Direct x86-64 opcodes · no libc', cat: 'native', note: '850-byte standalone ELF64 executable using direct Linux syscalls (228, 1, 60).' },
+      'asm':        { name: 'x86-64 Assembly',  runtime: 'GNU as 2.42 · Intel syntax', cat: 'native', note: 'Hand-tuned branchless cmova swap with register-carried running maximum.' },
+      'zig':        { name: 'Zig 0.17.1',       runtime: 'zig 0.17.1 · -O ReleaseFast', cat: 'native', note: 'Uses std.heap.smp_allocator (mem-alloc) and direct pread (file-io). Large binary & slow compile in ReleaseFast.' },
+      'c':          { name: 'C (GCC 13)',       runtime: 'gcc 13.3.0', cat: 'native', note: 'Uses -fno-tree-vectorize on bubble-sort to avoid GCC 13 SLP swap regression; standard -O3 elsewhere.' },
+      'c-clang':    { name: 'C (Clang 18)',     runtime: 'clang 18.1.3 (LLVM) · -O3', cat: 'native', note: 'Consistent LLVM codegen across all suites with no special flag tuning.' },
+      'cpp':        { name: 'C++ (G++ 13)',     runtime: 'g++ 13.3.0', cat: 'native', note: 'Uses -O2 -march=native on bubble-sort, -O3 on other suites; pread on file-io; zero-initialized std::vector on mem-alloc.' },
+      'cpp-clang':  { name: 'C++ (Clang++ 18)', runtime: 'clang++ 18.1.3 (LLVM) · -O3', cat: 'native', note: 'Uses pread on file-io and zero-initialized std::vector<u8> on mem-alloc.' },
+      'rust':       { name: 'Rust',             runtime: 'rustc 1.100.0 (LLVM) · --release', cat: 'native', note: 'Zero-initializes vec![0u8; sz] on mem-alloc; uses seek+read_exact on file-io.' },
+      'fortran':    { name: 'Fortran',          runtime: 'gfortran 13.3.0 · -O3 -fwrapv', cat: 'native', note: 'Fortran 2008 free-form scalar loops (no external BLAS).' },
+      'ada':        { name: 'Ada',              runtime: 'GNAT 13.3.0 · -O3 -gnatp', cat: 'native', note: 'Uses -fno-tree-vectorize on bubble-sort; #1 in scalar dense matrix-mul (4.51 ms).' },
+      'mojo':       { name: 'Mojo 1.3.0',       runtime: 'Mojo 1.3.0 (MLIR/LLVM)', cat: 'native', note: 'Python-like syntax compiled to native binary; scalar List[T] loops (no SIMD tensors).' },
+      'go':         { name: 'Go 1.24.3',        runtime: 'go1.24.3 linux/amd64', cat: 'native', note: 'Uses ReadAt (pread) on file-io; concurrent GC incurs extra cost under extreme short-lived buffer churn.' },
+      'javascript': { name: 'JavaScript',       runtime: 'Node.js v22.23.5 (V8)', cat: 'jit', note: 'Float64Array for bubble-sort & matrix-mul; Uint8Array off-heap backing stores on mem-alloc.' },
+      'java':       { name: 'Java 25',          runtime: 'OpenJDK 25.0.5.1 (HotSpot)', cat: 'jit', note: 'Single-invocation process includes JVM startup & C2 JIT warmup.' },
+      'csharp':     { name: 'C# (.NET 10)',     runtime: '.NET SDK 10.0.115 / Runtime 10.0.15', cat: 'jit', note: 'Single-invocation process includes CLR startup & tiered JIT warmup.' },
+      'pypy':       { name: 'PyPy 8.0.1 (3.12)', runtime: 'PyPy 8.0.1 tracing JIT', cat: 'jit', note: 'Exact same untouched .py scripts as CPython; massive JIT speedup at higher RSS footprint.' },
+      'cobol':      { name: 'COBOL',            runtime: 'GnuCOBOL 3.1.2.0 · -O2 -fnotrunc', cat: 'cobol', note: 'Compiled via C + libcob; wall time includes untimed pure-COBOL 64-bit XOR checksum loop.' },
+      'python3.15': { name: 'Python 3.15.2',    runtime: 'CPython 3.15.2', cat: 'interpreted', note: 'Fastest CPython in compute & sequential I/O; buffered seek() invalidation slowed random reads.' },
+      'python3.10': { name: 'Python 3.10.22',   runtime: 'CPython 3.10.22', cat: 'interpreted', note: 'Baseline pre-PEP-659 CPython interpreter running the exact same .py scripts.' },
+    };
 
-    const GCC_COMPARE = [
-      { label: 'C · GCC 13 -O3 (default)', ms: 325.95, tag: 'SLP vectorized + jae branch', bad: true },
-      { label: 'C · GCC 13 -O3 -fno-tree-vectorize', ms: 121.92, tag: '2.67× faster', bad: false },
-      { label: 'C++ · G++ 13 -O3 (default)', ms: 304.35, tag: 'SLP vectorized + jae branch', bad: true },
-      { label: 'C++ · G++ 13 -O2 -march=native', ms: 156.29, tag: '1.95× faster', bad: false },
-      { label: 'C · Clang 18 -O3', ms: 125.40, tag: 'LLVM cmov out of the box', bad: false },
-      { label: 'C++ · Clang++ 18 -O3', ms: 128.54, tag: 'LLVM cmov out of the box', bad: false },
+    const SUITES = [
+      {
+        id: 'bubble_sort',
+        label: 'Bubble Sort',
+        title: 'Bubble Sort — Internal Sort Time (N = 10,000)',
+        unit: 'ms',
+        meta: '19 targets · N = 10,000 · seed = 42 · 1 warmup + 7 shuffled rounds (5 for CPython)',
+        checksum: RAW_DATA.bubble_sort.checksum,
+        caveat: 'Bubble sort is dominated by a single unpredictable branch and scalar swaps. Raw ELF64 and Assembly manually carry the pass maximum in a register (1 load + 1 store per inner step), while higher-level languages write the standard in-place swap. C, C++, and Ada disable GCC 13\'s regressing SLP vectorizer.',
+        metricKey: 'median_ms',
+        fmt: v => v >= 1000 ? (v/1000).toFixed(2) + ' s' : v.toFixed(2) + ' ms',
+      },
+      {
+        id: 'matrix_mul',
+        label: 'Matrix Multiply',
+        title: 'Matrix Multiply — Dense f64 i-k-j (N = 256)',
+        unit: 'ms',
+        meta: '16 targets · 256 × 256 float64 · exact integer values [-50, 49] · 5 shuffled rounds (3 CPython)',
+        checksum: RAW_DATA.matrix_mul.checksum,
+        caveat: 'Pure scalar triple-loop without external BLAS/LAPACK or hand-written SIMD intrinsics. Real-world scientific code in Python, Mojo, C++, and Fortran typically calls NumPy/OpenBLAS/Eigen/SIMD tensors.',
+        metricKey: 'median_ms',
+        fmt: v => v >= 1000 ? (v/1000).toFixed(2) + ' s' : v.toFixed(2) + ' ms',
+      },
+      {
+        id: 'file_io',
+        label: 'File I/O',
+        title: 'File I/O — 16 MB Write+fsync, Seq Read, 20K Rand Reads',
+        unit: 'ms',
+        meta: '13 targets · 4 KB blocks · fsync enabled · 3 shuffled rounds (2 CPython)',
+        checksum: RAW_DATA.file_io.checksum,
+        caveat: 'Under I/O load the 863× compute spread shrinks to 2.93× because kernel/disk latency dominates. Syscall strategy matters heavily: pread (Zig, C++, Go ReadAt) performs 1 syscall per random read vs. 2 for seek+read. Python 3.15 led sequential write/read but paid buffered seek() invalidation overhead on random reads.',
+        metricKey: 'median_ms',
+        fmt: v => v.toFixed(2) + ' ms',
+      },
+      {
+        id: 'mem_alloc',
+        label: 'Memory Alloc',
+        title: 'Memory Alloc / Dealloc — 200K Buffers (64 B–4 KB)',
+        unit: 'ms',
+        meta: '13 targets · 1,024 live ring slots · touched first & last byte · 5 shuffled rounds (3 CPython)',
+        checksum: RAW_DATA.mem_alloc.checksum,
+        caveat: 'Zig (smp_allocator) and C (malloc) do not zero-fill newly allocated buffers, while C++ (std::vector<u8>(sz)), Rust (vec![0u8; sz]), and all GC/managed languages zero-initialize by default (adding ~15–25 ms of memset across ~400 MB cumulative allocations). JavaScript allocates off-heap Uint8Array backing stores.',
+        metricKey: 'median_ms',
+        fmt: v => v >= 1000 ? (v/1000).toFixed(2) + ' s' : v.toFixed(2) + ' ms',
+      },
+      {
+        id: 'launch_time',
+        label: 'Launch Time',
+        title: 'Process Launch Time — Minimal Noop Run (N = 0)',
+        unit: 'ms',
+        meta: '19 targets · measured externally via minimal C fork/wait4 probe (rss_probe.c) · 1 warmup + 7 runs',
+        checksum: null,
+        caveat: 'Captures cold exec + runtime initialization + exit for a single process invocation. Managed/VM runtimes (PyPy, .NET, Node.js, JVM) pay one-time startup cost that amortizes away in long-running servers.',
+        metricKey: 'median_ms',
+        fmt: v => v.toFixed(2) + ' ms',
+      },
+      {
+        id: 'memory_rss',
+        label: 'Peak RSS',
+        title: 'Peak RSS Memory Footprint — bubble-sort (N = 10,000)',
+        unit: 'MB',
+        meta: '19 targets · true child ru_maxrss via minimal C probe (rss_probe.c) · no Python fork floor',
+        checksum: null,
+        caveat: 'Measures the peak resident set size on the exact same N=10,000 workload. Raw ELF64 reports 0 KB above Linux\'s accounting granularity (< 0.1 MB total). VM/JIT runtimes trade higher baseline RAM for runtime services and dynamic optimization.',
+        metricKey: 'peak_rss_mb',
+        fmt: v => v === 0 ? '<0.1 MB' : v >= 10 ? v.toFixed(1) + ' MB' : v.toFixed(2) + ' MB',
+      },
     ];
 
-    const METRIC_META = {
-      mean_ms:     { label: 'Internal Sort Time (ms)', unit: 'ms', fmt: v => v >= 1000 ? (v/1000).toFixed(2) + ' s' : v.toFixed(2) + ' ms', lowerBetter: true },
-      wall_ms:     { label: 'End-to-End Wall Clock (ms)', unit: 'ms', fmt: v => v >= 1000 ? (v/1000).toFixed(2) + ' s' : v.toFixed(2) + ' ms', lowerBetter: true },
-      overhead_ms: { label: 'Startup & Verification Overhead (ms)', unit: 'ms', fmt: v => v.toFixed(1) + ' ms', lowerBetter: true },
-      size_kb:     { label: 'Binary / Script Size', unit: 'KB', fmt: v => v >= 1024 ? (v/1024).toFixed(2) + ' MB' : v.toFixed(1) + ' KB', lowerBetter: true },
-      compile_ms:  { label: 'Compile Time (ms)', unit: 'ms', fmt: v => v === 0 ? '0 ms (interp)' : v >= 1000 ? (v/1000).toFixed(2) + ' s' : v.toFixed(1) + ' ms', lowerBetter: true },
-    };
-
     const state = {
-      metric: 'mean_ms',
-      scale: 'log',
+      suiteId: 'bubble_sort',
       cat: 'all',
+      scale: 'log',
+      ioMode: 'stacked',
       baselineId: 'raw-binary',
       selectedId: 'raw-binary',
-      sortKey: 'rank',
+      sortKey: 'value',
       sortAsc: true,
     };
 
-    // Populate baseline dropdown
-    const baselineSelect = document.getElementById('baseline-select');
-    DATA.forEach(d => {
-      const opt = document.createElement('option');
-      opt.value = d.id;
-      opt.textContent = d.name;
-      baselineSelect.appendChild(opt);
+    function getSuite() {
+      return SUITES.find(s => s.id === state.suiteId);
+    }
+
+    function getRows(suite) {
+      const raw = RAW_DATA[suite.id].results || RAW_DATA[suite.id];
+      const rows = Object.entries(raw).map(([id, vals]) => {
+        const meta = LANG_META[id] || { name: id, runtime: '', cat: 'native', note: '' };
+        const value = vals[suite.metricKey];
+        return { id, ...meta, ...vals, value };
+      });
+      rows.sort((a, b) => a.value - b.value);
+      rows.forEach((r, i) => r.rank = i + 1);
+      return rows;
+    }
+
+    function getFiltered(suite) {
+      const rows = getRows(suite);
+      return state.cat === 'all' ? rows : rows.filter(r => r.cat === state.cat);
+    }
+
+    function safeRatio(val, base) {
+      if (base <= 0 || val <= 0) return '—';
+      const r = val / base;
+      return r.toFixed(r >= 10 ? 1 : 2) + '×';
+    }
+
+    function pctFor(val, maxVal, minPos) {
+      if (val <= 0) return 1.5;
+      if (state.scale === 'log') {
+        const lo = Math.log10(Math.max(0.05, minPos * 0.6));
+        const hi = Math.log10(Math.max(lo + 0.5, maxVal));
+        return Math.max(2, Math.min(100, ((Math.log10(Math.max(0.05, val)) - lo) / (hi - lo)) * 100));
+      }
+      return Math.max(1.5, Math.min(100, (val / maxVal) * 100));
+    }
+
+    // Theme toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      const cur = root.getAttribute('data-theme');
+      if (cur === 'light') root.setAttribute('data-theme', 'dark');
+      else if (cur === 'dark') root.setAttribute('data-theme', 'light');
+      else root.setAttribute('data-theme', window.matchMedia('(prefers-color-scheme: light)').matches ? 'dark' : 'light');
     });
-    baselineSelect.value = state.baselineId;
-    baselineSelect.addEventListener('change', e => {
+
+    document.getElementById('baseline-select').addEventListener('change', e => {
       state.baselineId = e.target.value;
       renderAll();
     });
 
-    // Wire metric tabs
-    document.querySelectorAll('.metric-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.metric = btn.dataset.metric;
-        renderAll();
-      });
-    });
-
-    // Wire scale tabs
-    document.querySelectorAll('.scale-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.scale = btn.dataset.scale;
-        renderAll();
-      });
-    });
-
-    // Wire category chips
     document.querySelectorAll('.cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.cat = btn.dataset.cat;
@@ -499,225 +1216,284 @@
       });
     });
 
-    // Wire table sorting
-    document.querySelectorAll('th[data-sort]').forEach(th => {
-      th.addEventListener('click', () => {
-        const key = th.dataset.sort;
-        if (state.sortKey === key) state.sortAsc = !state.sortAsc;
-        else { state.sortKey = key; state.sortAsc = true; }
-        renderTable();
+    document.querySelectorAll('.scale-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.scale = btn.dataset.scale;
+        renderAll();
       });
     });
 
-    function getFiltered() {
-      let rows = state.cat === 'all' ? [...DATA] : DATA.filter(d => d.cat === state.cat);
-      if (state.scale === 'fast' && (state.metric === 'mean_ms' || state.metric === 'wall_ms')) {
-        rows = rows.filter(d => d[state.metric] < 400);
-      }
-      return rows;
+    document.querySelectorAll('.iomode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.ioMode = btn.dataset.iomode;
+        renderAll();
+      });
+    });
+
+    function renderSuiteTabs() {
+      const nav = document.getElementById('suite-tabs');
+      nav.innerHTML = SUITES.map(s => {
+        const active = s.id === state.suiteId;
+        return `<button data-suite="${s.id}" class="px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition border ${
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+        }">${s.label}</button>`;
+      }).join('');
+      nav.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.suiteId = btn.dataset.suite;
+          const rows = getRows(getSuite());
+          if (!rows.some(r => r.id === state.baselineId)) state.baselineId = rows[0].id;
+          if (!rows.some(r => r.id === state.selectedId)) state.selectedId = rows[0].id;
+          state.sortKey = 'value';
+          state.sortAsc = true;
+          renderAll();
+        });
+      });
     }
 
-    function pctFor(val, maxVal, minPos) {
-      if (val <= 0) return 0;
-      if (state.scale === 'log') {
-        const lo = Math.log10(Math.max(1, minPos * 0.7));
-        const hi = Math.log10(Math.max(10, maxVal));
-        return Math.max(2, Math.min(100, ((Math.log10(Math.max(1, val)) - lo) / (hi - lo)) * 100));
-      }
-      return Math.max(1.5, Math.min(100, (val / maxVal) * 100));
+    function renderBaselineSelect(rows) {
+      const sel = document.getElementById('baseline-select');
+      if (!rows.some(r => r.id === state.baselineId)) state.baselineId = rows[0].id;
+      sel.innerHTML = rows.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+      sel.value = state.baselineId;
     }
 
-    function renderControls() {
-      document.querySelectorAll('.metric-btn').forEach(btn => {
-        const active = btn.dataset.metric === state.metric;
-        btn.className = 'metric-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition ' +
-          (active
-            ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-            : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)]');
-      });
+    function renderKPIs(suite, rows) {
+      const fastest = rows[0];
+      const slowest = rows[rows.length - 1];
+      const spread = (fastest.value > 0) ? (slowest.value / fastest.value).toFixed(slowest.value / fastest.value >= 10 ? 1 : 2) + '×' : '—';
+      const cards = [
+        { label: 'Fastest / Lowest', val: suite.fmt(fastest.value), sub: fastest.name, accent: 'text-[var(--chart-1)]' },
+        { label: 'Slowest / Highest', val: suite.fmt(slowest.value), sub: slowest.name, accent: 'text-[var(--muted-foreground)]' },
+        { label: 'Total Spread', val: spread, sub: `${rows.length} targets compared`, accent: 'text-[var(--muted-foreground)]' },
+        { label: suite.checksum !== null ? 'Checksum Parity' : 'Measurement Probe', val: suite.checksum !== null ? 'MATCH' : 'C fork/wait4', sub: suite.checksum !== null ? String(suite.checksum) : 'No Python fork RSS floor', accent: suite.checksum !== null ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]' },
+      ];
+      document.getElementById('kpi-grid').innerHTML = cards.map(c => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 min-w-0">
+          <div class="text-xs text-[var(--muted-foreground)]">${c.label}</div>
+          <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">${c.val}</div>
+          <div class="text-xs font-medium font-mono ${c.accent} truncate">${c.sub}</div>
+        </div>
+      `).join('');
+    }
 
-      document.querySelectorAll('.scale-btn').forEach(btn => {
-        const active = btn.dataset.scale === state.scale;
-        btn.className = 'scale-btn px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition ' +
-          (active
-            ? 'bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] shadow-sm'
-            : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
-      });
-
+    function renderControls(suite) {
       document.querySelectorAll('.cat-btn').forEach(btn => {
         const active = btn.dataset.cat === state.cat;
         btn.className = 'cat-btn px-2.5 py-1 rounded-full text-xs font-medium border transition inline-flex items-center gap-1.5 ' +
-          (active
-            ? 'bg-[var(--primary)]/15 text-[var(--primary)] border-[var(--primary)]/40'
-            : 'bg-transparent text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]');
+          (active ? 'bg-[var(--primary)]/15 text-[var(--primary)] border-[var(--primary)]/40' : 'bg-transparent text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]');
       });
+      document.querySelectorAll('.scale-btn').forEach(btn => {
+        const active = btn.dataset.scale === state.scale;
+        btn.className = 'scale-btn px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition ' +
+          (active ? 'bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      });
+      const ioWrap = document.getElementById('io-mode-wrap');
+      const ioLegend = document.getElementById('io-legend');
+      if (suite.id === 'file_io') {
+        ioWrap.classList.remove('hidden');
+        ioLegend.classList.toggle('hidden', state.ioMode !== 'stacked');
+        document.querySelectorAll('.iomode-btn').forEach(btn => {
+          const active = btn.dataset.iomode === state.ioMode;
+          btn.className = 'iomode-btn px-2 py-1 rounded-md font-medium transition ' +
+            (active ? 'bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+        });
+      } else {
+        ioWrap.classList.add('hidden');
+        ioLegend.classList.add('hidden');
+      }
+      document.getElementById('suite-meta').innerHTML = `<span>${suite.meta}</span><span>Click any bar or row to inspect</span>`;
+      document.getElementById('suite-caveat').textContent = suite.caveat;
     }
 
-    function renderBars() {
-      const m = METRIC_META[state.metric];
-      document.getElementById('chart-title').textContent = m.label;
-      const scaleLabel = state.scale === 'log' ? 'Log₁₀ scale' : state.scale === 'fast' ? 'Linear zoom (<400 ms)' : 'Linear scale';
-      document.getElementById('scale-badge').textContent = `${scaleLabel} · lower is better`;
+    function renderBars(suite, allRows) {
+      const rows = getFiltered(suite);
+      if (!rows.length) {
+        document.getElementById('bars-container').innerHTML = '<div class="text-xs text-[var(--muted-foreground)] py-4">No targets in this category for the selected suite.</div>';
+        return;
+      }
+      if (!rows.some(r => r.id === state.selectedId)) state.selectedId = rows[0].id;
+      const baseRow = allRows.find(r => r.id === state.baselineId) || rows[0];
+      const vals = rows.map(r => r.value).filter(v => v > 0);
+      const maxVal = Math.max(0.1, ...vals);
+      const minPos = Math.min(1, ...(vals.length ? vals : [0.1]));
 
-      const rows = getFiltered().sort((a, b) => a[state.metric] - b[state.metric]);
-      const vals = rows.map(r => r[state.metric]);
-      const maxVal = Math.max(1, ...vals);
-      const minPos = Math.min(...vals.filter(v => v > 0), 1);
-
-      const baseline = DATA.find(d => d.id === state.baselineId) || DATA[0];
-      const baseVal = baseline[state.metric];
+      const isStacked = suite.id === 'file_io' && state.ioMode === 'stacked';
+      document.getElementById('chart-title').textContent = suite.title;
+      document.getElementById('scale-badge').textContent = isStacked
+        ? 'Linear stacked breakdown · lower is better'
+        : `${state.scale === 'log' ? 'Log₁₀ scale' : 'Linear scale'} · lower is better`;
 
       const container = document.getElementById('bars-container');
       container.innerHTML = '';
 
       rows.forEach((d, idx) => {
-        const val = d[state.metric];
-        const widthPct = pctFor(val, maxVal, minPos);
         const color = CAT_META[d.cat].color;
-        const isSelected = d.id === state.selectedId;
-        const ratioText = (baseVal > 0 && val > 0) ? (val / baseVal).toFixed(val / baseVal >= 10 ? 1 : 2) + '×' : '—';
+        const isSel = d.id === state.selectedId;
+        let barHtml = '';
+        if (isStacked) {
+          const tot = d.write_med_ms + d.seq_med_ms + d.rand_med_ms;
+          const maxTot = Math.max(...rows.map(x => x.write_med_ms + x.seq_med_ms + x.rand_med_ms));
+          const wPct = (d.write_med_ms / maxTot) * 100;
+          const sPct = (d.seq_med_ms / maxTot) * 100;
+          const rPct = (d.rand_med_ms / maxTot) * 100;
+          barHtml = `
+            <div class="flex-1 h-5 bg-[var(--background)] rounded-md overflow-hidden flex min-w-0">
+              <div class="bar-fill h-full bg-[var(--chart-1)]" style="width:${wPct}%" title="Write+fsync: ${d.write_med_ms.toFixed(2)} ms"></div>
+              <div class="bar-fill h-full bg-[var(--chart-5)]" style="width:${sPct}%" title="Seq Read: ${d.seq_med_ms.toFixed(2)} ms"></div>
+              <div class="bar-fill h-full bg-[var(--chart-3)]" style="width:${rPct}%" title="Rand Read: ${d.rand_med_ms.toFixed(2)} ms"></div>
+            </div>`;
+        } else {
+          const w = pctFor(d.value, maxVal, minPos);
+          barHtml = `
+            <div class="flex-1 h-5 bg-[var(--background)] rounded-md overflow-hidden min-w-0">
+              <div class="bar-fill h-full rounded-md" style="width:${w}%; background:${color}; opacity:${isSel ? 1 : 0.82}"></div>
+            </div>`;
+        }
 
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = `row-item w-full text-left grid grid-cols-12 items-center gap-2 px-2 py-1.5 rounded-lg border ${
-          isSelected
-            ? 'bg-[var(--primary)]/8 border-[var(--primary)]/40'
-            : 'border-transparent hover:bg-[var(--background)]/70'
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `row-item w-full text-left grid grid-cols-12 items-center gap-2 px-2 py-1.5 rounded-lg border ${
+          isSel ? 'bg-[var(--primary)]/10 border-[var(--primary)]/40' : 'border-transparent hover:bg-[var(--background)]/70'
         }`;
-        row.innerHTML = `
+        btn.innerHTML = `
           <div class="col-span-5 sm:col-span-4 flex items-center gap-2 min-w-0">
             <span class="text-xs font-mono text-[var(--muted-foreground)] w-5 shrink-0">${idx + 1}</span>
             <span class="w-2 h-2 rounded-full shrink-0" style="background:${color}"></span>
             <span class="text-xs font-medium text-[var(--foreground)] truncate">${d.name}</span>
           </div>
           <div class="col-span-7 sm:col-span-8 flex items-center gap-2 min-w-0">
-            <div class="flex-1 h-5 bg-[var(--background)] rounded-md overflow-hidden relative min-w-0">
-              <div class="bar-fill h-full rounded-md" style="width:${widthPct}%; background:${color}; opacity:${isSelected ? '1' : '0.82'}"></div>
-            </div>
+            ${barHtml}
             <div class="w-24 sm:w-28 text-right shrink-0 flex items-center justify-end gap-1.5">
-              <span class="text-xs font-mono tabular-nums font-medium text-[var(--foreground)]">${m.fmt(val)}</span>
-              ${state.metric === 'mean_ms' || state.metric === 'wall_ms'
-                ? `<span class="hidden sm:inline text-xs font-mono tabular-nums text-[var(--muted-foreground)] w-11 text-right">${ratioText}</span>`
-                : ''}
+              <span class="text-xs font-mono tabular-nums font-medium text-[var(--foreground)]">${suite.fmt(d.value)}</span>
+              <span class="hidden sm:inline text-xs font-mono tabular-nums text-[var(--muted-foreground)] w-11 text-right">${safeRatio(d.value, baseRow.value)}</span>
             </div>
-          </div>
-        `;
-        row.addEventListener('click', () => {
+          </div>`;
+        btn.addEventListener('click', () => {
           state.selectedId = d.id;
-          renderBars();
-          renderDetail();
+          renderBars(suite, allRows);
+          renderDetail(suite, allRows);
+          renderTable(suite, allRows);
         });
-        container.appendChild(row);
+        container.appendChild(btn);
       });
 
-      // Axis ticks
-      const axisEl = document.getElementById('axis-labels');
-      let ticks;
-      if (state.scale === 'log') {
-        ticks = [minPos, Math.sqrt(minPos * maxVal), maxVal].map(v => m.fmt(v));
-      } else {
-        ticks = [0, maxVal * 0.25, maxVal * 0.5, maxVal * 0.75, maxVal].map(v => m.fmt(v));
-      }
-      axisEl.innerHTML = ticks.map(t => `<span>${t}</span>`).join('');
+      const ticks = (state.scale === 'log' && !isStacked)
+        ? [minPos, Math.sqrt(minPos * maxVal), maxVal].map(v => suite.fmt(v))
+        : [0, maxVal * 0.25, maxVal * 0.5, maxVal * 0.75, maxVal].map(v => suite.fmt(v));
+      document.getElementById('axis-labels').innerHTML = ticks.map(t => `<span>${t}</span>`).join('');
     }
 
-    function renderDetail() {
-      const d = DATA.find(x => x.id === state.selectedId) || DATA[0];
-      const baseline = DATA.find(x => x.id === state.baselineId) || DATA[0];
-      const ratio = d.mean_ms / baseline.mean_ms;
-      const meta = CAT_META[d.cat];
-
-      document.getElementById('d-dot').style.background = meta.color;
-      document.getElementById('d-category').textContent = meta.label;
+    function renderDetail(suite, allRows) {
+      const d = allRows.find(r => r.id === state.selectedId) || allRows[0];
+      const base = allRows.find(r => r.id === state.baselineId) || allRows[0];
+      document.getElementById('d-dot').style.background = CAT_META[d.cat].color;
+      document.getElementById('d-cat').textContent = CAT_META[d.cat].label;
       document.getElementById('d-name').textContent = d.name;
       document.getElementById('d-runtime').textContent = d.runtime;
       document.getElementById('d-rank').textContent = `#${d.rank}`;
-      document.getElementById('d-mean').textContent = METRIC_META.mean_ms.fmt(d.mean_ms);
-      document.getElementById('d-ratio').textContent = ratio.toFixed(ratio >= 10 ? 1 : 2) + '×';
-      document.getElementById('d-sd').textContent = `SD ±${d.sd_ms.toFixed(2)} ms`;
-      document.getElementById('d-min').textContent = `min ${METRIC_META.mean_ms.fmt(d.min_ms)}`;
-      document.getElementById('d-median').textContent = `med ${METRIC_META.mean_ms.fmt(d.median_ms)}`;
-      document.getElementById('d-max').textContent = `max ${METRIC_META.mean_ms.fmt(d.max_ms)}`;
-
-      const span = Math.max(0.01, d.max_ms - d.min_ms);
-      const medPct = Math.max(0, Math.min(100, ((d.median_ms - d.min_ms) / span) * 100));
-      document.getElementById('d-range-bar').style.left = '0%';
-      document.getElementById('d-range-bar').style.width = '100%';
-      document.getElementById('d-median-dot').style.left = `${medPct}%`;
-
-      document.getElementById('d-wall').textContent = METRIC_META.wall_ms.fmt(d.wall_ms);
-      document.getElementById('d-overhead').textContent = METRIC_META.overhead_ms.fmt(d.overhead_ms);
-      document.getElementById('d-compile').textContent = METRIC_META.compile_ms.fmt(d.compile_ms);
-      document.getElementById('d-size').textContent = METRIC_META.size_kb.fmt(d.size_kb);
-      document.getElementById('d-cmd').textContent = d.cmd;
+      document.getElementById('d-val-label').textContent = suite.id === 'memory_rss' ? 'Peak RSS' : 'Median';
+      document.getElementById('d-val').textContent = suite.fmt(d.value);
+      document.getElementById('d-ratio').textContent = safeRatio(d.value, base.value);
       document.getElementById('d-note').textContent = d.note;
+
+      const specs = [];
+      if (d.mean_ms !== undefined) specs.push(['Mean', suite.fmt(d.mean_ms)]);
+      if (d.min_ms !== undefined) specs.push(['Min / Max', `${suite.fmt(d.min_ms)} / ${suite.fmt(d.max_ms)}`]);
+      if (d.iqr_ms !== undefined) specs.push(['IQR', `${d.iqr_ms.toFixed(2)} ms`]);
+      if (d.cv_pct !== undefined) specs.push(['CV', `${d.cv_pct.toFixed(1)}%`]);
+      if (d.wall_med_ms !== undefined) specs.push(['Wall Median', suite.fmt(d.wall_med_ms)]);
+      if (d.write_med_ms !== undefined) specs.push(['Write + fsync', `${d.write_med_ms.toFixed(2)} ms`]);
+      if (d.seq_med_ms !== undefined) specs.push(['Seq Read', `${d.seq_med_ms.toFixed(2)} ms`]);
+      if (d.rand_med_ms !== undefined) specs.push(['Rand Read', `${d.rand_med_ms.toFixed(2)} ms`]);
+      if (d.compile_ms !== undefined) specs.push(['Compile Time', d.compile_ms === 0 ? '0 ms' : (d.compile_ms >= 1000 ? (d.compile_ms/1000).toFixed(2)+' s' : d.compile_ms.toFixed(1)+' ms')]);
+      if (d.size_kb !== undefined) specs.push(['Artifact Size', d.size_kb >= 1024 ? (d.size_kb/1024).toFixed(2)+' MB' : d.size_kb.toFixed(1)+' KB']);
+      if (d.peak_rss_kb !== undefined) specs.push(['Peak RSS (KB)', `${d.peak_rss_kb.toLocaleString()} KB`]);
+
+      document.getElementById('d-specs').innerHTML = specs.map(([k, v]) => `
+        <div>
+          <dt class="text-[var(--muted-foreground)]">${k}</dt>
+          <dd class="font-mono tabular-nums text-[var(--foreground)] font-medium">${v}</dd>
+        </div>`).join('');
     }
 
-    function renderGccComparison() {
-      const maxMs = Math.max(...GCC_COMPARE.map(x => x.ms));
-      const el = document.getElementById('gcc-chart');
-      el.innerHTML = GCC_COMPARE.map(item => `
-        <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-3 space-y-1.5">
-          <div class="flex items-center justify-between gap-2 text-xs">
-            <span class="font-medium text-[var(--foreground)] truncate">${item.label}</span>
-            <span class="font-mono tabular-nums font-semibold ${item.bad ? 'text-[var(--warning)]' : 'text-[var(--success)]'}">${item.ms.toFixed(2)} ms</span>
-          </div>
-          <div class="h-2.5 bg-[var(--card)] rounded-full overflow-hidden">
-            <div class="h-full rounded-full" style="width:${(item.ms / maxMs) * 100}%; background:${item.bad ? 'var(--warning)' : 'var(--success)'}"></div>
-          </div>
-          <div class="text-xs text-[var(--muted-foreground)]">${item.tag}</div>
-        </div>
-      `).join('');
-    }
-
-    function renderTable() {
-      const baseline = DATA.find(d => d.id === state.baselineId) || DATA[0];
-      const rows = getFiltered().map(d => ({ ...d, ratio: d.mean_ms / baseline.mean_ms }));
-
+    function renderTable(suite, allRows) {
+      const base = allRows.find(r => r.id === state.baselineId) || allRows[0];
+      const rows = getFiltered(suite).map(r => ({ ...r, ratio: base.value > 0 ? r.value / base.value : 0 }));
       rows.sort((a, b) => {
-        const av = a[state.sortKey];
-        const bv = b[state.sortKey];
+        const av = a[state.sortKey] ?? 0, bv = b[state.sortKey] ?? 0;
         if (typeof av === 'string') return state.sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
         return state.sortAsc ? av - bv : bv - av;
       });
 
-      const tbody = document.getElementById('table-body');
-      tbody.innerHTML = rows.map(d => `
-        <tr class="cursor-pointer transition hover:bg-[var(--background)]/70 ${d.id === state.selectedId ? 'bg-[var(--primary)]/8' : ''}" data-id="${d.id}">
-          <td class="px-4 py-2.5 font-mono text-[var(--muted-foreground)]">${d.rank}</td>
-          <td class="px-3 py-2.5">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full shrink-0" style="background:${CAT_META[d.cat].color}"></span>
-              <span class="font-medium text-[var(--foreground)] whitespace-nowrap">${d.name}</span>
-            </div>
-          </td>
-          <td class="px-3 py-2.5 text-right font-mono tabular-nums font-medium text-[var(--foreground)]">${METRIC_META.mean_ms.fmt(d.mean_ms)}</td>
-          <td class="px-3 py-2.5 text-right font-mono tabular-nums text-[var(--muted-foreground)]">${METRIC_META.mean_ms.fmt(d.median_ms)}</td>
-          <td class="px-3 py-2.5 text-right font-mono tabular-nums text-[var(--primary)] font-medium">${d.ratio.toFixed(d.ratio >= 10 ? 1 : 2)}×</td>
-          <td class="px-3 py-2.5 text-right font-mono tabular-nums text-[var(--muted-foreground)]">${METRIC_META.wall_ms.fmt(d.wall_ms)}</td>
-          <td class="px-3 py-2.5 text-right font-mono tabular-nums text-[var(--muted-foreground)]">${METRIC_META.compile_ms.fmt(d.compile_ms)}</td>
-          <td class="px-4 py-2.5 text-right font-mono tabular-nums text-[var(--muted-foreground)]">${METRIC_META.size_kb.fmt(d.size_kb)}</td>
-        </tr>
-      `).join('');
+      const cols = [
+        { key: 'rank', label: '#', align: 'left' },
+        { key: 'name', label: 'Target', align: 'left' },
+        { key: 'value', label: suite.id === 'memory_rss' ? 'Peak RSS' : 'Median', align: 'right' },
+        { key: 'ratio', label: 'vs. Baseline', align: 'right' },
+      ];
+      if (suite.id === 'file_io') {
+        cols.push({ key: 'write_med_ms', label: 'Write+fsync', align: 'right' });
+        cols.push({ key: 'seq_med_ms', label: 'Seq Read', align: 'right' });
+        cols.push({ key: 'rand_med_ms', label: 'Rand Read', align: 'right' });
+      } else if (suite.id === 'memory_rss') {
+        cols.push({ key: 'peak_rss_kb', label: 'RSS (KB)', align: 'right' });
+      } else if (suite.id === 'launch_time') {
+        cols.push({ key: 'min_ms', label: 'Min', align: 'right' });
+        cols.push({ key: 'max_ms', label: 'Max', align: 'right' });
+      } else {
+        cols.push({ key: 'mean_ms', label: 'Mean', align: 'right' });
+        cols.push({ key: 'wall_med_ms', label: 'Wall Med', align: 'right' });
+      }
 
-      tbody.querySelectorAll('tr').forEach(tr => {
+      document.getElementById('table-head').innerHTML = `<tr class="border-b border-[var(--border)] bg-[var(--background)]/60 text-[var(--muted-foreground)]">` +
+        cols.map(c => `<th class="px-3.5 py-2.5 font-medium cursor-pointer hover:text-[var(--foreground)] text-${c.align}" data-sort="${c.key}">${c.label}</th>`).join('') + `</tr>`;
+
+      document.querySelectorAll('#table-head th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const k = th.dataset.sort;
+          if (state.sortKey === k) state.sortAsc = !state.sortAsc;
+          else { state.sortKey = k; state.sortAsc = true; }
+          renderTable(suite, allRows);
+        });
+      });
+
+      document.getElementById('table-body').innerHTML = rows.map(r => {
+        const cells = cols.map(c => {
+          if (c.key === 'rank') return `<td class="px-3.5 py-2.5 font-mono text-[var(--muted-foreground)]">${r.rank}</td>`;
+          if (c.key === 'name') return `<td class="px-3.5 py-2.5"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full shrink-0" style="background:${CAT_META[r.cat].color}"></span><span class="font-medium text-[var(--foreground)] whitespace-nowrap">${r.name}</span></div></td>`;
+          if (c.key === 'value') return `<td class="px-3.5 py-2.5 text-right font-mono tabular-nums font-medium text-[var(--foreground)]">${suite.fmt(r.value)}</td>`;
+          if (c.key === 'ratio') return `<td class="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--primary)] font-medium">${safeRatio(r.value, base.value)}</td>`;
+          if (c.key === 'peak_rss_kb') return `<td class="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--muted-foreground)]">${r.peak_rss_kb.toLocaleString()}</td>`;
+          return `<td class="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--muted-foreground)]">${suite.fmt(r[c.key])}</td>`;
+        }).join('');
+        return `<tr class="cursor-pointer hover:bg-[var(--background)]/70 ${r.id === state.selectedId ? 'bg-[var(--primary)]/10' : ''}" data-id="${r.id}">${cells}</tr>`;
+      }).join('');
+
+      document.querySelectorAll('#table-body tr').forEach(tr => {
         tr.addEventListener('click', () => {
           state.selectedId = tr.dataset.id;
-          renderBars();
-          renderDetail();
-          renderTable();
+          renderBars(suite, allRows);
+          renderDetail(suite, allRows);
+          renderTable(suite, allRows);
         });
       });
     }
 
     function renderAll() {
-      renderControls();
-      renderBars();
-      renderDetail();
-      renderTable();
+      const suite = getSuite();
+      const rows = getRows(suite);
+      renderSuiteTabs();
+      renderBaselineSelect(rows);
+      renderKPIs(suite, rows);
+      renderControls(suite);
+      renderBars(suite, rows);
+      renderDetail(suite, rows);
+      renderTable(suite, rows);
     }
 
-    renderGccComparison();
     renderAll();
   </script>
 </body>
