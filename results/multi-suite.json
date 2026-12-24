@@ -1,0 +1,609 @@
+{
+  "launch_time": {
+    "raw-binary": {
+      "median_ms": 0.5,
+      "min_ms": 0.41,
+      "max_ms": 0.56
+    },
+    "asm": {
+      "median_ms": 2.27,
+      "min_ms": 2.22,
+      "max_ms": 2.44
+    },
+    "zig": {
+      "median_ms": 0.81,
+      "min_ms": 0.75,
+      "max_ms": 0.89
+    },
+    "c": {
+      "median_ms": 2.26,
+      "min_ms": 2.12,
+      "max_ms": 2.34
+    },
+    "c-clang": {
+      "median_ms": 2.23,
+      "min_ms": 2.12,
+      "max_ms": 2.53
+    },
+    "cpp": {
+      "median_ms": 3.68,
+      "min_ms": 3.64,
+      "max_ms": 3.88
+    },
+    "cpp-clang": {
+      "median_ms": 3.81,
+      "min_ms": 3.78,
+      "max_ms": 4.01
+    },
+    "rust": {
+      "median_ms": 2.74,
+      "min_ms": 2.7,
+      "max_ms": 2.96
+    },
+    "fortran": {
+      "median_ms": 3.23,
+      "min_ms": 3.12,
+      "max_ms": 3.61
+    },
+    "go": {
+      "median_ms": 2.36,
+      "min_ms": 2.24,
+      "max_ms": 2.64
+    },
+    "ada": {
+      "median_ms": 4.13,
+      "min_ms": 4.01,
+      "max_ms": 4.75
+    },
+    "mojo": {
+      "median_ms": 15.01,
+      "min_ms": 14.29,
+      "max_ms": 22.79
+    },
+    "csharp": {
+      "median_ms": 89.47,
+      "min_ms": 70.52,
+      "max_ms": 105.23
+    },
+    "java": {
+      "median_ms": 149.43,
+      "min_ms": 137.26,
+      "max_ms": 177.83
+    },
+    "javascript": {
+      "median_ms": 138.87,
+      "min_ms": 66.66,
+      "max_ms": 183.63
+    },
+    "cobol": {
+      "median_ms": 13.98,
+      "min_ms": 12.73,
+      "max_ms": 15.23
+    },
+    "python3.10": {
+      "median_ms": 23.43,
+      "min_ms": 22.38,
+      "max_ms": 27.29
+    },
+    "python3.15": {
+      "median_ms": 22.55,
+      "min_ms": 22.3,
+      "max_ms": 31.61
+    },
+    "pypy": {
+      "median_ms": 42.21,
+      "min_ms": 41.0,
+      "max_ms": 44.12
+    }
+  },
+  "memory_rss": {
+    "raw-binary": {
+      "peak_rss_kb": 0,
+      "peak_rss_mb": 0.0
+    },
+    "asm": {
+      "peak_rss_kb": 640,
+      "peak_rss_mb": 0.62
+    },
+    "zig": {
+      "peak_rss_kb": 384,
+      "peak_rss_mb": 0.38
+    },
+    "c": {
+      "peak_rss_kb": 640,
+      "peak_rss_mb": 0.62
+    },
+    "c-clang": {
+      "peak_rss_kb": 640,
+      "peak_rss_mb": 0.62
+    },
+    "cpp": {
+      "peak_rss_kb": 1664,
+      "peak_rss_mb": 1.62
+    },
+    "cpp-clang": {
+      "peak_rss_kb": 1664,
+      "peak_rss_mb": 1.62
+    },
+    "rust": {
+      "peak_rss_kb": 992,
+      "peak_rss_mb": 0.97
+    },
+    "fortran": {
+      "peak_rss_kb": 1024,
+      "peak_rss_mb": 1.0
+    },
+    "go": {
+      "peak_rss_kb": 1904,
+      "peak_rss_mb": 1.86
+    },
+    "ada": {
+      "peak_rss_kb": 3564,
+      "peak_rss_mb": 3.48
+    },
+    "mojo": {
+      "peak_rss_kb": 8532,
+      "peak_rss_mb": 8.33
+    },
+    "csharp": {
+      "peak_rss_kb": 18944,
+      "peak_rss_mb": 18.5
+    },
+    "java": {
+      "peak_rss_kb": 42928,
+      "peak_rss_mb": 41.92
+    },
+    "javascript": {
+      "peak_rss_kb": 30840,
+      "peak_rss_mb": 30.12
+    },
+    "cobol": {
+      "peak_rss_kb": 4044,
+      "peak_rss_mb": 3.95
+    },
+    "python3.10": {
+      "peak_rss_kb": 6528,
+      "peak_rss_mb": 6.38
+    },
+    "python3.15": {
+      "peak_rss_kb": 10820,
+      "peak_rss_mb": 10.57
+    },
+    "pypy": {
+      "peak_rss_kb": 76800,
+      "peak_rss_mb": 75.0
+    }
+  },
+  "matrix_mul": {
+    "checksum": "-2611575",
+    "results": {
+      "ada": {
+        "rank": 1,
+        "median_ms": 4.51,
+        "mean_ms": 4.542,
+        "min_ms": 4.362,
+        "max_ms": 4.767,
+        "wall_med_ms": 10.854,
+        "ratio": 1.0
+      },
+      "c": {
+        "rank": 2,
+        "median_ms": 5.64,
+        "mean_ms": 5.558,
+        "min_ms": 5.156,
+        "max_ms": 5.723,
+        "wall_med_ms": 9.32,
+        "ratio": 1.25
+      },
+      "cpp-clang": {
+        "rank": 3,
+        "median_ms": 5.784,
+        "mean_ms": 6.47,
+        "min_ms": 5.214,
+        "max_ms": 9.114,
+        "wall_med_ms": 11.379,
+        "ratio": 1.28
+      },
+      "rust": {
+        "rank": 4,
+        "median_ms": 6.831,
+        "mean_ms": 6.976,
+        "min_ms": 6.646,
+        "max_ms": 7.482,
+        "wall_med_ms": 10.734,
+        "ratio": 1.51
+      },
+      "c-clang": {
+        "rank": 5,
+        "median_ms": 7.039,
+        "mean_ms": 7.023,
+        "min_ms": 6.741,
+        "max_ms": 7.303,
+        "wall_med_ms": 10.842,
+        "ratio": 1.56
+      },
+      "cpp": {
+        "rank": 6,
+        "median_ms": 7.232,
+        "mean_ms": 7.268,
+        "min_ms": 7.134,
+        "max_ms": 7.437,
+        "wall_med_ms": 12.982,
+        "ratio": 1.6
+      },
+      "zig": {
+        "rank": 7,
+        "median_ms": 10.591,
+        "mean_ms": 11.066,
+        "min_ms": 10.303,
+        "max_ms": 13.265,
+        "wall_med_ms": 13.004,
+        "ratio": 2.35
+      },
+      "fortran": {
+        "rank": 8,
+        "median_ms": 17.05,
+        "mean_ms": 17.118,
+        "min_ms": 16.847,
+        "max_ms": 17.549,
+        "wall_med_ms": 22.001,
+        "ratio": 3.78
+      },
+      "go": {
+        "rank": 9,
+        "median_ms": 23.235,
+        "mean_ms": 23.286,
+        "min_ms": 22.965,
+        "max_ms": 23.908,
+        "wall_med_ms": 27.114,
+        "ratio": 5.15
+      },
+      "mojo": {
+        "rank": 10,
+        "median_ms": 26.839,
+        "mean_ms": 26.959,
+        "min_ms": 26.334,
+        "max_ms": 27.609,
+        "wall_med_ms": 42.13,
+        "ratio": 5.95
+      },
+      "java": {
+        "rank": 11,
+        "median_ms": 34.216,
+        "mean_ms": 34.425,
+        "min_ms": 32.859,
+        "max_ms": 36.853,
+        "wall_med_ms": 121.835,
+        "ratio": 7.59
+      },
+      "csharp": {
+        "rank": 12,
+        "median_ms": 62.63,
+        "mean_ms": 63.479,
+        "min_ms": 62.093,
+        "max_ms": 65.219,
+        "wall_med_ms": 130.181,
+        "ratio": 13.89
+      },
+      "pypy": {
+        "rank": 13,
+        "median_ms": 64.835,
+        "mean_ms": 64.929,
+        "min_ms": 63.341,
+        "max_ms": 66.58,
+        "wall_med_ms": 146.88,
+        "ratio": 14.38
+      },
+      "javascript": {
+        "rank": 14,
+        "median_ms": 75.052,
+        "mean_ms": 74.296,
+        "min_ms": 71.672,
+        "max_ms": 76.354,
+        "wall_med_ms": 170.39,
+        "ratio": 16.64
+      },
+      "python3.15": {
+        "rank": 15,
+        "median_ms": 1497.596,
+        "mean_ms": 1504.28,
+        "min_ms": 1496.933,
+        "max_ms": 1518.312,
+        "wall_med_ms": 1577.37,
+        "ratio": 332.04
+      },
+      "python3.10": {
+        "rank": 16,
+        "median_ms": 3892.93,
+        "mean_ms": 3872.797,
+        "min_ms": 3827.489,
+        "max_ms": 3897.971,
+        "wall_med_ms": 3991.624,
+        "ratio": 863.13
+      }
+    }
+  },
+  "file_io": {
+    "checksum": "6135652",
+    "results": {
+      "zig": {
+        "rank": 1,
+        "median_ms": 121.466,
+        "mean_ms": 125.877,
+        "min_ms": 120.504,
+        "max_ms": 135.661,
+        "wall_med_ms": 125.084,
+        "ratio": 1.0,
+        "write_med_ms": 78.536,
+        "seq_med_ms": 8.0,
+        "rand_med_ms": 35.444
+      },
+      "cpp": {
+        "rank": 2,
+        "median_ms": 121.85,
+        "mean_ms": 126.69,
+        "min_ms": 120.127,
+        "max_ms": 138.091,
+        "wall_med_ms": 128.645,
+        "ratio": 1.0,
+        "write_med_ms": 79.48,
+        "seq_med_ms": 8.104,
+        "rand_med_ms": 34.702
+      },
+      "cpp-clang": {
+        "rank": 3,
+        "median_ms": 130.345,
+        "mean_ms": 129.047,
+        "min_ms": 120.735,
+        "max_ms": 136.06,
+        "wall_med_ms": 137.901,
+        "ratio": 1.07,
+        "write_med_ms": 84.856,
+        "seq_med_ms": 8.197,
+        "rand_med_ms": 37.21
+      },
+      "c-clang": {
+        "rank": 4,
+        "median_ms": 150.305,
+        "mean_ms": 153.249,
+        "min_ms": 139.911,
+        "max_ms": 169.531,
+        "wall_med_ms": 155.227,
+        "ratio": 1.24,
+        "write_med_ms": 81.3,
+        "seq_med_ms": 8.632,
+        "rand_med_ms": 60.373
+      },
+      "c": {
+        "rank": 5,
+        "median_ms": 151.801,
+        "mean_ms": 151.998,
+        "min_ms": 141.991,
+        "max_ms": 162.201,
+        "wall_med_ms": 156.966,
+        "ratio": 1.25,
+        "write_med_ms": 81.551,
+        "seq_med_ms": 7.917,
+        "rand_med_ms": 62.333
+      },
+      "rust": {
+        "rank": 6,
+        "median_ms": 152.535,
+        "mean_ms": 152.584,
+        "min_ms": 150.055,
+        "max_ms": 155.162,
+        "wall_med_ms": 158.29,
+        "ratio": 1.26,
+        "write_med_ms": 84.964,
+        "seq_med_ms": 8.723,
+        "rand_med_ms": 59.279
+      },
+      "go": {
+        "rank": 7,
+        "median_ms": 163.463,
+        "mean_ms": 160.105,
+        "min_ms": 149.453,
+        "max_ms": 167.397,
+        "wall_med_ms": 169.186,
+        "ratio": 1.35,
+        "write_med_ms": 105.687,
+        "seq_med_ms": 10.374,
+        "rand_med_ms": 43.702
+      },
+      "javascript": {
+        "rank": 8,
+        "median_ms": 167.593,
+        "mean_ms": 167.964,
+        "min_ms": 163.814,
+        "max_ms": 172.485,
+        "wall_med_ms": 229.65,
+        "ratio": 1.38,
+        "write_med_ms": 94.622,
+        "seq_med_ms": 14.598,
+        "rand_med_ms": 57.84
+      },
+      "csharp": {
+        "rank": 9,
+        "median_ms": 174.956,
+        "mean_ms": 172.854,
+        "min_ms": 165.865,
+        "max_ms": 177.74,
+        "wall_med_ms": 233.829,
+        "ratio": 1.44,
+        "write_med_ms": 99.114,
+        "seq_med_ms": 9.305,
+        "rand_med_ms": 65.799
+      },
+      "java": {
+        "rank": 10,
+        "median_ms": 182.133,
+        "mean_ms": 183.102,
+        "min_ms": 179.509,
+        "max_ms": 187.664,
+        "wall_med_ms": 276.385,
+        "ratio": 1.5,
+        "write_med_ms": 102.337,
+        "seq_med_ms": 10.944,
+        "rand_med_ms": 69.813
+      },
+      "python3.10": {
+        "rank": 11,
+        "median_ms": 213.636,
+        "mean_ms": 213.636,
+        "min_ms": 205.032,
+        "max_ms": 222.241,
+        "wall_med_ms": 240.361,
+        "ratio": 1.76,
+        "write_med_ms": 92.386,
+        "seq_med_ms": 14.165,
+        "rand_med_ms": 107.086
+      },
+      "pypy": {
+        "rank": 12,
+        "median_ms": 283.515,
+        "mean_ms": 284.896,
+        "min_ms": 279.172,
+        "max_ms": 292.001,
+        "wall_med_ms": 331.364,
+        "ratio": 2.33,
+        "write_med_ms": 135.595,
+        "seq_med_ms": 28.977,
+        "rand_med_ms": 119.741
+      },
+      "python3.15": {
+        "rank": 13,
+        "median_ms": 356.342,
+        "mean_ms": 356.342,
+        "min_ms": 345.786,
+        "max_ms": 366.899,
+        "wall_med_ms": 380.342,
+        "ratio": 2.93,
+        "write_med_ms": 66.422,
+        "seq_med_ms": 3.962,
+        "rand_med_ms": 285.958
+      }
+    }
+  },
+  "mem_alloc": {
+    "checksum": "50993664",
+    "results": {
+      "zig": {
+        "rank": 1,
+        "median_ms": 9.553,
+        "mean_ms": 9.891,
+        "min_ms": 8.851,
+        "max_ms": 11.346,
+        "wall_med_ms": 10.699,
+        "ratio": 1.0
+      },
+      "c-clang": {
+        "rank": 2,
+        "median_ms": 27.94,
+        "mean_ms": 27.823,
+        "min_ms": 26.83,
+        "max_ms": 28.789,
+        "wall_med_ms": 30.521,
+        "ratio": 2.92
+      },
+      "c": {
+        "rank": 3,
+        "median_ms": 28.617,
+        "mean_ms": 29.553,
+        "min_ms": 27.295,
+        "max_ms": 32.753,
+        "wall_med_ms": 31.559,
+        "ratio": 3.0
+      },
+      "cpp": {
+        "rank": 4,
+        "median_ms": 43.752,
+        "mean_ms": 44.54,
+        "min_ms": 42.406,
+        "max_ms": 46.969,
+        "wall_med_ms": 49.28,
+        "ratio": 4.58
+      },
+      "cpp-clang": {
+        "rank": 5,
+        "median_ms": 46.4,
+        "mean_ms": 46.295,
+        "min_ms": 43.906,
+        "max_ms": 48.233,
+        "wall_med_ms": 50.693,
+        "ratio": 4.86
+      },
+      "rust": {
+        "rank": 6,
+        "median_ms": 51.785,
+        "mean_ms": 52.65,
+        "min_ms": 50.714,
+        "max_ms": 55.066,
+        "wall_med_ms": 54.892,
+        "ratio": 5.42
+      },
+      "csharp": {
+        "rank": 7,
+        "median_ms": 126.419,
+        "mean_ms": 130.748,
+        "min_ms": 121.969,
+        "max_ms": 152.483,
+        "wall_med_ms": 190.468,
+        "ratio": 13.23
+      },
+      "pypy": {
+        "rank": 8,
+        "median_ms": 189.996,
+        "mean_ms": 184.563,
+        "min_ms": 170.241,
+        "max_ms": 194.896,
+        "wall_med_ms": 237.173,
+        "ratio": 19.89
+      },
+      "java": {
+        "rank": 9,
+        "median_ms": 192.608,
+        "mean_ms": 218.95,
+        "min_ms": 188.261,
+        "max_ms": 324.76,
+        "wall_med_ms": 293.262,
+        "ratio": 20.16
+      },
+      "python3.15": {
+        "rank": 10,
+        "median_ms": 219.108,
+        "mean_ms": 217.552,
+        "min_ms": 210.426,
+        "max_ms": 223.124,
+        "wall_med_ms": 244.985,
+        "ratio": 22.94
+      },
+      "python3.10": {
+        "rank": 11,
+        "median_ms": 301.546,
+        "mean_ms": 309.234,
+        "min_ms": 296.499,
+        "max_ms": 329.656,
+        "wall_med_ms": 325.7,
+        "ratio": 31.57
+      },
+      "go": {
+        "rank": 12,
+        "median_ms": 319.023,
+        "mean_ms": 322.994,
+        "min_ms": 296.266,
+        "max_ms": 358.669,
+        "wall_med_ms": 323.546,
+        "ratio": 33.39
+      },
+      "javascript": {
+        "rank": 13,
+        "median_ms": 1034.006,
+        "mean_ms": 1036.816,
+        "min_ms": 1007.447,
+        "max_ms": 1077.033,
+        "wall_med_ms": 1120.879,
+        "ratio": 108.24
+      }
+    }
+  }
+}

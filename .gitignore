@@ -20,6 +20,7 @@ algorithms/*/*/*.class
 algorithms/*/ada/*.ali
 algorithms/*/ada/*.o
 algorithms/*/ada/b~*
+rss_probe
 
 # Python cache
 __pycache__/
