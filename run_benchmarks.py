@@ -4,6 +4,7 @@
 import argparse
 import json
 import os
+import random
 import statistics
 import subprocess
 import time
@@ -332,10 +333,45 @@ COMPILERS = {
 }
 
 
-def run_benchmark(run_cmd: list[str], n: int, seed: int, warmup: int, runs: int) -> dict:
+def compute_stats(values: list[float]) -> dict:
+    s = sorted(values)
+    n = len(s)
+    mean_v = statistics.mean(values)
+    stdev_v = statistics.stdev(values) if n > 1 else 0.0
+    if n >= 4:
+        qs = statistics.quantiles(s, n=4)
+        p25, p75 = qs[0], qs[2]
+    else:
+        p25, p75 = s[0], s[-1]
+    return {
+        "count": n,
+        "min_ms": s[0],
+        "p25_ms": p25,
+        "median_ms": statistics.median(values),
+        "p75_ms": p75,
+        "iqr_ms": p75 - p25,
+        "max_ms": s[-1],
+        "mean_ms": mean_v,
+        "stdev_ms": stdev_v,
+        "cv_pct": (stdev_v / mean_v * 100.0) if mean_v > 0 else 0.0,
+        "samples_ms": values,
+    }
+
+
+def run_once(run_cmd: list[str], n: int, seed: int) -> tuple[str, str, float, float]:
     full_cmd = run_cmd + [str(n), str(seed)]
+    t0 = time.perf_counter()
+    res = subprocess.run(full_cmd, capture_output=True, text=True, check=True)
+    t1 = time.perf_counter()
+    kv = parse_output(res.stdout)
+    if kv.get("sorted") != "true":
+        raise RuntimeError(f"Output not sorted for {full_cmd}: {res.stdout.strip()}")
+    return kv["checksum"], kv["sorted"], int(kv["elapsed_ns"]) / 1_000_000.0, (t1 - t0) * 1000.0
+
+
+def run_benchmark(run_cmd: list[str], n: int, seed: int, warmup: int, runs: int) -> dict:
     for _ in range(warmup):
-        subprocess.run(full_cmd, capture_output=True, text=True, check=True)
+        run_once(run_cmd, n, seed)
 
     internal_ms = []
     wall_ms = []
@@ -343,39 +379,22 @@ def run_benchmark(run_cmd: list[str], n: int, seed: int, warmup: int, runs: int)
     sorted_flag = None
 
     for _ in range(runs):
-        t0 = time.perf_counter()
-        res = subprocess.run(full_cmd, capture_output=True, text=True, check=True)
-        t1 = time.perf_counter()
-
-        kv = parse_output(res.stdout)
-        if kv.get("sorted") != "true":
-            raise RuntimeError(f"Output not sorted for {full_cmd}: {res.stdout.strip()}")
+        cs, sf, ims, wms = run_once(run_cmd, n, seed)
         if checksum is None:
-            checksum = kv["checksum"]
-            sorted_flag = kv["sorted"]
-        elif kv["checksum"] != checksum:
-            raise RuntimeError(f"Non-deterministic checksum for {full_cmd}: {kv['checksum']} != {checksum}")
-
-        internal_ms.append(int(kv["elapsed_ns"]) / 1_000_000.0)
-        wall_ms.append((t1 - t0) * 1000.0)
-
-    def stats(values: list[float]) -> dict:
-        return {
-            "min_ms": min(values),
-            "max_ms": max(values),
-            "mean_ms": statistics.mean(values),
-            "median_ms": statistics.median(values),
-            "stdev_ms": statistics.stdev(values) if len(values) > 1 else 0.0,
-            "samples_ms": values,
-        }
+            checksum = cs
+            sorted_flag = sf
+        elif cs != checksum:
+            raise RuntimeError(f"Non-deterministic checksum for {run_cmd}: {cs} != {checksum}")
+        internal_ms.append(ims)
+        wall_ms.append(wms)
 
     return {
         "n": n,
         "seed": seed,
         "sorted": sorted_flag == "true",
         "checksum": checksum,
-        "internal": stats(internal_ms),
-        "wall": stats(wall_ms),
+        "internal": compute_stats(internal_ms),
+        "wall": compute_stats(wall_ms),
     }
 
 
@@ -393,6 +412,8 @@ def main():
     parser.add_argument("--seed", type=int, default=42, help="PRNG seed")
     parser.add_argument("--warmup", type=int, default=1, help="Warmup runs per language/size")
     parser.add_argument("--runs", type=int, default=5, help="Measured runs per language/size")
+    parser.add_argument("--py-runs", type=int, default=None, help="Override measured runs for Python targets (optional)")
+    parser.add_argument("--interleaved", action="store_true", help="Shuffle language execution order each round to reduce thermal/scheduling bias")
     args = parser.parse_args()
 
     algo_dir = BASE_DIR / "algorithms" / args.algorithm
@@ -418,41 +439,104 @@ def main():
             f"{info['artifact_label']:>6}: {format_bytes(info['binary_bytes']):>9} | cmd: {' '.join(info['cmd'])}"
         )
 
-    results = {"algorithm": args.algorithm, "seed": args.seed, "runs": args.runs, "warmup": args.warmup, "builds": builds, "benchmarks": []}
+    results = {
+        "algorithm": args.algorithm,
+        "seed": args.seed,
+        "runs": args.runs,
+        "py_runs": args.py_runs if args.py_runs is not None else args.runs,
+        "warmup": args.warmup,
+        "interleaved": args.interleaved,
+        "builds": builds,
+        "benchmarks": [],
+    }
+
+    rng = random.Random(args.seed)
 
     for n in args.sizes:
-        print(f"\n=== Benchmarking {args.algorithm} (N={n}, seed={args.seed}, warmup={args.warmup}, runs={args.runs}) ===")
+        mode_str = "interleaved/shuffled" if args.interleaved else "sequential"
+        print(f"\n=== Benchmarking {args.algorithm} (N={n}, seed={args.seed}, warmup={args.warmup}, runs={args.runs}, mode={mode_str}) ===")
         per_lang = {}
         checksums = set()
-        for lang, info in builds.items():
-            res = run_benchmark(info["run_cmd"], n, args.seed, args.warmup, args.runs)
-            per_lang[lang] = res
-            checksums.add(res["checksum"])
-            it = res["internal"]
-            wt = res["wall"]
-            print(
-                f"  {lang:<10} | sort mean: {it['mean_ms']:8.2f} ms (median {it['median_ms']:8.2f}, "
-                f"min {it['min_ms']:8.2f}, max {it['max_ms']:8.2f}, sd {it['stdev_ms']:5.2f}) | "
-                f"wall mean: {wt['mean_ms']:8.2f} ms | checksum: {res['checksum']}"
-            )
+
+        if args.interleaved:
+            target_runs = {
+                lang: (args.py_runs if (args.py_runs is not None and lang.startswith("python")) else args.runs)
+                for lang in builds
+            }
+            internal_samples = {lang: [] for lang in builds}
+            wall_samples = {lang: [] for lang in builds}
+            lang_checksum = {}
+            lang_sorted = {}
+
+            # Warmup passes in shuffled order
+            langs_all = list(builds.keys())
+            for w in range(args.warmup):
+                order = langs_all[:]
+                rng.shuffle(order)
+                for lang in order:
+                    run_once(builds[lang]["run_cmd"], n, args.seed)
+                print(f"  warmup {w + 1}/{args.warmup} complete")
+
+            # Measured passes in shuffled order
+            max_rounds = max(target_runs.values())
+            for r in range(max_rounds):
+                active = [lang for lang in langs_all if len(internal_samples[lang]) < target_runs[lang]]
+                rng.shuffle(active)
+                for lang in active:
+                    cs, sf, ims, wms = run_once(builds[lang]["run_cmd"], n, args.seed)
+                    if lang in lang_checksum and lang_checksum[lang] != cs:
+                        raise RuntimeError(f"Non-deterministic checksum for {lang}: {cs} != {lang_checksum[lang]}")
+                    lang_checksum[lang] = cs
+                    lang_sorted[lang] = sf
+                    internal_samples[lang].append(ims)
+                    wall_samples[lang].append(wms)
+                print(f"  round {r + 1}/{max_rounds} complete ({len(active)} targets)")
+
+            for lang in builds:
+                checksums.add(lang_checksum[lang])
+                per_lang[lang] = {
+                    "n": n,
+                    "seed": args.seed,
+                    "sorted": lang_sorted[lang] == "true",
+                    "checksum": lang_checksum[lang],
+                    "internal": compute_stats(internal_samples[lang]),
+                    "wall": compute_stats(wall_samples[lang]),
+                }
+        else:
+            for lang, info in builds.items():
+                n_runs = args.py_runs if (args.py_runs is not None and lang.startswith("python")) else args.runs
+                res = run_benchmark(info["run_cmd"], n, args.seed, args.warmup, n_runs)
+                per_lang[lang] = res
+                checksums.add(res["checksum"])
 
         if len(checksums) != 1:
             raise RuntimeError(f"Checksum mismatch across languages for N={n}: {checksums}")
 
-        ranking = sorted(per_lang.items(), key=lambda kv: kv[1]["internal"]["mean_ms"])
+        ranking = sorted(per_lang.items(), key=lambda kv: kv[1]["internal"]["median_ms"])
         fastest_lang, fastest_res = ranking[0]
-        fastest_mean = fastest_res["internal"]["mean_ms"]
-        summary = ", ".join(
-            f"{lang} ({res['internal']['mean_ms'] / fastest_mean:.2f}x)" for lang, res in ranking
-        )
-        print(f"  => Checksums MATCH ({next(iter(checksums))}). Ranking (internal sort): {summary}")
+        fastest_med = fastest_res["internal"]["median_ms"]
+
+        print(f"\n  Results ranked by median internal sort time (checksum MATCH: {next(iter(checksums))}):")
+        for rank, (lang, res) in enumerate(ranking, 1):
+            it = res["internal"]
+            wt = res["wall"]
+            print(
+                f"  {rank:2d}. {lang:<10} | n={it['count']:2d} | med: {it['median_ms']:8.2f} ms ({it['median_ms']/fastest_med:6.2f}x) | "
+                f"mean: {it['mean_ms']:8.2f} ms | IQR: {it['iqr_ms']:6.2f} | min/max: {it['min_ms']:8.2f}/{it['max_ms']:8.2f} | "
+                f"CV: {it['cv_pct']:4.1f}% | wall med: {wt['median_ms']:8.2f} ms"
+            )
 
         results["benchmarks"].append({
             "n": n,
             "results": per_lang,
             "fastest": fastest_lang,
             "ranking": [
-                {"lang": lang, "mean_ms": res["internal"]["mean_ms"], "ratio": res["internal"]["mean_ms"] / fastest_mean}
+                {
+                    "lang": lang,
+                    "median_ms": res["internal"]["median_ms"],
+                    "mean_ms": res["internal"]["mean_ms"],
+                    "ratio": res["internal"]["median_ms"] / fastest_med,
+                }
                 for lang, res in ranking
             ],
         })

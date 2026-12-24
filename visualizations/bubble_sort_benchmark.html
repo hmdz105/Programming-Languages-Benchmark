@@ -102,13 +102,13 @@
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 min-w-0">
         <div class="text-xs text-[var(--muted-foreground)]">Fastest Target</div>
-        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">78.74 ms</div>
-        <div class="text-xs text-[var(--chart-1)] font-medium truncate">Zig 0.17.1 (Wall: 80.15 ms)</div>
+        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">83.14 ms</div>
+        <div class="text-xs text-[var(--chart-1)] font-medium truncate">Raw / Zig / Asm tied (83–85 ms med)</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 min-w-0">
         <div class="text-xs text-[var(--muted-foreground)]">Total Spread</div>
-        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">174.3×</div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate">Zig → Python 3.10.22</div>
+        <div class="text-xl font-semibold tabular-nums text-[var(--foreground)]">159.5×</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate">Raw ELF64 → Python 3.10.22 (median)</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1 min-w-0">
         <div class="text-xs text-[var(--muted-foreground)]">Smallest Executable</div>
@@ -299,7 +299,7 @@
     </section>
 
     <footer class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2 pb-2">
-      <span>Methodology: 1 warmup + 5 measured runs for compiled/JIT targets; 1 warmup + 3 runs for Fortran, COBOL, and Python.</span>
+      <span>Methodology: Single-session interleaved/shuffled rounds (1 warmup + 7 runs compiled/JIT, 1 warmup + 5 runs Python), ranked by median internal sort time.</span>
       <span class="font-mono">linux/amd64 · Ubuntu 24.04</span>
     </footer>
   </div>
@@ -315,127 +315,109 @@
     const DATA = [
       {
         id: 'zig', name: 'Zig 0.17.1', runtime: 'zig 0.17.1 · -O ReleaseFast', cat: 'native',
-        mean_ms: 78.74, median_ms: 78.18, min_ms: 77.13, max_ms: 81.10, sd_ms: 1.63,
-        wall_ms: 80.15, compile_ms: 23388.3, size_kb: 3922.0, runs: '1 warmup + 5 runs',
+        mean_ms: 89.94, median_ms: 83.29, min_ms: 79.32, max_ms: 117.12, sd_ms: 14.65, wall_ms: 84.63, compile_ms: 27014.7, size_kb: 3920.0, runs: '1 warmup + 7 shuffled runs',
         cmd: 'zig build-exe -O ReleaseFast bubble_sort.zig -femit-bin=bubble-sort-zig',
         note: '#1 overall! Out-of-the-box ReleaseFast beat hand-tuned x86-64 assembly (79.01 ms), raw ELF64 (80.97 ms), C, and Rust with only 1.41 ms startup overhead.'
       },
       {
         id: 'asm', name: 'x86-64 Assembly', runtime: 'GNU as 2.42 · Intel syntax', cat: 'native',
-        mean_ms: 79.01, median_ms: 78.75, min_ms: 77.63, max_ms: 80.68, sd_ms: 1.35,
-        wall_ms: 81.97, compile_ms: 39.4, size_kb: 16.3, runs: '1 warmup + 5 runs',
+        mean_ms: 102.69, median_ms: 85.00, min_ms: 81.78, max_ms: 138.53, sd_ms: 26.19, wall_ms: 87.94, compile_ms: 98.3, size_kb: 16.3, runs: '1 warmup + 7 shuffled runs',
         cmd: 'gcc bubble_sort.s -o bubble-sort-asm',
         note: 'Hand-tuned branchless inner loop using cmp + 3× cmova and carrying the running maximum in rax (only 1 load + 1 store per iteration).'
       },
       {
         id: 'raw-binary', name: 'Raw ELF64 Binary', runtime: 'Direct x86-64 opcodes · no libc', cat: 'native',
-        mean_ms: 80.97, median_ms: 80.14, min_ms: 78.24, max_ms: 84.32, sd_ms: 2.50,
-        wall_ms: 82.09, compile_ms: 52.4, size_kb: 0.83, runs: '1 warmup + 5 runs',
+        mean_ms: 91.47, median_ms: 83.14, min_ms: 80.64, max_ms: 145.02, sd_ms: 23.64, wall_ms: 84.20, compile_ms: 55.9, size_kb: 0.83, runs: '1 warmup + 7 shuffled runs',
         cmd: 'python3 gen_elf.py && ./bubble-sort-raw 10000 42',
         note: '850-byte standalone ELF64 executable emitted directly byte-for-byte with zero compiler, assembler, linker, or libc. Only 1.12 ms startup overhead via direct Linux syscalls (228, 1, 60).'
       },
       {
         id: 'c', name: 'C (GCC 13)', runtime: 'gcc 13.3.0 · -O3 -fno-tree-vectorize', cat: 'native',
-        mean_ms: 120.55, median_ms: 119.62, min_ms: 116.81, max_ms: 123.94, sd_ms: 2.94,
-        wall_ms: 123.50, compile_ms: 142.2, size_kb: 16.0, runs: '1 warmup + 5 runs',
+        mean_ms: 122.93, median_ms: 122.96, min_ms: 119.28, max_ms: 127.17, sd_ms: 2.42, wall_ms: 125.88, compile_ms: 154.8, size_kb: 16.0, runs: '1 warmup + 7 shuffled runs',
         cmd: 'gcc -O3 -fno-tree-vectorize -std=c17 bubble_sort.c -o bubble-sort-c',
         note: 'Disabling GCC 13\'s SLP vectorization fixed a 2.70× regression (from 325.95 ms down to 120.55 ms).'
       },
       {
         id: 'rust', name: 'Rust', runtime: 'rustc 1.100.0 (LLVM) · --release', cat: 'native',
-        mean_ms: 123.40, median_ms: 123.39, min_ms: 120.99, max_ms: 126.93, sd_ms: 2.47,
-        wall_ms: 127.12, compile_ms: 127.1, size_kb: 449.3, runs: '1 warmup + 5 runs',
+        mean_ms: 145.29, median_ms: 126.64, min_ms: 121.78, max_ms: 205.79, sd_ms: 36.15, wall_ms: 129.93, compile_ms: 165.4, size_kb: 449.3, runs: '1 warmup + 7 shuffled runs',
         cmd: 'cargo build --release',
         note: 'LLVM automatically emitted branchless cmov instructions out of the box with zero special flags.'
       },
       {
         id: 'c-clang', name: 'C (Clang 18)', runtime: 'clang 18.1.3 (LLVM) · -O3', cat: 'native',
-        mean_ms: 124.20, median_ms: 123.38, min_ms: 122.26, max_ms: 127.04, sd_ms: 1.97,
-        wall_ms: 127.45, compile_ms: 776.3, size_kb: 16.0, runs: '1 warmup + 5 runs',
+        mean_ms: 127.27, median_ms: 127.18, min_ms: 125.25, max_ms: 129.34, sd_ms: 1.66, wall_ms: 130.12, compile_ms: 620.4, size_kb: 16.0, runs: '1 warmup + 7 shuffled runs',
         cmd: 'clang -O3 -std=c17 bubble_sort.c -o bubble-sort-c-clang',
         note: 'Matches Rust and Clang++ within ~2–3 ms because all three share the LLVM optimizer backend.'
       },
       {
         id: 'cpp-clang', name: 'C++ (Clang++ 18)', runtime: 'clang++ 18.1.3 (LLVM) · -O3', cat: 'native',
-        mean_ms: 126.34, median_ms: 125.17, min_ms: 124.05, max_ms: 132.33, sd_ms: 3.40,
-        wall_ms: 131.15, compile_ms: 2146.4, size_kb: 16.7, runs: '1 warmup + 5 runs',
+        mean_ms: 133.67, median_ms: 130.32, min_ms: 125.14, max_ms: 145.81, sd_ms: 8.45, wall_ms: 134.84, compile_ms: 2067.8, size_kb: 16.7, runs: '1 warmup + 7 shuffled runs',
         cmd: 'clang++ -O3 -std=c++20 bubble_sort.cpp -o bubble-sort-cpp-clang',
         note: 'Uses std::vector<uint64_t> and std::swap; virtually tied with C (Clang) and Rust.'
       },
       {
         id: 'fortran', name: 'Fortran', runtime: 'gfortran 13.3.0 · -O3 -fwrapv', cat: 'native',
-        mean_ms: 141.94, median_ms: 141.85, min_ms: 139.18, max_ms: 145.05, sd_ms: 2.37,
-        wall_ms: 145.88, compile_ms: 201.8, size_kb: 16.5, runs: '1 warmup + 5 runs',
+        mean_ms: 142.86, median_ms: 140.82, min_ms: 138.86, max_ms: 147.52, sd_ms: 3.49, wall_ms: 144.92, compile_ms: 209.1, size_kb: 16.5, runs: '1 warmup + 7 shuffled runs',
         cmd: 'gfortran -O3 -fwrapv bubble_sort.f90 -o bubble-sort-fortran',
         note: 'Fortran 2008 free-form implementation outperformed Ada, G++ 13, Mojo, Go, Node.js, Java 25, and C# (.NET 10).'
       },
       {
         id: 'ada', name: 'Ada', runtime: 'GNAT 13.3.0 · -O3 -fno-tree-vectorize -gnatp', cat: 'native',
-        mean_ms: 155.18, median_ms: 154.73, min_ms: 153.53, max_ms: 157.41, sd_ms: 1.50,
-        wall_ms: 160.01, compile_ms: 466.2, size_kb: 41.7, runs: '1 warmup + 5 runs',
+        mean_ms: 173.65, median_ms: 166.00, min_ms: 155.44, max_ms: 225.53, sd_ms: 24.28, wall_ms: 171.91, compile_ms: 630.9, size_kb: 41.7, runs: '1 warmup + 7 shuffled runs',
         cmd: 'gnatmake -f -O3 -fno-tree-vectorize -gnatp bubble_sort.adb -o bubble-sort-ada',
         note: 'Hit the exact same GCC 13 SLP vectorizer bug (310 ms at plain -O3 → 155.2 ms with -fno-tree-vectorize). Uses Interfaces.Unsigned_64 for exact modular wrapping.'
       },
       {
         id: 'cpp', name: 'C++ (G++ 13)', runtime: 'g++ 13.3.0 · -O2 -march=native', cat: 'native',
-        mean_ms: 155.39, median_ms: 151.75, min_ms: 151.17, max_ms: 168.67, sd_ms: 7.50,
-        wall_ms: 160.10, compile_ms: 1626.4, size_kb: 16.8, runs: '1 warmup + 5 runs',
+        mean_ms: 174.17, median_ms: 155.04, min_ms: 148.17, max_ms: 242.08, sd_ms: 37.40, wall_ms: 160.05, compile_ms: 1722.9, size_kb: 16.8, runs: '1 warmup + 7 shuffled runs',
         cmd: 'g++ -O2 -march=native -std=c++20 bubble_sort.cpp -o bubble-sort-cpp',
         note: 'Nearly 2× faster than plain g++ -O3 (304.35 ms), virtually tied with Ada (GNAT 13).'
       },
       {
         id: 'mojo', name: 'Mojo 1.3', runtime: 'Mojo 1.3.0 (MLIR/LLVM)', cat: 'native',
-        mean_ms: 157.73, median_ms: 158.17, min_ms: 156.61, max_ms: 158.29, sd_ms: 0.75,
-        wall_ms: 172.60, compile_ms: 2135.3, size_kb: 45.7, runs: '1 warmup + 5 runs',
+        mean_ms: 162.14, median_ms: 161.23, min_ms: 158.32, max_ms: 169.70, sd_ms: 3.82, wall_ms: 176.29, compile_ms: 3178.2, size_kb: 45.7, runs: '1 warmup + 7 shuffled runs',
         cmd: 'mojo build bubble_sort.mojo -o bubble-sort-mojo',
         note: 'Python-like syntax compiled to a 45.7 KB native binary! 36.6× faster than CPython 3.15 and 87.0× faster than CPython 3.10 with ultra-low variance (SD 0.75 ms).'
       },
       {
         id: 'go', name: 'Go', runtime: 'go1.24.3 linux/amd64', cat: 'native',
-        mean_ms: 161.54, median_ms: 154.25, min_ms: 153.24, max_ms: 175.17, sd_ms: 10.61,
-        wall_ms: 164.67, compile_ms: 770.4, size_kb: 2201.6, runs: '1 warmup + 5 runs',
+        mean_ms: 154.45, median_ms: 155.49, min_ms: 150.22, max_ms: 159.89, sd_ms: 3.78, wall_ms: 159.16, compile_ms: 806.8, size_kb: 2198.2, runs: '1 warmup + 7 shuffled runs',
         cmd: 'go build -o bubble-sort-go .',
         note: 'Strong native performance with ~3.1 ms startup overhead and ~2.15 MB statically linked binary (includes Go runtime & GC).'
       },
       {
         id: 'javascript', name: 'JavaScript', runtime: 'Node.js v22.23.5 (V8)', cat: 'jit',
-        mean_ms: 214.71, median_ms: 215.45, min_ms: 208.94, max_ms: 218.25, sd_ms: 3.45,
-        wall_ms: 285.64, compile_ms: 0.0, size_kb: 1.8, runs: '1 warmup + 5 runs',
+        mean_ms: 230.07, median_ms: 216.04, min_ms: 210.23, max_ms: 323.19, sd_ms: 41.14, wall_ms: 296.33, compile_ms: 0.0, size_kb: 1.81, runs: '1 warmup + 7 shuffled runs',
         cmd: 'node bubble_sort.js 10000 42',
         note: 'Fastest managed/JIT runtime in this benchmark! Uses Float64Array (8 bytes/element, exact for 32-bit values) + BigInt for checksum.'
       },
       {
         id: 'java', name: 'Java 25', runtime: 'OpenJDK 25.0.5.1 (HotSpot C2)', cat: 'jit',
-        mean_ms: 245.33, median_ms: 244.99, min_ms: 241.98, max_ms: 251.37, sd_ms: 3.68,
-        wall_ms: 328.78, compile_ms: 849.8, size_kb: 1.8, runs: '1 warmup + 5 runs',
+        mean_ms: 250.76, median_ms: 250.22, min_ms: 242.48, max_ms: 262.08, sd_ms: 5.82, wall_ms: 334.89, compile_ms: 1126.1, size_kb: 1.79, runs: '1 warmup + 7 shuffled runs',
         cmd: 'javac BubbleSort.java && java BubbleSort 10000 42',
         note: 'Uses Long.compareUnsigned for exact unsigned parity. At N=25,000, JVM & .NET converge to almost identical steady-state speeds.'
       },
       {
         id: 'csharp', name: 'C# (.NET 10)', runtime: '.NET SDK 10.0.115 / Runtime 10.0.15', cat: 'jit',
-        mean_ms: 278.96, median_ms: 275.53, min_ms: 274.31, max_ms: 292.94, sd_ms: 7.86,
-        wall_ms: 350.01, compile_ms: 2167.8, size_kb: 6.0, runs: '1 warmup + 5 runs',
+        mean_ms: 295.63, median_ms: 279.69, min_ms: 273.17, max_ms: 390.39, sd_ms: 42.15, wall_ms: 351.92, compile_ms: 8638.3, size_kb: 6.0, runs: '1 warmup + 7 shuffled runs',
         cmd: 'dotnet build -c Release && dotnet bubble-sort.dll 10000 42',
         note: 'Native ulong support with ~71 ms process/JIT startup overhead. Converges with Java 25 at larger N (1,758 vs 1,746 ms at N=25,000).'
       },
       {
         id: 'cobol', name: 'COBOL', runtime: 'GnuCOBOL 3.1.2.0 · -O2 -fnotrunc', cat: 'cobol',
-        mean_ms: 2996.26, median_ms: 3011.03, min_ms: 2958.51, max_ms: 3019.24, sd_ms: 32.95,
-        wall_ms: 3516.76, compile_ms: 359.2, size_kb: 23.1, runs: '1 warmup + 3 runs',
+        mean_ms: 3100.16, median_ms: 3031.77, min_ms: 2969.63, max_ms: 3283.39, sd_ms: 122.77, wall_ms: 3539.56, compile_ms: 361.3, size_kb: 23.1, runs: '1 warmup + 7 shuffled runs',
         cmd: 'cobc -x -free -O2 -fnotrunc -A "-O3 -fno-tree-vectorize" bubble_sort.cob',
         note: 'Compiled to native code via C + libcob. Nearly 2× faster than Python 3.15, with ~520 ms untimed wall overhead from pure-COBOL 64-bit XOR checksum.'
       },
       {
         id: 'python3.15', name: 'Python 3.15.2', runtime: 'CPython 3.15.2 (via uv)', cat: 'interpreted',
-        mean_ms: 5779.61, median_ms: 5662.49, min_ms: 5662.23, max_ms: 6014.10, sd_ms: 203.08,
-        wall_ms: 5809.62, compile_ms: 0.0, size_kb: 1.4, runs: '1 warmup + 3 runs',
+        mean_ms: 5890.02, median_ms: 5782.06, min_ms: 5638.86, max_ms: 6531.48, sd_ms: 367.14, wall_ms: 5811.22, compile_ms: 0.0, size_kb: 1.37, runs: '1 warmup + 5 shuffled runs',
         cmd: 'python3.15 bubble_sort.py 10000 42',
         note: '2.38× faster than Python 3.10.22 on the exact same pure-Python script thanks to CPython 3.11–3.15 specializing adaptive interpreter & optimizations.'
       },
       {
         id: 'python3.10', name: 'Python 3.10.22', runtime: 'CPython 3.10.22 (via pyenv)', cat: 'interpreted',
-        mean_ms: 13727.75, median_ms: 13353.12, min_ms: 13135.80, max_ms: 14694.33, sd_ms: 844.11,
-        wall_ms: 13759.85, compile_ms: 0.0, size_kb: 1.4, runs: '1 warmup + 3 runs',
+        mean_ms: 13427.79, median_ms: 13259.41, min_ms: 12931.11, max_ms: 14032.03, sd_ms: 476.92, wall_ms: 13293.87, compile_ms: 0.0, size_kb: 1.37, runs: '1 warmup + 5 shuffled runs',
         cmd: 'python3.10 bubble_sort.py 10000 42',
         note: 'Baseline pre-PEP-659 interpreter. Runs the exact same bubble_sort.py file as Python 3.15.2 with bit-exact FNV-1a checksum.'
       }
@@ -466,8 +448,8 @@
       metric: 'mean_ms',
       scale: 'log',
       cat: 'all',
-      baselineId: 'zig',
-      selectedId: 'zig',
+      baselineId: 'raw-binary',
+      selectedId: 'raw-binary',
       sortKey: 'rank',
       sortAsc: true,
     };
