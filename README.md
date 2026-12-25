@@ -4,16 +4,18 @@ A reproducible multi-language benchmark suite that implements identical workload
 
 **Live Dashboard:** https://hmdz105.github.io/Programming-Languages-Benchmark/
 
-## Benchmark Suites
+## Benchmark Suites (8 Criteria + Sortable Overall Score)
 
 | Suite | Workload | Targets | Runner |
 | :--- | :--- | :---: | :--- |
 | **Bubble Sort** | Early-exit bubble sort (`N = 10,000`, `seed = 42`, FNV-1a checksum) | 19 | `run_benchmarks.py --interleaved` |
 | **Matrix Multiply** | Dense `f64` `i-k-j` matrix multiply (`N = 256`, exact integer values) | 16 | `run_suite.py` |
+| **Prime Sieve** | Sieve of Eratosthenes (`N = 5,000,000`, prime count `348,513`) | 16 | `run_suite.py` |
+| **String Ops** | Build 100K words (~900 KB ASCII) & count `"ab"` (`1,044`) | 13 | `run_suite.py` |
 | **File I/O** | 16 MB seq write + `fsync`, seq read, and 20K random 4 KB reads | 13 | `run_suite.py` |
 | **Memory Alloc** | 200K varied-size buffers (64 B–4 KB) in a 1,024-slot live ring | 13 | `run_suite.py` |
 | **Launch Time** | Minimal noop startup (`N = 0`) via minimal C `fork`/`wait4` probe | 19 | `run_suite.py` (`rss_probe.c`) |
-| **Peak RSS** | True child `ru_maxrss` on `bubble-sort N = 10,000` (no Python fork floor) | 19 | `run_suite.py` (`rss_probe.c`) |
+| **Peak RSS** | True child `ru_maxrss` across every suite & `bubble-sort N = 10,000` | 19 | `run_suite.py` (`rss_probe.c`) |
 
 ## Included Languages & Runtimes
 

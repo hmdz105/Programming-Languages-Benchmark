@@ -102,7 +102,13 @@ def build_suite(name: str) -> dict[str, list[str]]:
     if (d / "csharp").is_dir():
         cmds["csharp"] = build_csharp(d / "csharp", name)
     if (d / "java").is_dir():
-        cls = {"matrix-mul": "MatrixMul", "file-io": "FileIO", "mem-alloc": "MemAlloc"}[name]
+        cls = {
+            "matrix-mul": "MatrixMul",
+            "file-io": "FileIO",
+            "mem-alloc": "MemAlloc",
+            "prime-sieve": "PrimeSieve",
+            "string-ops": "StringOps",
+        }[name]
         cmds["java"] = build_java(d / "java", cls)
     if (d / "javascript").is_dir():
         cmds["javascript"] = ["node", str(d / "javascript" / f"{stem}.js")]
@@ -120,6 +126,7 @@ def run_suite_bench(name: str, cmds: dict[str, list[str]], extra_args_fn, rounds
     langs = list(cmds.keys())
     samples = {l: [] for l in langs}
     walls = {l: [] for l in langs}
+    rss_samples = {l: [] for l in langs}
     sub_metrics = {l: {"write": [], "seq": [], "rand": []} for l in langs}
     checksums = set()
 
@@ -132,10 +139,11 @@ def run_suite_bench(name: str, cmds: dict[str, list[str]], extra_args_fn, rounds
         active = [l for l in langs if len(samples[l]) < (slow_rounds if l in ("python3.10", "python3.15") else rounds)]
         rng.shuffle(active)
         for l in active:
-            kv, wms, _ = probe_run(cmds[l] + extra_args_fn(l))
+            kv, wms, rkb = probe_run(cmds[l] + extra_args_fn(l))
             checksums.add(kv["checksum"])
             samples[l].append(int(kv["elapsed_ns"]) / 1_000_000.0)
             walls[l].append(wms)
+            rss_samples[l].append(rkb)
             if "write_ns" in kv:
                 sub_metrics[l]["write"].append(int(kv["write_ns"]) / 1_000_000.0)
                 sub_metrics[l]["seq"].append(int(kv["seq_ns"]) / 1_000_000.0)
@@ -151,6 +159,7 @@ def run_suite_bench(name: str, cmds: dict[str, list[str]], extra_args_fn, rounds
     best = statistics.median(samples[ranking[0]])
     for i, l in enumerate(ranking, 1):
         med = statistics.median(samples[l])
+        r_med = int(statistics.median(rss_samples[l]))
         entry = {
             "rank": i,
             "median_ms": round(med, 3),
@@ -158,6 +167,8 @@ def run_suite_bench(name: str, cmds: dict[str, list[str]], extra_args_fn, rounds
             "min_ms": round(min(samples[l]), 3),
             "max_ms": round(max(samples[l]), 3),
             "wall_med_ms": round(statistics.median(walls[l]), 3),
+            "peak_rss_kb": r_med,
+            "peak_rss_mb": round(r_med / 1024.0, 2),
             "ratio": round(med / best, 2),
         }
         if sub_metrics[l]["write"]:
@@ -168,7 +179,7 @@ def run_suite_bench(name: str, cmds: dict[str, list[str]], extra_args_fn, rounds
         else:
             extra = ""
         out[l] = entry
-        print(f"  {i:2d}. {l:<10} | med: {med:8.2f} ms ({entry['ratio']:6.2f}x) | wall: {entry['wall_med_ms']:8.2f} ms{extra}")
+        print(f"  {i:2d}. {l:<10} | med: {med:8.2f} ms ({entry['ratio']:6.2f}x) | wall: {entry['wall_med_ms']:8.2f} ms | RSS: {entry['peak_rss_mb']:5.2f} MB{extra}")
     return {"checksum": cs_val, "results": out}
 
 
@@ -217,9 +228,17 @@ def main():
     ma_cmds = build_suite("mem-alloc")
     suite_data["mem_alloc"] = run_suite_bench("mem-alloc", ma_cmds, lambda l: [], rounds=5, slow_rounds=3)
 
+    # 5. Prime Sieve (N=5,000,000 Sieve of Eratosthenes)
+    ps_cmds = build_suite("prime-sieve")
+    suite_data["prime_sieve"] = run_suite_bench("prime-sieve", ps_cmds, lambda l: ["5000000"], rounds=5, slow_rounds=3)
+
+    # 6. String Ops (100,000 words generated + substring "ab" count)
+    so_cmds = build_suite("string-ops")
+    suite_data["string_ops"] = run_suite_bench("string-ops", so_cmds, lambda l: ["100000"], rounds=5, slow_rounds=3)
+
     out_file = BASE / "results/multi-suite.json"
     out_file.write_text(json.dumps(suite_data, indent=2) + "\n")
-    print(f"\nSaved all 5 extended suites to {out_file}")
+    print(f"\nSaved all 7 extended suites to {out_file}")
 
 
 if __name__ == "__main__":
