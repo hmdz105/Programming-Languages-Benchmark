@@ -1,0 +1,1 @@
+Package { name: "compile_bench", entry: "compile_bench.main" }

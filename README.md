@@ -4,7 +4,7 @@ A reproducible multi-language benchmark suite that implements identical workload
 
 **Live Dashboard:** https://hmdz105.github.io/Programming-Languages-Benchmark/
 
-## Benchmark Suites (8 Criteria + Sortable Overall Score)
+## Benchmark Suites (9 Criteria + Sortable Overall Score)
 
 | Suite | Workload | Targets | Runner |
 | :--- | :--- | :---: | :--- |
@@ -15,6 +15,7 @@ A reproducible multi-language benchmark suite that implements identical workload
 | **File I/O** | 16 MB seq write + `fsync`, seq read, and 20K random 4 KB reads | 16 | `run_suite.py` |
 | **Memory Alloc** | 200K varied-size buffers (64 B–4 KB) in a 1,024-slot live ring | 16 | `run_suite.py` |
 | **Launch Time** | Minimal noop startup (`N = 0`) via minimal C `fork`/`wait4` probe | 22 | `run_suite.py` (`rss_probe.c`) |
+| **Compile Time** | 500-function equal program (~5K–7K LOC), default compiler flags | 16 | `algorithms/compile-time/generate.py` |
 | **Peak RSS** | True child `ru_maxrss` across every suite & `bubble-sort N = 10,000` | 22 | `run_suite.py` (`rss_probe.c`) |
 
 ## Included Languages & Runtimes

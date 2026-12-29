@@ -22,6 +22,12 @@ algorithms/*/*/*.class
 algorithms/*/ada/*.ali
 algorithms/*/ada/*.o
 algorithms/*/ada/b~*
+algorithms/compile-time/*/*.o
+algorithms/compile-time/*/*.ali
+algorithms/compile-time/*/b~*
+algorithms/compile-time/blood/target/
+algorithms/compile-time/blood/compile-bench-blood
+algorithms/compile-time/asm/compile-bench-asm
 rss_probe
 
 # Python cache

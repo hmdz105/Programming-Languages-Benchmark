@@ -1,0 +1,7015 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. COMPILE-BENCH.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 TOTAL     PIC 9(18) VALUE 42.
+       01 ACC       PIC 9(18) VALUE 0.
+       01 TMP       PIC 9(18) VALUE 0.
+       01 T         PIC 9(4) VALUE 0.
+       01 OUT-STR   PIC Z(17)9.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           PERFORM COMPUTE-0000
+           PERFORM COMPUTE-0001
+           PERFORM COMPUTE-0002
+           PERFORM COMPUTE-0003
+           PERFORM COMPUTE-0004
+           PERFORM COMPUTE-0005
+           PERFORM COMPUTE-0006
+           PERFORM COMPUTE-0007
+           PERFORM COMPUTE-0008
+           PERFORM COMPUTE-0009
+           PERFORM COMPUTE-0010
+           PERFORM COMPUTE-0011
+           PERFORM COMPUTE-0012
+           PERFORM COMPUTE-0013
+           PERFORM COMPUTE-0014
+           PERFORM COMPUTE-0015
+           PERFORM COMPUTE-0016
+           PERFORM COMPUTE-0017
+           PERFORM COMPUTE-0018
+           PERFORM COMPUTE-0019
+           PERFORM COMPUTE-0020
+           PERFORM COMPUTE-0021
+           PERFORM COMPUTE-0022
+           PERFORM COMPUTE-0023
+           PERFORM COMPUTE-0024
+           PERFORM COMPUTE-0025
+           PERFORM COMPUTE-0026
+           PERFORM COMPUTE-0027
+           PERFORM COMPUTE-0028
+           PERFORM COMPUTE-0029
+           PERFORM COMPUTE-0030
+           PERFORM COMPUTE-0031
+           PERFORM COMPUTE-0032
+           PERFORM COMPUTE-0033
+           PERFORM COMPUTE-0034
+           PERFORM COMPUTE-0035
+           PERFORM COMPUTE-0036
+           PERFORM COMPUTE-0037
+           PERFORM COMPUTE-0038
+           PERFORM COMPUTE-0039
+           PERFORM COMPUTE-0040
+           PERFORM COMPUTE-0041
+           PERFORM COMPUTE-0042
+           PERFORM COMPUTE-0043
+           PERFORM COMPUTE-0044
+           PERFORM COMPUTE-0045
+           PERFORM COMPUTE-0046
+           PERFORM COMPUTE-0047
+           PERFORM COMPUTE-0048
+           PERFORM COMPUTE-0049
+           PERFORM COMPUTE-0050
+           PERFORM COMPUTE-0051
+           PERFORM COMPUTE-0052
+           PERFORM COMPUTE-0053
+           PERFORM COMPUTE-0054
+           PERFORM COMPUTE-0055
+           PERFORM COMPUTE-0056
+           PERFORM COMPUTE-0057
+           PERFORM COMPUTE-0058
+           PERFORM COMPUTE-0059
+           PERFORM COMPUTE-0060
+           PERFORM COMPUTE-0061
+           PERFORM COMPUTE-0062
+           PERFORM COMPUTE-0063
+           PERFORM COMPUTE-0064
+           PERFORM COMPUTE-0065
+           PERFORM COMPUTE-0066
+           PERFORM COMPUTE-0067
+           PERFORM COMPUTE-0068
+           PERFORM COMPUTE-0069
+           PERFORM COMPUTE-0070
+           PERFORM COMPUTE-0071
+           PERFORM COMPUTE-0072
+           PERFORM COMPUTE-0073
+           PERFORM COMPUTE-0074
+           PERFORM COMPUTE-0075
+           PERFORM COMPUTE-0076
+           PERFORM COMPUTE-0077
+           PERFORM COMPUTE-0078
+           PERFORM COMPUTE-0079
+           PERFORM COMPUTE-0080
+           PERFORM COMPUTE-0081
+           PERFORM COMPUTE-0082
+           PERFORM COMPUTE-0083
+           PERFORM COMPUTE-0084
+           PERFORM COMPUTE-0085
+           PERFORM COMPUTE-0086
+           PERFORM COMPUTE-0087
+           PERFORM COMPUTE-0088
+           PERFORM COMPUTE-0089
+           PERFORM COMPUTE-0090
+           PERFORM COMPUTE-0091
+           PERFORM COMPUTE-0092
+           PERFORM COMPUTE-0093
+           PERFORM COMPUTE-0094
+           PERFORM COMPUTE-0095
+           PERFORM COMPUTE-0096
+           PERFORM COMPUTE-0097
+           PERFORM COMPUTE-0098
+           PERFORM COMPUTE-0099
+           PERFORM COMPUTE-0100
+           PERFORM COMPUTE-0101
+           PERFORM COMPUTE-0102
+           PERFORM COMPUTE-0103
+           PERFORM COMPUTE-0104
+           PERFORM COMPUTE-0105
+           PERFORM COMPUTE-0106
+           PERFORM COMPUTE-0107
+           PERFORM COMPUTE-0108
+           PERFORM COMPUTE-0109
+           PERFORM COMPUTE-0110
+           PERFORM COMPUTE-0111
+           PERFORM COMPUTE-0112
+           PERFORM COMPUTE-0113
+           PERFORM COMPUTE-0114
+           PERFORM COMPUTE-0115
+           PERFORM COMPUTE-0116
+           PERFORM COMPUTE-0117
+           PERFORM COMPUTE-0118
+           PERFORM COMPUTE-0119
+           PERFORM COMPUTE-0120
+           PERFORM COMPUTE-0121
+           PERFORM COMPUTE-0122
+           PERFORM COMPUTE-0123
+           PERFORM COMPUTE-0124
+           PERFORM COMPUTE-0125
+           PERFORM COMPUTE-0126
+           PERFORM COMPUTE-0127
+           PERFORM COMPUTE-0128
+           PERFORM COMPUTE-0129
+           PERFORM COMPUTE-0130
+           PERFORM COMPUTE-0131
+           PERFORM COMPUTE-0132
+           PERFORM COMPUTE-0133
+           PERFORM COMPUTE-0134
+           PERFORM COMPUTE-0135
+           PERFORM COMPUTE-0136
+           PERFORM COMPUTE-0137
+           PERFORM COMPUTE-0138
+           PERFORM COMPUTE-0139
+           PERFORM COMPUTE-0140
+           PERFORM COMPUTE-0141
+           PERFORM COMPUTE-0142
+           PERFORM COMPUTE-0143
+           PERFORM COMPUTE-0144
+           PERFORM COMPUTE-0145
+           PERFORM COMPUTE-0146
+           PERFORM COMPUTE-0147
+           PERFORM COMPUTE-0148
+           PERFORM COMPUTE-0149
+           PERFORM COMPUTE-0150
+           PERFORM COMPUTE-0151
+           PERFORM COMPUTE-0152
+           PERFORM COMPUTE-0153
+           PERFORM COMPUTE-0154
+           PERFORM COMPUTE-0155
+           PERFORM COMPUTE-0156
+           PERFORM COMPUTE-0157
+           PERFORM COMPUTE-0158
+           PERFORM COMPUTE-0159
+           PERFORM COMPUTE-0160
+           PERFORM COMPUTE-0161
+           PERFORM COMPUTE-0162
+           PERFORM COMPUTE-0163
+           PERFORM COMPUTE-0164
+           PERFORM COMPUTE-0165
+           PERFORM COMPUTE-0166
+           PERFORM COMPUTE-0167
+           PERFORM COMPUTE-0168
+           PERFORM COMPUTE-0169
+           PERFORM COMPUTE-0170
+           PERFORM COMPUTE-0171
+           PERFORM COMPUTE-0172
+           PERFORM COMPUTE-0173
+           PERFORM COMPUTE-0174
+           PERFORM COMPUTE-0175
+           PERFORM COMPUTE-0176
+           PERFORM COMPUTE-0177
+           PERFORM COMPUTE-0178
+           PERFORM COMPUTE-0179
+           PERFORM COMPUTE-0180
+           PERFORM COMPUTE-0181
+           PERFORM COMPUTE-0182
+           PERFORM COMPUTE-0183
+           PERFORM COMPUTE-0184
+           PERFORM COMPUTE-0185
+           PERFORM COMPUTE-0186
+           PERFORM COMPUTE-0187
+           PERFORM COMPUTE-0188
+           PERFORM COMPUTE-0189
+           PERFORM COMPUTE-0190
+           PERFORM COMPUTE-0191
+           PERFORM COMPUTE-0192
+           PERFORM COMPUTE-0193
+           PERFORM COMPUTE-0194
+           PERFORM COMPUTE-0195
+           PERFORM COMPUTE-0196
+           PERFORM COMPUTE-0197
+           PERFORM COMPUTE-0198
+           PERFORM COMPUTE-0199
+           PERFORM COMPUTE-0200
+           PERFORM COMPUTE-0201
+           PERFORM COMPUTE-0202
+           PERFORM COMPUTE-0203
+           PERFORM COMPUTE-0204
+           PERFORM COMPUTE-0205
+           PERFORM COMPUTE-0206
+           PERFORM COMPUTE-0207
+           PERFORM COMPUTE-0208
+           PERFORM COMPUTE-0209
+           PERFORM COMPUTE-0210
+           PERFORM COMPUTE-0211
+           PERFORM COMPUTE-0212
+           PERFORM COMPUTE-0213
+           PERFORM COMPUTE-0214
+           PERFORM COMPUTE-0215
+           PERFORM COMPUTE-0216
+           PERFORM COMPUTE-0217
+           PERFORM COMPUTE-0218
+           PERFORM COMPUTE-0219
+           PERFORM COMPUTE-0220
+           PERFORM COMPUTE-0221
+           PERFORM COMPUTE-0222
+           PERFORM COMPUTE-0223
+           PERFORM COMPUTE-0224
+           PERFORM COMPUTE-0225
+           PERFORM COMPUTE-0226
+           PERFORM COMPUTE-0227
+           PERFORM COMPUTE-0228
+           PERFORM COMPUTE-0229
+           PERFORM COMPUTE-0230
+           PERFORM COMPUTE-0231
+           PERFORM COMPUTE-0232
+           PERFORM COMPUTE-0233
+           PERFORM COMPUTE-0234
+           PERFORM COMPUTE-0235
+           PERFORM COMPUTE-0236
+           PERFORM COMPUTE-0237
+           PERFORM COMPUTE-0238
+           PERFORM COMPUTE-0239
+           PERFORM COMPUTE-0240
+           PERFORM COMPUTE-0241
+           PERFORM COMPUTE-0242
+           PERFORM COMPUTE-0243
+           PERFORM COMPUTE-0244
+           PERFORM COMPUTE-0245
+           PERFORM COMPUTE-0246
+           PERFORM COMPUTE-0247
+           PERFORM COMPUTE-0248
+           PERFORM COMPUTE-0249
+           PERFORM COMPUTE-0250
+           PERFORM COMPUTE-0251
+           PERFORM COMPUTE-0252
+           PERFORM COMPUTE-0253
+           PERFORM COMPUTE-0254
+           PERFORM COMPUTE-0255
+           PERFORM COMPUTE-0256
+           PERFORM COMPUTE-0257
+           PERFORM COMPUTE-0258
+           PERFORM COMPUTE-0259
+           PERFORM COMPUTE-0260
+           PERFORM COMPUTE-0261
+           PERFORM COMPUTE-0262
+           PERFORM COMPUTE-0263
+           PERFORM COMPUTE-0264
+           PERFORM COMPUTE-0265
+           PERFORM COMPUTE-0266
+           PERFORM COMPUTE-0267
+           PERFORM COMPUTE-0268
+           PERFORM COMPUTE-0269
+           PERFORM COMPUTE-0270
+           PERFORM COMPUTE-0271
+           PERFORM COMPUTE-0272
+           PERFORM COMPUTE-0273
+           PERFORM COMPUTE-0274
+           PERFORM COMPUTE-0275
+           PERFORM COMPUTE-0276
+           PERFORM COMPUTE-0277
+           PERFORM COMPUTE-0278
+           PERFORM COMPUTE-0279
+           PERFORM COMPUTE-0280
+           PERFORM COMPUTE-0281
+           PERFORM COMPUTE-0282
+           PERFORM COMPUTE-0283
+           PERFORM COMPUTE-0284
+           PERFORM COMPUTE-0285
+           PERFORM COMPUTE-0286
+           PERFORM COMPUTE-0287
+           PERFORM COMPUTE-0288
+           PERFORM COMPUTE-0289
+           PERFORM COMPUTE-0290
+           PERFORM COMPUTE-0291
+           PERFORM COMPUTE-0292
+           PERFORM COMPUTE-0293
+           PERFORM COMPUTE-0294
+           PERFORM COMPUTE-0295
+           PERFORM COMPUTE-0296
+           PERFORM COMPUTE-0297
+           PERFORM COMPUTE-0298
+           PERFORM COMPUTE-0299
+           PERFORM COMPUTE-0300
+           PERFORM COMPUTE-0301
+           PERFORM COMPUTE-0302
+           PERFORM COMPUTE-0303
+           PERFORM COMPUTE-0304
+           PERFORM COMPUTE-0305
+           PERFORM COMPUTE-0306
+           PERFORM COMPUTE-0307
+           PERFORM COMPUTE-0308
+           PERFORM COMPUTE-0309
+           PERFORM COMPUTE-0310
+           PERFORM COMPUTE-0311
+           PERFORM COMPUTE-0312
+           PERFORM COMPUTE-0313
+           PERFORM COMPUTE-0314
+           PERFORM COMPUTE-0315
+           PERFORM COMPUTE-0316
+           PERFORM COMPUTE-0317
+           PERFORM COMPUTE-0318
+           PERFORM COMPUTE-0319
+           PERFORM COMPUTE-0320
+           PERFORM COMPUTE-0321
+           PERFORM COMPUTE-0322
+           PERFORM COMPUTE-0323
+           PERFORM COMPUTE-0324
+           PERFORM COMPUTE-0325
+           PERFORM COMPUTE-0326
+           PERFORM COMPUTE-0327
+           PERFORM COMPUTE-0328
+           PERFORM COMPUTE-0329
+           PERFORM COMPUTE-0330
+           PERFORM COMPUTE-0331
+           PERFORM COMPUTE-0332
+           PERFORM COMPUTE-0333
+           PERFORM COMPUTE-0334
+           PERFORM COMPUTE-0335
+           PERFORM COMPUTE-0336
+           PERFORM COMPUTE-0337
+           PERFORM COMPUTE-0338
+           PERFORM COMPUTE-0339
+           PERFORM COMPUTE-0340
+           PERFORM COMPUTE-0341
+           PERFORM COMPUTE-0342
+           PERFORM COMPUTE-0343
+           PERFORM COMPUTE-0344
+           PERFORM COMPUTE-0345
+           PERFORM COMPUTE-0346
+           PERFORM COMPUTE-0347
+           PERFORM COMPUTE-0348
+           PERFORM COMPUTE-0349
+           PERFORM COMPUTE-0350
+           PERFORM COMPUTE-0351
+           PERFORM COMPUTE-0352
+           PERFORM COMPUTE-0353
+           PERFORM COMPUTE-0354
+           PERFORM COMPUTE-0355
+           PERFORM COMPUTE-0356
+           PERFORM COMPUTE-0357
+           PERFORM COMPUTE-0358
+           PERFORM COMPUTE-0359
+           PERFORM COMPUTE-0360
+           PERFORM COMPUTE-0361
+           PERFORM COMPUTE-0362
+           PERFORM COMPUTE-0363
+           PERFORM COMPUTE-0364
+           PERFORM COMPUTE-0365
+           PERFORM COMPUTE-0366
+           PERFORM COMPUTE-0367
+           PERFORM COMPUTE-0368
+           PERFORM COMPUTE-0369
+           PERFORM COMPUTE-0370
+           PERFORM COMPUTE-0371
+           PERFORM COMPUTE-0372
+           PERFORM COMPUTE-0373
+           PERFORM COMPUTE-0374
+           PERFORM COMPUTE-0375
+           PERFORM COMPUTE-0376
+           PERFORM COMPUTE-0377
+           PERFORM COMPUTE-0378
+           PERFORM COMPUTE-0379
+           PERFORM COMPUTE-0380
+           PERFORM COMPUTE-0381
+           PERFORM COMPUTE-0382
+           PERFORM COMPUTE-0383
+           PERFORM COMPUTE-0384
+           PERFORM COMPUTE-0385
+           PERFORM COMPUTE-0386
+           PERFORM COMPUTE-0387
+           PERFORM COMPUTE-0388
+           PERFORM COMPUTE-0389
+           PERFORM COMPUTE-0390
+           PERFORM COMPUTE-0391
+           PERFORM COMPUTE-0392
+           PERFORM COMPUTE-0393
+           PERFORM COMPUTE-0394
+           PERFORM COMPUTE-0395
+           PERFORM COMPUTE-0396
+           PERFORM COMPUTE-0397
+           PERFORM COMPUTE-0398
+           PERFORM COMPUTE-0399
+           PERFORM COMPUTE-0400
+           PERFORM COMPUTE-0401
+           PERFORM COMPUTE-0402
+           PERFORM COMPUTE-0403
+           PERFORM COMPUTE-0404
+           PERFORM COMPUTE-0405
+           PERFORM COMPUTE-0406
+           PERFORM COMPUTE-0407
+           PERFORM COMPUTE-0408
+           PERFORM COMPUTE-0409
+           PERFORM COMPUTE-0410
+           PERFORM COMPUTE-0411
+           PERFORM COMPUTE-0412
+           PERFORM COMPUTE-0413
+           PERFORM COMPUTE-0414
+           PERFORM COMPUTE-0415
+           PERFORM COMPUTE-0416
+           PERFORM COMPUTE-0417
+           PERFORM COMPUTE-0418
+           PERFORM COMPUTE-0419
+           PERFORM COMPUTE-0420
+           PERFORM COMPUTE-0421
+           PERFORM COMPUTE-0422
+           PERFORM COMPUTE-0423
+           PERFORM COMPUTE-0424
+           PERFORM COMPUTE-0425
+           PERFORM COMPUTE-0426
+           PERFORM COMPUTE-0427
+           PERFORM COMPUTE-0428
+           PERFORM COMPUTE-0429
+           PERFORM COMPUTE-0430
+           PERFORM COMPUTE-0431
+           PERFORM COMPUTE-0432
+           PERFORM COMPUTE-0433
+           PERFORM COMPUTE-0434
+           PERFORM COMPUTE-0435
+           PERFORM COMPUTE-0436
+           PERFORM COMPUTE-0437
+           PERFORM COMPUTE-0438
+           PERFORM COMPUTE-0439
+           PERFORM COMPUTE-0440
+           PERFORM COMPUTE-0441
+           PERFORM COMPUTE-0442
+           PERFORM COMPUTE-0443
+           PERFORM COMPUTE-0444
+           PERFORM COMPUTE-0445
+           PERFORM COMPUTE-0446
+           PERFORM COMPUTE-0447
+           PERFORM COMPUTE-0448
+           PERFORM COMPUTE-0449
+           PERFORM COMPUTE-0450
+           PERFORM COMPUTE-0451
+           PERFORM COMPUTE-0452
+           PERFORM COMPUTE-0453
+           PERFORM COMPUTE-0454
+           PERFORM COMPUTE-0455
+           PERFORM COMPUTE-0456
+           PERFORM COMPUTE-0457
+           PERFORM COMPUTE-0458
+           PERFORM COMPUTE-0459
+           PERFORM COMPUTE-0460
+           PERFORM COMPUTE-0461
+           PERFORM COMPUTE-0462
+           PERFORM COMPUTE-0463
+           PERFORM COMPUTE-0464
+           PERFORM COMPUTE-0465
+           PERFORM COMPUTE-0466
+           PERFORM COMPUTE-0467
+           PERFORM COMPUTE-0468
+           PERFORM COMPUTE-0469
+           PERFORM COMPUTE-0470
+           PERFORM COMPUTE-0471
+           PERFORM COMPUTE-0472
+           PERFORM COMPUTE-0473
+           PERFORM COMPUTE-0474
+           PERFORM COMPUTE-0475
+           PERFORM COMPUTE-0476
+           PERFORM COMPUTE-0477
+           PERFORM COMPUTE-0478
+           PERFORM COMPUTE-0479
+           PERFORM COMPUTE-0480
+           PERFORM COMPUTE-0481
+           PERFORM COMPUTE-0482
+           PERFORM COMPUTE-0483
+           PERFORM COMPUTE-0484
+           PERFORM COMPUTE-0485
+           PERFORM COMPUTE-0486
+           PERFORM COMPUTE-0487
+           PERFORM COMPUTE-0488
+           PERFORM COMPUTE-0489
+           PERFORM COMPUTE-0490
+           PERFORM COMPUTE-0491
+           PERFORM COMPUTE-0492
+           PERFORM COMPUTE-0493
+           PERFORM COMPUTE-0494
+           PERFORM COMPUTE-0495
+           PERFORM COMPUTE-0496
+           PERFORM COMPUTE-0497
+           PERFORM COMPUTE-0498
+           PERFORM COMPUTE-0499
+           MOVE TOTAL TO OUT-STR
+           DISPLAY "lang=cobol funcs=500 checksum="
+               FUNCTION TRIM(OUT-STR)
+           STOP RUN.
+       COMPUTE-0000.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 12345, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 1, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 0, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0001.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 20264, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 2, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 1, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0002.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 28183, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 3, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 2, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0003.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 36102, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 4, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 3, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0004.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 44021, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 5, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 4, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0005.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 51940, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 6, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 5, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0006.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 59859, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 7, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 6, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0007.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 67778, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 8, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 7, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0008.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 75697, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 9, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 8, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0009.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 83616, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 10, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 9, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0010.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 91535, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 11, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 10, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0011.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 99454, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 12, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 11, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0012.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 107373, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 13, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 12, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0013.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 115292, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 14, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 13, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0014.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 123211, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 15, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 14, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0015.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 131130, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 16, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 15, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0016.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 139049, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 17, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 16, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0017.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 146968, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 18, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 17, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0018.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 154887, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 19, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 18, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0019.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 162806, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 20, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 19, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0020.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 170725, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 21, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 20, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0021.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 178644, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 22, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 21, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0022.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 186563, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 23, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 22, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0023.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 194482, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 24, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 23, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0024.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 202401, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 25, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 24, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0025.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 210320, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 26, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 25, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0026.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 218239, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 27, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 26, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0027.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 226158, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 28, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 27, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0028.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 234077, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 29, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 28, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0029.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 241996, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 30, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 29, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0030.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 249915, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 31, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 30, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0031.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 257834, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 32, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 31, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0032.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 265753, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 33, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 32, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0033.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 273672, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 34, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 33, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0034.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 281591, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 35, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 34, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0035.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 289510, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 36, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 35, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0036.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 297429, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 37, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 36, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0037.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 305348, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 38, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 37, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0038.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 313267, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 39, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 38, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0039.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 321186, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 40, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 39, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0040.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 329105, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 41, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 40, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0041.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 337024, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 42, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 41, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0042.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 344943, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 43, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 42, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0043.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 352862, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 44, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 43, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0044.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 360781, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 45, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 44, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0045.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 368700, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 46, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 45, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0046.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 376619, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 47, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 46, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0047.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 384538, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 48, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 47, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0048.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 392457, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 49, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 48, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0049.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 400376, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 50, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 49, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0050.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 408295, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 51, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 50, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0051.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 416214, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 52, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 51, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0052.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 424133, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 53, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 52, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0053.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 432052, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 54, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 53, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0054.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 439971, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 55, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 54, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0055.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 447890, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 56, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 55, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0056.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 455809, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 57, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 56, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0057.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 463728, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 58, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 57, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0058.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 471647, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 59, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 58, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0059.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 479566, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 60, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 59, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0060.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 487485, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 61, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 60, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0061.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 495404, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 62, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 61, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0062.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 503323, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 63, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 62, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0063.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 511242, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 64, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 63, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0064.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 519161, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 65, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 64, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0065.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 527080, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 66, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 65, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0066.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 534999, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 67, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 66, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0067.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 542918, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 68, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 67, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0068.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 550837, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 69, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 68, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0069.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 558756, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 70, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 69, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0070.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 566675, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 71, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 70, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0071.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 574594, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 72, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 71, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0072.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 582513, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 73, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 72, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0073.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 590432, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 74, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 73, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0074.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 598351, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 75, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 74, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0075.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 606270, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 76, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 75, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0076.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 614189, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 77, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 76, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0077.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 622108, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 78, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 77, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0078.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 630027, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 79, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 78, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0079.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 637946, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 80, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 79, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0080.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 645865, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 81, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 80, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0081.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 653784, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 82, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 81, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0082.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 661703, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 83, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 82, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0083.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 669622, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 84, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 83, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0084.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 677541, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 85, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 84, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0085.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 685460, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 86, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 85, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0086.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 693379, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 87, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 86, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0087.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 701298, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 88, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 87, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0088.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 709217, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 89, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 88, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0089.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 717136, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 90, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 89, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0090.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 725055, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 91, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 90, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0091.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 732974, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 92, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 91, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0092.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 740893, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 93, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 92, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0093.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 748812, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 94, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 93, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0094.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 756731, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 95, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 94, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0095.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 764650, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 96, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 95, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0096.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 772569, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 97, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 96, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0097.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 780488, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 98, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 97, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0098.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 788407, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 99, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 98, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0099.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 796326, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 100, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 99, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0100.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 804245, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 101, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 100, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0101.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 812164, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 102, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 101, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0102.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 820083, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 103, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 102, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0103.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 828002, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 104, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 103, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0104.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 835921, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 105, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 104, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0105.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 843840, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 106, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 105, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0106.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 851759, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 107, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 106, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0107.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 859678, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 108, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 107, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0108.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 867597, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 109, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 108, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0109.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 875516, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 110, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 109, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0110.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 883435, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 111, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 110, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0111.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 891354, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 112, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 111, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0112.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 899273, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 113, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 112, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0113.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 907192, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 114, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 113, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0114.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 915111, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 115, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 114, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0115.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 923030, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 116, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 115, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0116.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 930949, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 117, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 116, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0117.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 938868, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 118, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 117, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0118.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 946787, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 119, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 118, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0119.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 954706, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 120, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 119, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0120.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 962625, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 121, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 120, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0121.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 970544, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 122, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 121, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0122.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 978463, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 123, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 122, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0123.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 986382, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 124, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 123, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0124.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 994301, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 125, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 124, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0125.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1002220, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 126, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 125, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0126.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1010139, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 127, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 126, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0127.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1018058, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 128, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 127, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0128.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1025977, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 129, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 128, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0129.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1033896, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 130, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 129, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0130.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1041815, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 131, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 130, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0131.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1049734, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 132, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 131, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0132.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1057653, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 133, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 132, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0133.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1065572, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 134, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 133, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0134.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1073491, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 135, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 134, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0135.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1081410, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 136, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 135, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0136.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1089329, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 137, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 136, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0137.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1097248, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 138, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 137, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0138.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1105167, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 139, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 138, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0139.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1113086, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 140, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 139, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0140.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1121005, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 141, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 140, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0141.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1128924, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 142, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 141, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0142.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1136843, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 143, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 142, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0143.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1144762, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 144, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 143, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0144.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1152681, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 145, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 144, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0145.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1160600, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 146, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 145, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0146.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1168519, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 147, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 146, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0147.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1176438, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 148, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 147, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0148.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1184357, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 149, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 148, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0149.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1192276, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 150, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 149, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0150.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1200195, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 151, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 150, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0151.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1208114, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 152, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 151, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0152.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1216033, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 153, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 152, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0153.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1223952, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 154, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 153, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0154.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1231871, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 155, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 154, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0155.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1239790, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 156, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 155, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0156.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1247709, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 157, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 156, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0157.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1255628, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 158, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 157, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0158.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1263547, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 159, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 158, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0159.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1271466, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 160, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 159, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0160.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1279385, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 161, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 160, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0161.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1287304, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 162, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 161, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0162.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1295223, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 163, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 162, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0163.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1303142, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 164, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 163, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0164.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1311061, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 165, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 164, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0165.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1318980, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 166, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 165, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0166.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1326899, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 167, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 166, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0167.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1334818, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 168, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 167, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0168.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1342737, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 169, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 168, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0169.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1350656, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 170, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 169, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0170.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1358575, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 171, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 170, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0171.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1366494, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 172, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 171, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0172.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1374413, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 173, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 172, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0173.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1382332, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 174, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 173, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0174.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1390251, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 175, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 174, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0175.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1398170, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 176, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 175, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0176.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1406089, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 177, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 176, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0177.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1414008, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 178, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 177, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0178.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1421927, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 179, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 178, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0179.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1429846, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 180, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 179, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0180.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1437765, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 181, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 180, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0181.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1445684, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 182, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 181, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0182.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1453603, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 183, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 182, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0183.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1461522, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 184, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 183, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0184.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1469441, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 185, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 184, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0185.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1477360, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 186, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 185, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0186.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1485279, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 187, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 186, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0187.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1493198, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 188, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 187, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0188.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1501117, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 189, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 188, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0189.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1509036, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 190, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 189, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0190.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1516955, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 191, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 190, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0191.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1524874, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 192, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 191, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0192.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1532793, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 193, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 192, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0193.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1540712, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 194, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 193, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0194.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1548631, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 195, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 194, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0195.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1556550, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 196, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 195, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0196.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1564469, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 197, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 196, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0197.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1572388, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 198, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 197, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0198.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1580307, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 199, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 198, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0199.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1588226, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 200, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 199, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0200.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1596145, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 201, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 200, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0201.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1604064, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 202, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 201, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0202.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1611983, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 203, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 202, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0203.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1619902, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 204, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 203, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0204.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1627821, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 205, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 204, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0205.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1635740, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 206, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 205, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0206.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1643659, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 207, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 206, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0207.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1651578, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 208, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 207, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0208.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1659497, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 209, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 208, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0209.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1667416, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 210, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 209, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0210.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1675335, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 211, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 210, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0211.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1683254, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 212, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 211, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0212.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1691173, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 213, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 212, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0213.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1699092, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 214, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 213, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0214.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1707011, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 215, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 214, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0215.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1714930, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 216, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 215, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0216.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1722849, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 217, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 216, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0217.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1730768, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 218, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 217, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0218.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1738687, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 219, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 218, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0219.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1746606, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 220, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 219, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0220.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1754525, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 221, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 220, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0221.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1762444, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 222, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 221, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0222.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1770363, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 223, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 222, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0223.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1778282, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 224, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 223, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0224.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1786201, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 225, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 224, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0225.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1794120, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 226, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 225, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0226.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1802039, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 227, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 226, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0227.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1809958, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 228, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 227, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0228.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1817877, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 229, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 228, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0229.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1825796, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 230, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 229, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0230.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1833715, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 231, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 230, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0231.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1841634, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 232, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 231, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0232.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1849553, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 233, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 232, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0233.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1857472, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 234, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 233, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0234.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1865391, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 235, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 234, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0235.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1873310, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 236, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 235, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0236.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1881229, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 237, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 236, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0237.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1889148, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 238, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 237, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0238.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1897067, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 239, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 238, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0239.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1904986, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 240, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 239, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0240.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1912905, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 241, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 240, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0241.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1920824, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 242, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 241, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0242.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1928743, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 243, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 242, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0243.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1936662, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 244, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 243, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0244.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1944581, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 245, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 244, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0245.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1952500, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 246, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 245, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0246.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1960419, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 247, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 246, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0247.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1968338, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 248, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 247, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0248.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1976257, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 249, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 248, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0249.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1984176, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 250, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 249, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0250.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 1992095, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 251, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 250, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0251.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2000014, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 252, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 251, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0252.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2007933, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 253, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 252, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0253.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2015852, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 254, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 253, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0254.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2023771, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 255, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 254, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0255.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2031690, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 256, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 255, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0256.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2039609, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 257, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 256, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0257.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2047528, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 258, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 257, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0258.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2055447, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 259, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 258, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0259.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2063366, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 260, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 259, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0260.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2071285, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 261, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 260, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0261.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2079204, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 262, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 261, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0262.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2087123, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 263, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 262, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0263.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2095042, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 264, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 263, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0264.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2102961, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 265, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 264, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0265.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2110880, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 266, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 265, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0266.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2118799, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 267, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 266, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0267.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2126718, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 268, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 267, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0268.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2134637, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 269, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 268, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0269.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2142556, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 270, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 269, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0270.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2150475, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 271, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 270, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0271.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2158394, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 272, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 271, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0272.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2166313, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 273, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 272, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0273.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2174232, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 274, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 273, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0274.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2182151, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 275, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 274, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0275.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2190070, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 276, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 275, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0276.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2197989, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 277, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 276, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0277.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2205908, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 278, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 277, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0278.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2213827, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 279, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 278, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0279.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2221746, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 280, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 279, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0280.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2229665, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 281, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 280, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0281.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2237584, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 282, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 281, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0282.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2245503, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 283, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 282, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0283.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2253422, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 284, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 283, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0284.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2261341, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 285, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 284, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0285.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2269260, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 286, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 285, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0286.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2277179, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 287, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 286, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0287.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2285098, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 288, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 287, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0288.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2293017, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 289, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 288, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0289.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2300936, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 290, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 289, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0290.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2308855, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 291, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 290, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0291.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2316774, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 292, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 291, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0292.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2324693, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 293, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 292, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0293.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2332612, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 294, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 293, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0294.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2340531, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 295, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 294, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0295.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2348450, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 296, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 295, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0296.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2356369, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 297, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 296, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0297.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2364288, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 298, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 297, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0298.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2372207, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 299, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 298, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0299.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2380126, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 300, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 299, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0300.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2388045, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 301, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 300, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0301.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2395964, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 302, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 301, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0302.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2403883, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 303, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 302, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0303.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2411802, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 304, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 303, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0304.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2419721, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 305, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 304, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0305.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2427640, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 306, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 305, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0306.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2435559, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 307, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 306, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0307.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2443478, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 308, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 307, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0308.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2451397, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 309, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 308, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0309.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2459316, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 310, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 309, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0310.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2467235, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 311, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 310, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0311.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2475154, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 312, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 311, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0312.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2483073, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 313, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 312, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0313.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2490992, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 314, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 313, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0314.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2498911, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 315, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 314, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0315.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2506830, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 316, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 315, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0316.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2514749, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 317, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 316, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0317.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2522668, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 318, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 317, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0318.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2530587, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 319, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 318, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0319.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2538506, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 320, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 319, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0320.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2546425, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 321, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 320, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0321.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2554344, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 322, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 321, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0322.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2562263, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 323, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 322, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0323.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2570182, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 324, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 323, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0324.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2578101, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 325, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 324, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0325.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2586020, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 326, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 325, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0326.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2593939, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 327, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 326, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0327.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2601858, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 328, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 327, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0328.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2609777, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 329, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 328, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0329.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2617696, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 330, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 329, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0330.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2625615, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 331, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 330, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0331.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2633534, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 332, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 331, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0332.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2641453, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 333, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 332, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0333.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2649372, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 334, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 333, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0334.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2657291, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 335, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 334, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0335.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2665210, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 336, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 335, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0336.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2673129, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 337, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 336, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0337.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2681048, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 338, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 337, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0338.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2688967, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 339, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 338, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0339.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2696886, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 340, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 339, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0340.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2704805, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 341, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 340, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0341.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2712724, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 342, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 341, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0342.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2720643, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 343, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 342, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0343.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2728562, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 344, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 343, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0344.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2736481, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 345, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 344, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0345.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2744400, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 346, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 345, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0346.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2752319, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 347, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 346, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0347.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2760238, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 348, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 347, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0348.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2768157, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 349, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 348, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0349.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2776076, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 350, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 349, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0350.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2783995, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 351, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 350, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0351.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2791914, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 352, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 351, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0352.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2799833, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 353, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 352, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0353.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2807752, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 354, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 353, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0354.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2815671, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 355, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 354, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0355.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2823590, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 356, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 355, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0356.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2831509, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 357, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 356, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0357.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2839428, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 358, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 357, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0358.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2847347, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 359, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 358, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0359.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2855266, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 360, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 359, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0360.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2863185, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 361, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 360, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0361.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2871104, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 362, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 361, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0362.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2879023, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 363, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 362, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0363.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2886942, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 364, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 363, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0364.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2894861, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 365, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 364, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0365.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2902780, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 366, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 365, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0366.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2910699, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 367, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 366, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0367.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2918618, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 368, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 367, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0368.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2926537, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 369, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 368, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0369.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2934456, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 370, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 369, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0370.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2942375, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 371, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 370, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0371.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2950294, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 372, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 371, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0372.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2958213, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 373, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 372, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0373.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2966132, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 374, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 373, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0374.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2974051, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 375, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 374, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0375.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2981970, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 376, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 375, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0376.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2989889, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 377, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 376, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0377.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 2997808, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 378, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 377, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0378.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3005727, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 379, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 378, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0379.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3013646, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 380, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 379, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0380.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3021565, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 381, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 380, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0381.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3029484, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 382, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 381, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0382.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3037403, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 383, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 382, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0383.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3045322, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 384, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 383, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0384.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3053241, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 385, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 384, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0385.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3061160, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 386, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 385, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0386.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3069079, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 387, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 386, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0387.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3076998, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 388, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 387, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0388.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3084917, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 389, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 388, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0389.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3092836, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 390, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 389, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0390.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3100755, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 391, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 390, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0391.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3108674, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 392, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 391, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0392.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3116593, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 393, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 392, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0393.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3124512, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 394, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 393, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0394.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3132431, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 395, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 394, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0395.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3140350, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 396, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 395, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0396.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3148269, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 397, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 396, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0397.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3156188, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 398, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 397, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0398.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3164107, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 399, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 398, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0399.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3172026, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 400, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 399, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0400.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3179945, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 401, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 400, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0401.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3187864, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 402, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 401, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0402.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3195783, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 403, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 402, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0403.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3203702, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 404, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 403, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0404.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3211621, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 405, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 404, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0405.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3219540, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 406, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 405, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0406.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3227459, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 407, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 406, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0407.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3235378, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 408, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 407, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0408.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3243297, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 409, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 408, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0409.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3251216, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 410, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 409, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0410.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3259135, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 411, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 410, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0411.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3267054, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 412, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 411, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0412.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3274973, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 413, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 412, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0413.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3282892, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 414, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 413, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0414.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3290811, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 415, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 414, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0415.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3298730, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 416, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 415, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0416.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3306649, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 417, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 416, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0417.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3314568, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 418, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 417, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0418.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3322487, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 419, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 418, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0419.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3330406, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 420, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 419, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0420.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3338325, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 421, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 420, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0421.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3346244, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 422, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 421, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0422.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3354163, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 423, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 422, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0423.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3362082, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 424, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 423, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0424.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3370001, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 425, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 424, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0425.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3377920, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 426, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 425, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0426.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3385839, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 427, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 426, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0427.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3393758, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 428, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 427, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0428.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3401677, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 429, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 428, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0429.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3409596, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 430, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 429, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0430.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3417515, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 431, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 430, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0431.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3425434, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 432, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 431, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0432.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3433353, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 433, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 432, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0433.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3441272, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 434, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 433, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0434.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3449191, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 435, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 434, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0435.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3457110, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 436, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 435, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0436.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3465029, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 437, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 436, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0437.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3472948, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 438, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 437, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0438.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3480867, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 439, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 438, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0439.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3488786, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 440, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 439, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0440.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3496705, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 441, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 440, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0441.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3504624, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 442, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 441, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0442.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3512543, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 443, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 442, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0443.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3520462, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 444, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 443, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0444.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3528381, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 445, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 444, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0445.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3536300, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 446, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 445, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0446.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3544219, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 447, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 446, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0447.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3552138, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 448, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 447, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0448.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3560057, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 449, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 448, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0449.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3567976, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 450, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 449, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0450.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3575895, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 451, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 450, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0451.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3583814, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 452, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 451, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0452.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3591733, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 453, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 452, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0453.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3599652, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 454, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 453, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0454.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3607571, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 455, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 454, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0455.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3615490, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 456, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 455, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0456.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3623409, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 457, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 456, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0457.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3631328, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 458, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 457, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0458.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3639247, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 459, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 458, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0459.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3647166, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 460, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 459, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0460.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3655085, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 461, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 460, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0461.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3663004, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 462, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 461, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0462.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3670923, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 463, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 462, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0463.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3678842, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 464, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 463, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0464.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3686761, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 465, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 464, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0465.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3694680, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 466, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 465, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0466.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3702599, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 467, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 466, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0467.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3710518, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 468, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 467, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0468.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3718437, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 469, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 468, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0469.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3726356, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 470, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 469, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0470.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3734275, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 471, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 470, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0471.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3742194, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 472, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 471, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0472.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3750113, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 473, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 472, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0473.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3758032, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 474, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 473, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0474.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3765951, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 475, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 474, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0475.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3773870, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 476, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 475, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0476.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3781789, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 477, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 476, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0477.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3789708, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 478, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 477, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0478.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3797627, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 479, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 478, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0479.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3805546, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 480, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 479, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0480.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3813465, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 481, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 480, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0481.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3821384, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 482, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 481, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0482.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3829303, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 483, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 482, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0483.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3837222, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 484, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 483, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0484.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3845141, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 485, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 484, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0485.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3853060, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 486, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 485, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0486.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3860979, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 487, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 486, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0487.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3868898, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 488, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 487, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0488.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3876817, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 489, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 488, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0489.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3884736, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 490, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 489, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0490.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3892655, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 491, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 490, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0491.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3900574, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 492, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 491, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0492.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3908493, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 493, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 492, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0493.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3916412, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 494, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 493, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0494.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3924331, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 495, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 494, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0495.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3932250, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 496, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 495, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0496.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3940169, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 497, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 496, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0497.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3948088, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 498, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 497, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0498.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3956007, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 499, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 498, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
+       COMPUTE-0499.
+           COMPUTE ACC = FUNCTION MOD(TOTAL + 3963926, 1000000007)
+           PERFORM VARYING T FROM 0 BY 1 UNTIL T >= 5
+               IF FUNCTION MOD(ACC + T, 3) = 0
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 48271 + 17 * T + 500, 1000000007)
+               ELSE
+                   COMPUTE TMP = FUNCTION INTEGER(ACC / 16)
+                   COMPUTE ACC = FUNCTION MOD(
+                       ACC * 16807 + TMP + 31 * T + 499, 1000000007)
+               END-IF
+           END-PERFORM
+           COMPUTE TOTAL = FUNCTION MOD(TOTAL + ACC, 1000000007).
