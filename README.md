@@ -9,11 +9,11 @@ A reproducible multi-language benchmark suite that implements identical workload
 | Suite | Workload | Targets | Runner |
 | :--- | :--- | :---: | :--- |
 | **Bubble Sort** | Early-exit bubble sort (`N = 10,000`, `seed = 42`, FNV-1a checksum) | 22 | `run_benchmarks.py --interleaved` |
-| **Matrix Multiply** | Dense `f64` `i-k-j` matrix multiply (`N = 256`, exact integer values) | 19 | `run_suite.py` |
-| **Prime Sieve** | Sieve of Eratosthenes (`N = 5,000,000`, prime count `348,513`) | 19 | `run_suite.py` |
-| **String Ops** | Build 100K words (~900 KB ASCII) & count `"ab"` (`1,044`) | 16 | `run_suite.py` |
-| **File I/O** | 16 MB seq write + `fsync`, seq read, and 20K random 4 KB reads | 16 | `run_suite.py` |
-| **Memory Alloc** | 200K varied-size buffers (64 B–4 KB) in a 1,024-slot live ring | 16 | `run_suite.py` |
+| **Matrix Multiply** | Dense `f64` `i-k-j` matrix multiply (`N = 256`, exact integer values) | 21 | `run_suite.py` |
+| **Prime Sieve** | Sieve of Eratosthenes (`N = 5,000,000`, prime count `348,513`) | 21 | `run_suite.py` |
+| **String Ops** | Build 100K words (~900 KB ASCII) & count `"ab"` (`1,044`) | 18 | `run_suite.py` |
+| **File I/O** | 16 MB seq write + `fsync`, seq read, and 20K random 4 KB reads | 18 | `run_suite.py` |
+| **Memory Alloc** | 200K varied-size buffers (64 B–4 KB) in a 1,024-slot live ring | 18 | `run_suite.py` |
 | **Launch Time** | Minimal noop startup (`N = 0`) via minimal C `fork`/`wait4` probe | 22 | `run_suite.py` (`rss_probe.c`) |
 | **Compile Time** | 500-function equal program (~5K–7K LOC), default compiler flags | 16 | `algorithms/compile-time/generate.py` |
 | **Peak RSS** | True child `ru_maxrss` across every suite & `bubble-sort N = 10,000` | 22 | `run_suite.py` (`rss_probe.c`) |
