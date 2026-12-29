@@ -2472,8 +2472,8 @@
       }
 
       document.getElementById('table-title').textContent = isOverall ? 'Master Comparison Table — All 8 Criteria + Peak RSS' : `${suite.label} — Full Results`;
-      document.getElementById('table-head').innerHTML = `<tr class="border-b border-[var(--border)] bg-[var(--background)]/60 text-[var(--muted-foreground)]">` +
-        cols.map(c => `<th class="px-3 py-2.5 font-medium cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap text-${c.align}" data-sort="${c.key}">${c.label}${state.sortKey === c.key ? (state.sortAsc ? ' ▲' : ' ▼') : ''}</th>`).join('') + `</tr>`;
+      document.getElementById('table-head').innerHTML = `<tr class="text-[var(--muted-foreground)]">` +
+        cols.map(c => `<th class="sticky top-0 z-10 px-3 py-2.5 font-medium cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap bg-[var(--card)] border-b border-[var(--border)] text-${c.align}" data-sort="${c.key}">${c.label}${state.sortKey === c.key ? (state.sortAsc ? ' ▲' : ' ▼') : ''}</th>`).join('') + `</tr>`;
       document.querySelectorAll('#table-head th[data-sort]').forEach(th => {
         th.addEventListener('click', () => {
           const k = th.dataset.sort;
