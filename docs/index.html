@@ -2513,8 +2513,8 @@
         return;
       }
       sticky.classList.remove('hidden');
-      sticky.style.left = wr.left + 'px';
-      sticky.style.width = wr.width + 'px';
+      sticky.style.left = (wr.left - 1) + 'px';
+      sticky.style.width = (wr.width + 2) + 'px';
       sticky.scrollLeft = wrap.scrollLeft;
       const stickyTable = sticky.querySelector('table');
       if (stickyTable) stickyTable.style.width = table.getBoundingClientRect().width + 'px';
