@@ -15,6 +15,7 @@ algorithms/*/*/*-fortran
 algorithms/*/*/*-ada
 algorithms/*/*/*-blood
 algorithms/*/*/*-mojo
+algorithms/*/*/*-swift
 algorithms/*/*/*-go
 algorithms/*/*/*-cobol
 algorithms/*/*/*.class

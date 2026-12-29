@@ -1,6 +1,6 @@
 # Programming Languages Benchmark
 
-A reproducible multi-language benchmark suite that implements identical workloads across 20 targets, verifies exact checksum parity, runs interleaved shuffled rounds, and publishes an interactive dashboard to GitHub Pages.
+A reproducible multi-language benchmark suite that implements identical workloads across 22 targets, verifies exact checksum parity, runs interleaved shuffled rounds, and publishes an interactive dashboard to GitHub Pages.
 
 **Live Dashboard:** https://hmdz105.github.io/Programming-Languages-Benchmark/
 
@@ -8,14 +8,14 @@ A reproducible multi-language benchmark suite that implements identical workload
 
 | Suite | Workload | Targets | Runner |
 | :--- | :--- | :---: | :--- |
-| **Bubble Sort** | Early-exit bubble sort (`N = 10,000`, `seed = 42`, FNV-1a checksum) | 20 | `run_benchmarks.py --interleaved` |
-| **Matrix Multiply** | Dense `f64` `i-k-j` matrix multiply (`N = 256`, exact integer values) | 17 | `run_suite.py` |
-| **Prime Sieve** | Sieve of Eratosthenes (`N = 5,000,000`, prime count `348,513`) | 17 | `run_suite.py` |
-| **String Ops** | Build 100K words (~900 KB ASCII) & count `"ab"` (`1,044`) | 14 | `run_suite.py` |
-| **File I/O** | 16 MB seq write + `fsync`, seq read, and 20K random 4 KB reads | 14 | `run_suite.py` |
-| **Memory Alloc** | 200K varied-size buffers (64 B–4 KB) in a 1,024-slot live ring | 14 | `run_suite.py` |
-| **Launch Time** | Minimal noop startup (`N = 0`) via minimal C `fork`/`wait4` probe | 20 | `run_suite.py` (`rss_probe.c`) |
-| **Peak RSS** | True child `ru_maxrss` across every suite & `bubble-sort N = 10,000` | 20 | `run_suite.py` (`rss_probe.c`) |
+| **Bubble Sort** | Early-exit bubble sort (`N = 10,000`, `seed = 42`, FNV-1a checksum) | 22 | `run_benchmarks.py --interleaved` |
+| **Matrix Multiply** | Dense `f64` `i-k-j` matrix multiply (`N = 256`, exact integer values) | 19 | `run_suite.py` |
+| **Prime Sieve** | Sieve of Eratosthenes (`N = 5,000,000`, prime count `348,513`) | 19 | `run_suite.py` |
+| **String Ops** | Build 100K words (~900 KB ASCII) & count `"ab"` (`1,044`) | 16 | `run_suite.py` |
+| **File I/O** | 16 MB seq write + `fsync`, seq read, and 20K random 4 KB reads | 16 | `run_suite.py` |
+| **Memory Alloc** | 200K varied-size buffers (64 B–4 KB) in a 1,024-slot live ring | 16 | `run_suite.py` |
+| **Launch Time** | Minimal noop startup (`N = 0`) via minimal C `fork`/`wait4` probe | 22 | `run_suite.py` (`rss_probe.c`) |
+| **Peak RSS** | True child `ru_maxrss` across every suite & `bubble-sort N = 10,000` | 22 | `run_suite.py` (`rss_probe.c`) |
 
 ## Included Languages & Runtimes
 
@@ -26,10 +26,12 @@ A reproducible multi-language benchmark suite that implements identical workload
 - **C** (`gcc 13 -O3` / `-fno-tree-vectorize` on bubble-sort, and `clang 18 -O3`)
 - **C++** (`g++ 13 -O3` / `-O2 -march=native` on bubble-sort, and `clang++ 18 -O3`)
 - **Rust** (`rustc 1.100.0`, `cargo build --release`)
+- **Swift** (`swiftc 6.4.4 -O`, LLVM AOT)
 - **Fortran** (`gfortran 13 -O3 -fwrapv`)
 - **Ada** (`gnatmake 13 -O3 -gnatp` / `-fno-tree-vectorize` on bubble-sort)
 - **Mojo** (`mojo 1.3.0 build`)
 - **Go** (`go 1.24.3`)
+- **Julia** (`julia 1.13.6`, LLVM JIT)
 - **JavaScript** (Node.js `v22.23.5` V8)
 - **Java** (OpenJDK `25.0.5.1`)
 - **C#** (.NET `10.0`)

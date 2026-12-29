@@ -350,6 +350,36 @@
       "binary_bytes": 231768,
       "artifact_label": "binary",
       "stderr": ""
+    },
+    "julia": {
+      "lang": "julia",
+      "cmd": null,
+      "run_cmd": [
+        "/home/antigravity/.local/julia/bin/julia",
+        "--startup-file=no",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/julia/bubble_sort.jl"
+      ],
+      "compile_ms": null,
+      "binary_bytes": 1790,
+      "artifact_label": "script",
+      "stderr": ""
+    },
+    "swift": {
+      "lang": "swift",
+      "cmd": [
+        "/home/antigravity/.local/share/swiftly/toolchains/6.4.4/usr/bin/swiftc",
+        "-O",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/swift/bubble_sort.swift",
+        "-o",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/swift/bubble-sort-swift"
+      ],
+      "run_cmd": [
+        "/home/antigravity/benchmark/algorithms/bubble-sort/swift/bubble-sort-swift"
+      ],
+      "compile_ms": 1555.6383500006632,
+      "binary_bytes": 32712,
+      "artifact_label": "binary",
+      "stderr": ""
     }
   },
   "benchmarks": [
@@ -1305,6 +1335,102 @@
               169.012679,
               168.051406,
               158.99266
+            ]
+          }
+        },
+        "julia": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "count": 7,
+            "min_ms": 145.480402,
+            "p25_ms": 150.222892,
+            "median_ms": 151.271386,
+            "p75_ms": 155.164844,
+            "iqr_ms": 4.941951999999986,
+            "max_ms": 157.009718,
+            "mean_ms": 152.26511428571428,
+            "stdev_ms": 4.05015455829958,
+            "cv_pct": 2.6599359789661094,
+            "samples_ms": [
+              157.009718,
+              150.712813,
+              155.164844,
+              145.480402,
+              151.271386,
+              155.993745,
+              150.222892
+            ]
+          },
+          "wall": {
+            "count": 7,
+            "min_ms": 585.008837,
+            "p25_ms": 586.362407,
+            "median_ms": 589.671685,
+            "p75_ms": 605.119846,
+            "iqr_ms": 18.75743900000009,
+            "max_ms": 621.441557,
+            "mean_ms": 599.1698191428571,
+            "stdev_ms": 15.353192774976623,
+            "cv_pct": 2.5624109032961884,
+            "samples_ms": [
+              617.330082,
+              586.362407,
+              589.25432,
+              589.671685,
+              621.441557,
+              605.119846,
+              585.008837
+            ]
+          }
+        },
+        "swift": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "count": 7,
+            "min_ms": 151.546647,
+            "p25_ms": 151.853646,
+            "median_ms": 156.583511,
+            "p75_ms": 157.62899,
+            "iqr_ms": 5.77534399999999,
+            "max_ms": 181.831729,
+            "mean_ms": 158.775844,
+            "stdev_ms": 10.529493241521074,
+            "cv_pct": 6.631672032882453,
+            "samples_ms": [
+              151.546647,
+              151.853646,
+              156.583511,
+              157.62899,
+              158.428508,
+              181.831729,
+              153.557877
+            ]
+          },
+          "wall": {
+            "count": 7,
+            "min_ms": 159.115101,
+            "p25_ms": 159.206269,
+            "median_ms": 164.063578,
+            "p75_ms": 164.946973,
+            "iqr_ms": 5.740704000000022,
+            "max_ms": 189.386789,
+            "mean_ms": 167.16383814285714,
+            "stdev_ms": 10.416219113514337,
+            "cv_pct": 6.231143786380821,
+            "samples_ms": [
+              159.115101,
+              159.206269,
+              164.063578,
+              164.946973,
+              169.368361,
+              189.386789,
+              164.059796
             ]
           }
         }
