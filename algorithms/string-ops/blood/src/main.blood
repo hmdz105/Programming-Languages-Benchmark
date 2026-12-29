@@ -1,0 +1,37 @@
+namespace string_ops
+
+@overflow(wrap)
+fn lcg_next(s: u64) -> u64 {
+    s * 6364136223846793005 + 1442695040888963407
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let words: u64 = if args.len() > 0 { std.num.parse_u64(args[0])? } else { 100000 }
+
+        let t0 = std.sys.Clock.now()
+        let buf = std.bytes.Bytes.with_capacity(words * 9)
+        let s: u64 = 42
+        for _ in 0..words {
+            for _ in 0..8 {
+                s = lcg_next(s)
+                buf.push_byte((97 + ((s >> 32) % 26)).to_u8())
+            }
+            buf.push_byte(32)
+        }
+        let view_b = buf.view_of()
+        let hits: u64 = 0
+        if view_b.len() >= 2 {
+            for i in 0..(view_b.len() - 1) {
+                if view_b[i] == 97 && view_b[i + 1] == 98 {
+                    hits = hits + 1
+                }
+            }
+        }
+        let t1 = std.sys.Clock.now()
+        let elapsed_ns = t1 - t0
+
+        std.sys.Stdio.write_out("lang=blood n=$words checksum=$hits elapsed_ns=$elapsed_ns\n")?
+    }
+}

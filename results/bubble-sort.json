@@ -331,6 +331,25 @@
       "binary_bytes": 1407,
       "artifact_label": "script",
       "stderr": "Python 3.12.15 (d90944c94ad6, Oct 13 2026, 18:01:21)\n[PyPy 8.0.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]"
+    },
+    "blood": {
+      "lang": "blood",
+      "cmd": [
+        "/home/antigravity/.blood/bin/blood",
+        "build",
+        "--release",
+        "--opt",
+        "3",
+        "-o",
+        "/home/antigravity/benchmark/algorithms/bubble-sort/blood/bubble-sort-blood"
+      ],
+      "run_cmd": [
+        "/home/antigravity/benchmark/algorithms/bubble-sort/blood/bubble-sort-blood"
+      ],
+      "compile_ms": 519.2,
+      "binary_bytes": 231768,
+      "artifact_label": "binary",
+      "stderr": ""
     }
   },
   "benchmarks": [
@@ -1240,6 +1259,54 @@
               381.3795519999985
             ]
           }
+        },
+        "blood": {
+          "n": 10000,
+          "seed": 42,
+          "sorted": true,
+          "checksum": "11240847207549945217",
+          "internal": {
+            "count": 7,
+            "min_ms": 152.249395,
+            "p25_ms": 155.328016,
+            "median_ms": 163.156651,
+            "p75_ms": 166.146182,
+            "iqr_ms": 10.81816600000002,
+            "max_ms": 183.215282,
+            "mean_ms": 163.17250042857142,
+            "stdev_ms": 10.289650486541433,
+            "cv_pct": 6.305995470753796,
+            "samples_ms": [
+              183.215282,
+              156.878914,
+              152.249395,
+              163.156651,
+              166.146182,
+              165.233063,
+              155.328016
+            ]
+          },
+          "wall": {
+            "count": 7,
+            "min_ms": 154.988966,
+            "p25_ms": 158.99266,
+            "median_ms": 166.648463,
+            "p75_ms": 169.012679,
+            "iqr_ms": 10.02001899999999,
+            "max_ms": 186.33216,
+            "mean_ms": 166.25599928571427,
+            "stdev_ms": 10.29446172150766,
+            "cv_pct": 6.191933984779955,
+            "samples_ms": [
+              186.33216,
+              159.765661,
+              154.988966,
+              166.648463,
+              169.012679,
+              168.051406,
+              158.99266
+            ]
+          }
         }
       },
       "fastest": "raw-binary",
@@ -1309,6 +1376,12 @@
           "median_ms": 161.229914,
           "mean_ms": 162.1424402857143,
           "ratio": 1.9392256251669597
+        },
+        {
+          "lang": "blood",
+          "median_ms": 163.156651,
+          "mean_ms": 163.17250042857142,
+          "ratio": 1.9623998468151664
         },
         {
           "lang": "ada",

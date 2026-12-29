@@ -1,0 +1,34 @@
+namespace prime_sieve
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let n: u64 = if args.len() > 0 { std.num.parse_u64(args[0])? } else { 5000000 }
+
+        let t0 = std.sys.Clock.now()
+        let is_prime = Vec.filled<u8>(n + 1, 1)
+        is_prime[0] = 0
+        if n >= 1 {
+            is_prime[1] = 0
+        }
+        let p: u64 = 2
+        while (p * p <= n) {
+            if is_prime[p] != 0 {
+                let m: u64 = p * p
+                while (m <= n) {
+                    is_prime[m] = 0
+                    m = m + p
+                }
+            }
+            p = p + 1
+        }
+        let count: u64 = 0
+        for i in 2..=n {
+            count = count + is_prime[i].to_u64()
+        }
+        let t1 = std.sys.Clock.now()
+        let elapsed_ns = t1 - t0
+
+        std.sys.Stdio.write_out("lang=blood n=$n checksum=$count elapsed_ns=$elapsed_ns\n")?
+    }
+}

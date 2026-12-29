@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Programming Languages Benchmark — 8 Suites, 19 Targets</title>
+  <title>Programming Languages Benchmark — 8 Suites, 20 Targets</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
@@ -87,7 +87,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/30">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
-            8 Suites · 19 Targets · Verified Checksums
+            8 Suites · 20 Targets · Verified Checksums
           </span>
           <a href="https://github.com/hmdz105/Programming-Languages-Benchmark" target="_blank" rel="noopener" class="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline decoration-dotted">github.com/hmdz105/Programming-Languages-Benchmark</a>
         </div>
@@ -95,7 +95,7 @@
           Programming Languages Benchmark
         </h1>
         <p class="text-sm text-[var(--muted-foreground)]">
-          Interactive multi-suite benchmark comparing compute, strings, I/O, allocation, launch time, and peak RSS memory footprint across 19 targets.
+          Interactive multi-suite benchmark comparing compute, strings, I/O, allocation, launch time, and peak RSS memory footprint across 20 targets.
         </p>
       </div>
       <div class="flex items-center gap-2 shrink-0 text-xs">
@@ -482,6 +482,19 @@
         "peak_rss_mb": 77.14,
         "compile_ms": 0.0,
         "size_kb": 1.37
+      },
+      "blood": {
+        "median_ms": 163.16,
+        "mean_ms": 163.17,
+        "min_ms": 152.25,
+        "max_ms": 183.22,
+        "iqr_ms": 10.82,
+        "cv_pct": 6.3,
+        "wall_med_ms": 166.65,
+        "peak_rss_kb": 820,
+        "peak_rss_mb": 0.8,
+        "compile_ms": 519.2,
+        "size_kb": 226.3
       }
     }
   },
@@ -533,7 +546,7 @@
         "ratio": 1.41
       },
       "rust": {
-        "rank": 5,
+        "rank": 6,
         "median_ms": 7.024,
         "mean_ms": 7.549,
         "min_ms": 6.864,
@@ -544,7 +557,7 @@
         "ratio": 1.46
       },
       "cpp": {
-        "rank": 6,
+        "rank": 7,
         "median_ms": 7.418,
         "mean_ms": 7.552,
         "min_ms": 7.246,
@@ -555,7 +568,7 @@
         "ratio": 1.54
       },
       "zig": {
-        "rank": 7,
+        "rank": 8,
         "median_ms": 11.163,
         "mean_ms": 11.193,
         "min_ms": 11.025,
@@ -566,7 +579,7 @@
         "ratio": 2.31
       },
       "fortran": {
-        "rank": 8,
+        "rank": 9,
         "median_ms": 17.5,
         "mean_ms": 17.658,
         "min_ms": 17.119,
@@ -577,7 +590,7 @@
         "ratio": 3.63
       },
       "go": {
-        "rank": 9,
+        "rank": 10,
         "median_ms": 24.739,
         "mean_ms": 25.454,
         "min_ms": 24.045,
@@ -588,7 +601,7 @@
         "ratio": 5.13
       },
       "mojo": {
-        "rank": 10,
+        "rank": 11,
         "median_ms": 27.746,
         "mean_ms": 29.349,
         "min_ms": 26.95,
@@ -599,7 +612,7 @@
         "ratio": 5.75
       },
       "java": {
-        "rank": 11,
+        "rank": 12,
         "median_ms": 36.559,
         "mean_ms": 36.478,
         "min_ms": 35.093,
@@ -610,7 +623,7 @@
         "ratio": 7.58
       },
       "pypy": {
-        "rank": 12,
+        "rank": 13,
         "median_ms": 68.838,
         "mean_ms": 68.694,
         "min_ms": 67.449,
@@ -621,7 +634,7 @@
         "ratio": 14.26
       },
       "csharp": {
-        "rank": 13,
+        "rank": 14,
         "median_ms": 69.201,
         "mean_ms": 67.573,
         "min_ms": 64.173,
@@ -632,7 +645,7 @@
         "ratio": 14.34
       },
       "javascript": {
-        "rank": 14,
+        "rank": 15,
         "median_ms": 76.095,
         "mean_ms": 76.445,
         "min_ms": 73.738,
@@ -643,7 +656,7 @@
         "ratio": 15.77
       },
       "python3.15": {
-        "rank": 15,
+        "rank": 16,
         "median_ms": 1624.749,
         "mean_ms": 1626.872,
         "min_ms": 1618.322,
@@ -651,10 +664,10 @@
         "wall_med_ms": 1714.105,
         "peak_rss_kb": 18304,
         "peak_rss_mb": 17.88,
-        "ratio": 336.66
+        "ratio": 336.67
       },
       "python3.10": {
-        "rank": 16,
+        "rank": 17,
         "median_ms": 4043.151,
         "mean_ms": 4053.802,
         "min_ms": 4036.685,
@@ -662,7 +675,18 @@
         "wall_med_ms": 4147.492,
         "peak_rss_kb": 13824,
         "peak_rss_mb": 13.5,
-        "ratio": 837.77
+        "ratio": 837.79
+      },
+      "blood": {
+        "rank": 5,
+        "median_ms": 6.954,
+        "mean_ms": 8.781,
+        "min_ms": 6.016,
+        "max_ms": 14.013,
+        "wall_med_ms": 11.215,
+        "peak_rss_kb": 2228,
+        "peak_rss_mb": 2.18,
+        "ratio": 1.44
       }
     }
   },
@@ -670,7 +694,7 @@
     "checksum": "348513",
     "results": {
       "ada": {
-        "rank": 1,
+        "rank": 2,
         "median_ms": 25.137,
         "mean_ms": 28.55,
         "min_ms": 24.796,
@@ -678,10 +702,10 @@
         "wall_med_ms": 30.348,
         "peak_rss_kb": 8548,
         "peak_rss_mb": 8.35,
-        "ratio": 1.0
+        "ratio": 1.05
       },
       "c-clang": {
-        "rank": 2,
+        "rank": 3,
         "median_ms": 27.428,
         "mean_ms": 27.929,
         "min_ms": 26.491,
@@ -689,10 +713,10 @@
         "wall_med_ms": 30.38,
         "peak_rss_kb": 5248,
         "peak_rss_mb": 5.12,
-        "ratio": 1.09
+        "ratio": 1.14
       },
       "cpp": {
-        "rank": 3,
+        "rank": 4,
         "median_ms": 27.527,
         "mean_ms": 28.005,
         "min_ms": 26.052,
@@ -700,10 +724,10 @@
         "wall_med_ms": 32.244,
         "peak_rss_kb": 6400,
         "peak_rss_mb": 6.25,
-        "ratio": 1.1
+        "ratio": 1.15
       },
       "rust": {
-        "rank": 4,
+        "rank": 5,
         "median_ms": 28.276,
         "mean_ms": 30.158,
         "min_ms": 27.294,
@@ -711,10 +735,10 @@
         "wall_med_ms": 32.081,
         "peak_rss_kb": 5812,
         "peak_rss_mb": 5.68,
-        "ratio": 1.12
+        "ratio": 1.18
       },
       "cpp-clang": {
-        "rank": 5,
+        "rank": 6,
         "median_ms": 28.438,
         "mean_ms": 29.754,
         "min_ms": 26.875,
@@ -722,10 +746,10 @@
         "wall_med_ms": 33.414,
         "peak_rss_kb": 6400,
         "peak_rss_mb": 6.25,
-        "ratio": 1.13
+        "ratio": 1.18
       },
       "zig": {
-        "rank": 6,
+        "rank": 7,
         "median_ms": 29.186,
         "mean_ms": 31.213,
         "min_ms": 27.541,
@@ -733,10 +757,10 @@
         "wall_med_ms": 30.973,
         "peak_rss_kb": 5400,
         "peak_rss_mb": 5.27,
-        "ratio": 1.16
+        "ratio": 1.21
       },
       "fortran": {
-        "rank": 7,
+        "rank": 8,
         "median_ms": 29.93,
         "mean_ms": 30.384,
         "min_ms": 27.277,
@@ -744,10 +768,10 @@
         "wall_med_ms": 33.927,
         "peak_rss_kb": 5888,
         "peak_rss_mb": 5.75,
-        "ratio": 1.19
+        "ratio": 1.25
       },
       "c": {
-        "rank": 8,
+        "rank": 9,
         "median_ms": 30.795,
         "mean_ms": 32.531,
         "min_ms": 27.409,
@@ -755,10 +779,10 @@
         "wall_med_ms": 33.847,
         "peak_rss_kb": 5248,
         "peak_rss_mb": 5.12,
-        "ratio": 1.23
+        "ratio": 1.28
       },
       "go": {
-        "rank": 9,
+        "rank": 10,
         "median_ms": 34.064,
         "mean_ms": 34.388,
         "min_ms": 33.025,
@@ -766,10 +790,10 @@
         "wall_med_ms": 38.336,
         "peak_rss_kb": 6896,
         "peak_rss_mb": 6.73,
-        "ratio": 1.36
+        "ratio": 1.42
       },
       "mojo": {
-        "rank": 10,
+        "rank": 11,
         "median_ms": 37.571,
         "mean_ms": 39.115,
         "min_ms": 32.756,
@@ -777,10 +801,10 @@
         "wall_med_ms": 53.576,
         "peak_rss_kb": 13324,
         "peak_rss_mb": 13.01,
-        "ratio": 1.49
+        "ratio": 1.56
       },
       "csharp": {
-        "rank": 11,
+        "rank": 12,
         "median_ms": 55.815,
         "mean_ms": 56.237,
         "min_ms": 53.223,
@@ -788,10 +812,10 @@
         "wall_med_ms": 128.754,
         "peak_rss_kb": 27164,
         "peak_rss_mb": 26.53,
-        "ratio": 2.22
+        "ratio": 2.32
       },
       "javascript": {
-        "rank": 12,
+        "rank": 13,
         "median_ms": 58.142,
         "mean_ms": 59.356,
         "min_ms": 54.636,
@@ -799,10 +823,10 @@
         "wall_med_ms": 123.504,
         "peak_rss_kb": 33272,
         "peak_rss_mb": 32.49,
-        "ratio": 2.31
+        "ratio": 2.42
       },
       "java": {
-        "rank": 13,
+        "rank": 14,
         "median_ms": 63.106,
         "mean_ms": 65.337,
         "min_ms": 59.89,
@@ -810,10 +834,10 @@
         "wall_med_ms": 157.869,
         "peak_rss_kb": 48540,
         "peak_rss_mb": 47.4,
-        "ratio": 2.51
+        "ratio": 2.63
       },
       "pypy": {
-        "rank": 14,
+        "rank": 15,
         "median_ms": 63.224,
         "mean_ms": 62.597,
         "min_ms": 56.205,
@@ -821,10 +845,10 @@
         "wall_med_ms": 111.331,
         "peak_rss_kb": 80572,
         "peak_rss_mb": 78.68,
-        "ratio": 2.52
+        "ratio": 2.63
       },
       "python3.15": {
-        "rank": 15,
+        "rank": 16,
         "median_ms": 64.502,
         "mean_ms": 65.429,
         "min_ms": 62.342,
@@ -832,10 +856,10 @@
         "wall_med_ms": 93.456,
         "peak_rss_kb": 20164,
         "peak_rss_mb": 19.69,
-        "ratio": 2.57
+        "ratio": 2.68
       },
       "python3.10": {
-        "rank": 16,
+        "rank": 17,
         "median_ms": 129.556,
         "mean_ms": 129.818,
         "min_ms": 127.492,
@@ -843,7 +867,18 @@
         "wall_med_ms": 156.077,
         "peak_rss_kb": 15744,
         "peak_rss_mb": 15.38,
-        "ratio": 5.15
+        "ratio": 5.39
+      },
+      "blood": {
+        "rank": 1,
+        "median_ms": 24.04,
+        "mean_ms": 24.952,
+        "min_ms": 20.424,
+        "max_ms": 33.113,
+        "wall_med_ms": 26.911,
+        "peak_rss_kb": 5692,
+        "peak_rss_mb": 5.56,
+        "ratio": 1.0
       }
     }
   },
@@ -884,7 +919,7 @@
         "ratio": 1.37
       },
       "rust": {
-        "rank": 4,
+        "rank": 5,
         "median_ms": 3.425,
         "mean_ms": 3.65,
         "min_ms": 3.206,
@@ -895,7 +930,7 @@
         "ratio": 1.59
       },
       "cpp-clang": {
-        "rank": 5,
+        "rank": 6,
         "median_ms": 3.981,
         "mean_ms": 4.025,
         "min_ms": 3.736,
@@ -906,7 +941,7 @@
         "ratio": 1.85
       },
       "cpp": {
-        "rank": 6,
+        "rank": 7,
         "median_ms": 4.377,
         "mean_ms": 5.116,
         "min_ms": 4.281,
@@ -917,7 +952,7 @@
         "ratio": 2.04
       },
       "go": {
-        "rank": 7,
+        "rank": 8,
         "median_ms": 4.942,
         "mean_ms": 4.826,
         "min_ms": 4.221,
@@ -928,7 +963,7 @@
         "ratio": 2.3
       },
       "csharp": {
-        "rank": 8,
+        "rank": 9,
         "median_ms": 31.358,
         "mean_ms": 30.737,
         "min_ms": 28.832,
@@ -939,7 +974,7 @@
         "ratio": 14.59
       },
       "java": {
-        "rank": 9,
+        "rank": 10,
         "median_ms": 41.234,
         "mean_ms": 42.979,
         "min_ms": 36.954,
@@ -950,7 +985,7 @@
         "ratio": 19.18
       },
       "pypy": {
-        "rank": 10,
+        "rank": 11,
         "median_ms": 146.004,
         "mean_ms": 147.181,
         "min_ms": 139.71,
@@ -958,10 +993,10 @@
         "wall_med_ms": 193.317,
         "peak_rss_kb": 80632,
         "peak_rss_mb": 78.74,
-        "ratio": 67.92
+        "ratio": 67.91
       },
       "javascript": {
-        "rank": 11,
+        "rank": 12,
         "median_ms": 209.003,
         "mean_ms": 217.474,
         "min_ms": 202.592,
@@ -969,10 +1004,10 @@
         "wall_med_ms": 283.059,
         "peak_rss_kb": 41720,
         "peak_rss_mb": 40.74,
-        "ratio": 97.22
+        "ratio": 97.21
       },
       "python3.15": {
-        "rank": 12,
+        "rank": 13,
         "median_ms": 320.716,
         "mean_ms": 318.412,
         "min_ms": 297.446,
@@ -980,10 +1015,10 @@
         "wall_med_ms": 348.062,
         "peak_rss_kb": 12100,
         "peak_rss_mb": 11.82,
-        "ratio": 149.19
+        "ratio": 149.17
       },
       "python3.10": {
-        "rank": 13,
+        "rank": 14,
         "median_ms": 468.179,
         "mean_ms": 459.92,
         "min_ms": 437.301,
@@ -991,7 +1026,18 @@
         "wall_med_ms": 496.491,
         "peak_rss_kb": 7680,
         "peak_rss_mb": 7.5,
-        "ratio": 217.79
+        "ratio": 217.76
+      },
+      "blood": {
+        "rank": 4,
+        "median_ms": 3.396,
+        "mean_ms": 3.432,
+        "min_ms": 3.277,
+        "max_ms": 3.679,
+        "wall_med_ms": 5.955,
+        "peak_rss_kb": 1596,
+        "peak_rss_mb": 1.56,
+        "ratio": 1.58
       }
     }
   },
@@ -1069,7 +1115,7 @@
         "rand_med_ms": 61.836
       },
       "c": {
-        "rank": 6,
+        "rank": 7,
         "median_ms": 117.664,
         "mean_ms": 119.835,
         "min_ms": 103.297,
@@ -1083,7 +1129,7 @@
         "rand_med_ms": 61.119
       },
       "javascript": {
-        "rank": 7,
+        "rank": 8,
         "median_ms": 120.31,
         "mean_ms": 121.179,
         "min_ms": 119.805,
@@ -1097,7 +1143,7 @@
         "rand_med_ms": 59.187
       },
       "c-clang": {
-        "rank": 8,
+        "rank": 9,
         "median_ms": 124.368,
         "mean_ms": 121.966,
         "min_ms": 112.004,
@@ -1111,7 +1157,7 @@
         "rand_med_ms": 62.373
       },
       "csharp": {
-        "rank": 9,
+        "rank": 10,
         "median_ms": 130.644,
         "mean_ms": 134.686,
         "min_ms": 128.387,
@@ -1125,7 +1171,7 @@
         "rand_med_ms": 67.672
       },
       "java": {
-        "rank": 10,
+        "rank": 11,
         "median_ms": 134.627,
         "mean_ms": 134.73,
         "min_ms": 130.384,
@@ -1139,7 +1185,7 @@
         "rand_med_ms": 70.992
       },
       "python3.10": {
-        "rank": 11,
+        "rank": 12,
         "median_ms": 195.03,
         "mean_ms": 195.03,
         "min_ms": 193.861,
@@ -1153,7 +1199,7 @@
         "rand_med_ms": 118.292
       },
       "pypy": {
-        "rank": 12,
+        "rank": 13,
         "median_ms": 250.736,
         "mean_ms": 249.322,
         "min_ms": 243.203,
@@ -1167,7 +1213,7 @@
         "rand_med_ms": 129.179
       },
       "python3.15": {
-        "rank": 13,
+        "rank": 14,
         "median_ms": 396.939,
         "mean_ms": 396.939,
         "min_ms": 385.005,
@@ -1179,6 +1225,20 @@
         "write_med_ms": 26.342,
         "seq_med_ms": 5.51,
         "rand_med_ms": 365.087
+      },
+      "blood": {
+        "rank": 6,
+        "median_ms": 113.426,
+        "mean_ms": 114.95,
+        "min_ms": 106.39,
+        "max_ms": 125.032,
+        "wall_med_ms": 119.393,
+        "peak_rss_kb": 692,
+        "peak_rss_mb": 0.68,
+        "ratio": 1.33,
+        "write_med_ms": 58.11,
+        "seq_med_ms": 9.573,
+        "rand_med_ms": 39.034
       }
     }
   },
@@ -1197,7 +1257,7 @@
         "ratio": 1.0
       },
       "c": {
-        "rank": 2,
+        "rank": 3,
         "median_ms": 35.774,
         "mean_ms": 34.581,
         "min_ms": 31.282,
@@ -1208,7 +1268,7 @@
         "ratio": 2.54
       },
       "c-clang": {
-        "rank": 3,
+        "rank": 4,
         "median_ms": 38.356,
         "mean_ms": 37.664,
         "min_ms": 31.678,
@@ -1219,7 +1279,7 @@
         "ratio": 2.73
       },
       "cpp-clang": {
-        "rank": 4,
+        "rank": 5,
         "median_ms": 54.015,
         "mean_ms": 54.629,
         "min_ms": 52.773,
@@ -1230,7 +1290,7 @@
         "ratio": 3.84
       },
       "cpp": {
-        "rank": 5,
+        "rank": 6,
         "median_ms": 60.361,
         "mean_ms": 60.475,
         "min_ms": 51.763,
@@ -1241,7 +1301,7 @@
         "ratio": 4.29
       },
       "rust": {
-        "rank": 6,
+        "rank": 7,
         "median_ms": 64.995,
         "mean_ms": 71.842,
         "min_ms": 57.935,
@@ -1252,7 +1312,7 @@
         "ratio": 4.62
       },
       "csharp": {
-        "rank": 7,
+        "rank": 8,
         "median_ms": 166.607,
         "mean_ms": 165.452,
         "min_ms": 158.888,
@@ -1263,7 +1323,7 @@
         "ratio": 11.84
       },
       "pypy": {
-        "rank": 8,
+        "rank": 9,
         "median_ms": 213.419,
         "mean_ms": 236.533,
         "min_ms": 189.926,
@@ -1274,7 +1334,7 @@
         "ratio": 15.17
       },
       "java": {
-        "rank": 9,
+        "rank": 10,
         "median_ms": 222.3,
         "mean_ms": 472.887,
         "min_ms": 206.845,
@@ -1285,7 +1345,7 @@
         "ratio": 15.8
       },
       "python3.15": {
-        "rank": 10,
+        "rank": 11,
         "median_ms": 252.578,
         "mean_ms": 252.151,
         "min_ms": 235.184,
@@ -1296,7 +1356,7 @@
         "ratio": 17.95
       },
       "python3.10": {
-        "rank": 11,
+        "rank": 12,
         "median_ms": 370.901,
         "mean_ms": 362.304,
         "min_ms": 339.934,
@@ -1307,7 +1367,7 @@
         "ratio": 26.36
       },
       "go": {
-        "rank": 12,
+        "rank": 13,
         "median_ms": 416.634,
         "mean_ms": 421.909,
         "min_ms": 409.262,
@@ -1318,7 +1378,7 @@
         "ratio": 29.61
       },
       "javascript": {
-        "rank": 13,
+        "rank": 14,
         "median_ms": 1162.419,
         "mean_ms": 1149.913,
         "min_ms": 1058.055,
@@ -1327,6 +1387,17 @@
         "peak_rss_kb": 73804,
         "peak_rss_mb": 72.07,
         "ratio": 82.62
+      },
+      "blood": {
+        "rank": 2,
+        "median_ms": 34.544,
+        "mean_ms": 38.397,
+        "min_ms": 32.725,
+        "max_ms": 55.798,
+        "wall_med_ms": 37.733,
+        "peak_rss_kb": 3636,
+        "peak_rss_mb": 3.55,
+        "ratio": 2.46
       }
     }
   },
@@ -1425,6 +1496,11 @@
       "median_ms": 47.98,
       "min_ms": 43.45,
       "max_ms": 226.96
+    },
+    "blood": {
+      "median_ms": 2.59,
+      "min_ms": 2.37,
+      "max_ms": 4.56
     }
   },
   "memory_rss": {
@@ -1503,6 +1579,10 @@
     "pypy": {
       "peak_rss_kb": 78992,
       "peak_rss_mb": 77.14
+    },
+    "blood": {
+      "peak_rss_kb": 820,
+      "peak_rss_mb": 0.8
     }
   }
 };
@@ -1522,6 +1602,7 @@
       'c-clang':    { name: 'C (Clang 18)',      runtime: 'clang 18.1.3 (LLVM) · -O3', cat: 'native', note: 'Consistent LLVM codegen across all suites with no special flag tuning.' },
       'cpp':        { name: 'C++ (G++ 13)',      runtime: 'g++ 13.3.0', cat: 'native', note: 'Uses -O2 -march=native on bubble-sort, -O3 elsewhere; pread on file-io; zero-init vector on mem-alloc.' },
       'cpp-clang':  { name: 'C++ (Clang++ 18)',  runtime: 'clang++ 18.1.3 (LLVM) · -O3', cat: 'native', note: 'Uses pread on file-io and zero-init std::vector<u8> on mem-alloc.' },
+      'blood':      { name: 'Blood 0.0.26',      runtime: 'blood 0.0.26 (--release --opt 3)', cat: 'native', note: 'Pre-alpha ownership-checked language (anomalyco/blood). #1 in prime-sieve (24.04 ms), #2 in mem-alloc (34.54 ms), 0.80 MB RSS, 226 KB binary, full 8/8 coverage.' },
       'rust':       { name: 'Rust',              runtime: 'rustc 1.100.0 (LLVM) · --release', cat: 'native', note: 'Zero-initializes vec![0u8; sz] on mem-alloc; uses seek+read_exact on file-io.' },
       'fortran':    { name: 'Fortran',           runtime: 'gfortran 13.3.0 · -O3 -fwrapv', cat: 'native', note: 'Fortran 2008 free-form scalar loops (no external BLAS).' },
       'ada':        { name: 'Ada',               runtime: 'GNAT 13.3.0 · -O3 -gnatp', cat: 'native', note: '#1 in scalar dense matrix-mul (4.83 ms) and prime-sieve (25.14 ms)!' },
@@ -1539,28 +1620,28 @@
     const SUITES = [
       { id: 'overall',     label: 'Overall Rating' },
       { id: 'bubble_sort', label: 'Bubble Sort',     title: 'Bubble Sort — Internal Sort Time (N = 10,000)', metricKey: 'median_ms', fmt: fmtMs, checksum: RAW_DATA.bubble_sort.checksum,
-         meta: '19 targets · N = 10,000 · seed = 42 · interleaved shuffled rounds',
+         meta: '20 targets · N = 10,000 · seed = 42 · interleaved shuffled rounds',
          caveat: 'Bubble sort is dominated by one unpredictable branch and scalar swaps. Raw ELF64 and Assembly manually carry the pass maximum in a register; C, C++, and Ada disable GCC 13\'s regressing SLP vectorizer.' },
       { id: 'matrix_mul',  label: 'Matrix Mul',      title: 'Matrix Multiply — Dense f64 i-k-j (N = 256)', metricKey: 'median_ms', fmt: fmtMs, checksum: RAW_DATA.matrix_mul.checksum,
-         meta: '16 targets · 256×256 float64 · exact integers [-50, 49]',
+         meta: '17 targets · 256×256 float64 · exact integers [-50, 49]',
          caveat: 'Pure scalar triple-loop without external BLAS/LAPACK or hand-written SIMD. Real-world Python, Mojo, C++, and Fortran workloads typically call NumPy/OpenBLAS/Eigen/SIMD tensors.' },
       { id: 'prime_sieve', label: 'Prime Sieve',     title: 'Sieve of Eratosthenes (N = 5,000,000)', metricKey: 'median_ms', fmt: fmtMs, checksum: RAW_DATA.prime_sieve.checksum,
-         meta: '16 targets · byte flag array · prime count = 348,513',
+         meta: '17 targets · byte flag array · prime count = 348,513',
          caveat: 'Measures tight-loop integer indexing & L2/L3 cache locality. Python uses idiomatic bytearray slice assignment (executed in C), which puts CPython 3.15 at 64.5 ms — nearly matching Java and PyPy!' },
       { id: 'string_ops',  label: 'String Ops',      title: 'String Ops — Build 100K Words & Count "ab"', metricKey: 'median_ms', fmt: fmtMs, checksum: RAW_DATA.string_ops.checksum,
-         meta: '13 targets · ~900 KB generated ASCII buffer · substring count = 1,044',
+         meta: '14 targets · ~900 KB generated ASCII buffer · substring count = 1,044',
          caveat: 'Tests string builder growth, byte encoding, and substring search. Native languages use raw byte buffers/UTF-8 strings; managed runtimes use UTF-16 StringBuilder/String; CPython decodes bytearray to ASCII str.' },
       { id: 'file_io',     label: 'File I/O',        title: 'File I/O — 16 MB Write+fsync, Seq Read, 20K Rand Reads', metricKey: 'median_ms', fmt: fmtMs, checksum: RAW_DATA.file_io.checksum,
-         meta: '13 targets · 4 KB blocks · fsync enabled',
+         meta: '14 targets · 4 KB blocks · fsync enabled',
          caveat: 'Kernel & disk latency dominates, compressing the spread from ~838× down to 4.6×. pread (Zig, C++, Go ReadAt) uses 1 syscall per random read vs. 2 for seek+read.' },
       { id: 'mem_alloc',   label: 'Mem Alloc',       title: 'Memory Alloc / Dealloc — 200K Buffers (64 B–4 KB)', metricKey: 'median_ms', fmt: fmtMs, checksum: RAW_DATA.mem_alloc.checksum,
-         meta: '13 targets · 1,024 live ring slots · first & last byte touched',
+         meta: '14 targets · 1,024 live ring slots · first & last byte touched',
          caveat: 'Zig (smp_allocator) and C (malloc) do not zero-fill new buffers; C++, Rust, and GC languages zero-initialize by default. Notice peak RSS under churn: C/Rust/Zig stay at 3–4 MB while Java G1GC reaches 190 MB.' },
       { id: 'launch_time', label: 'Launch Time',     title: 'Process Launch Time — Minimal Noop Run (N = 0)', metricKey: 'median_ms', fmt: fmtMs, checksum: null,
-         meta: '19 targets · minimal C fork/wait4 probe (rss_probe.c)',
+         meta: '20 targets · minimal C fork/wait4 probe (rss_probe.c)',
          caveat: 'Captures cold exec + runtime initialization + exit. Managed/VM runtimes pay one-time startup cost that amortizes away in long-running services.' },
       { id: 'memory_rss',  label: 'Peak RSS',        title: 'Peak RSS Memory Footprint — bubble-sort (N = 10,000)', metricKey: 'peak_rss_mb', fmt: fmtMb, checksum: null,
-         meta: '19 targets · true child ru_maxrss via minimal C probe (rss_probe.c)',
+         meta: '20 targets · true child ru_maxrss via minimal C probe (rss_probe.c)',
          caveat: 'Measures peak resident set size on the exact same N=10,000 workload. Raw ELF64 reports 0 KB above Linux accounting granularity (< 0.1 MB).' },
     ];
 
@@ -1854,7 +1935,7 @@
         </div>`).join('');
 
       document.getElementById('suite-meta').innerHTML = isOverall
-        ? `<span>19 targets · Score = weighted mean of log-normalized 0–100 scores across available suites</span><span>Coverage badge shows suites present (e.g., 8/8)</span>`
+        ? `<span>20 targets · Score = weighted mean of log-normalized 0–100 scores across available suites</span><span>Coverage badge shows suites present (e.g., 8/8)</span>`
         : `<span>${suite.meta}</span><span>Peak RSS column included in table below</span>`;
       document.getElementById('suite-caveat').textContent = isOverall
         ? 'No single composite score fits every project. Targets with fewer suites (e.g., raw-binary & asm only run bubble-sort, launch-time, and peak RSS; Fortran/Ada/Mojo omit file-io, mem-alloc, and string-ops) are averaged strictly over the suites they implement — always check the Coverage column alongside Overall Score.'

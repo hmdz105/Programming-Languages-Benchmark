@@ -1,0 +1,1 @@
+Package { name: "string_ops", entry: "string_ops.main" }

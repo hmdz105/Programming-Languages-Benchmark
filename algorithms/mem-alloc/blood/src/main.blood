@@ -1,0 +1,44 @@
+namespace mem_alloc
+
+@overflow(wrap)
+fn lcg_next(s: u64) -> u64 {
+    s * 6364136223846793005 + 1442695040888963407
+}
+
+pub fn main() fails { std.sys.IoError, std.NotFound } {
+    provide { std.sys.Host } {
+        let ops: u64 = 200000
+        let win: u64 = 1024
+        let slots = Vec.with_capacity<Vec<u8>>(win)
+        for _ in 0..win {
+            slots.push([])
+        }
+        let s: u64 = 42
+        let cs: u64 = 0
+
+        let t0 = std.sys.Clock.now()
+        for i in 0..ops {
+            let idx = i % win
+            let old = slots.replace(idx, [])?
+            if old.len() > 0 {
+                cs = cs + old[0].to_u64() + old[old.len() - 1].to_u64()
+            }
+            s = lcg_next(s)
+            let sz: u64 = 64 + ((s >> 32) % 4032)
+            let buf = Vec.filled<u8>(sz, 0)
+            buf[0] = (i & 255).to_u8()
+            buf[sz - 1] = (((i * 31) & 255)).to_u8()
+            let _ = slots.replace(idx, move buf)?
+        }
+        for idx in 0..win {
+            let old = slots.replace(idx, [])?
+            if old.len() > 0 {
+                cs = cs + old[0].to_u64() + old[old.len() - 1].to_u64()
+            }
+        }
+        let t1 = std.sys.Clock.now()
+        let elapsed_ns = t1 - t0
+
+        std.sys.Stdio.write_out("lang=blood checksum=$cs elapsed_ns=$elapsed_ns\n")?
+    }
+}

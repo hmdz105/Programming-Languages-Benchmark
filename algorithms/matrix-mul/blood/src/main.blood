@@ -1,0 +1,54 @@
+namespace matrix_mul
+
+@overflow(wrap)
+fn lcg_next(s: u64) -> u64 {
+    s * 6364136223846793005 + 1442695040888963407
+}
+
+fn gen_matrix(n: u64, seed: u64) -> Vec<f64> {
+    let total = n * n
+    let m = Vec.with_capacity<f64>(total)
+    let s: u64 = seed
+    for _ in 0..total {
+        s = lcg_next(s)
+        let v: i64 = ((s >> 32) % 100).to_i64() - 50
+        m.push(v.to_f64())
+    }
+    move m
+}
+
+fn matmul(a: Vec<f64>, b: Vec<f64>, mut c: Vec<f64>, n: u64) {
+    for i in 0..n {
+        let rc = i * n
+        for k in 0..n {
+            let r = a[rc + k]
+            let rb = k * n
+            for j in 0..n {
+                c[rc + j] = c[rc + j] + r * b[rb + j]
+            }
+        }
+    }
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let n: u64 = if args.len() > 0 { std.num.parse_u64(args[0])? } else { 256 }
+
+        let a = gen_matrix(n, 42)
+        let b = gen_matrix(n, 1337)
+        let c = Vec.filled<f64>(n * n, 0.0)
+
+        let t0 = std.sys.Clock.now()
+        matmul(a, b, mut c, n)
+        let t1 = std.sys.Clock.now()
+        let elapsed_ns = t1 - t0
+
+        let sum_val: f64 = 0.0
+        for i in 0..c.len() {
+            sum_val = sum_val + c[i]
+        }
+        let checksum = sum_val.to_i64()
+        std.sys.Stdio.write_out("lang=blood n=$n checksum=$checksum elapsed_ns=$elapsed_ns\n")?
+    }
+}

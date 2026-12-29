@@ -1,0 +1,1 @@
+Package { name: "matrix_mul", entry: "matrix_mul.main" }

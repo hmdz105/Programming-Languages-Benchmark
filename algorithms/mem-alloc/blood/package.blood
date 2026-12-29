@@ -1,0 +1,1 @@
+Package { name: "mem_alloc", entry: "mem_alloc.main" }
