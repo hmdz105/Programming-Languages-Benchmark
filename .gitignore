@@ -27,6 +27,8 @@ algorithms/compile-time/*/*.ali
 algorithms/compile-time/*/b~*
 algorithms/compile-time/blood/target/
 algorithms/compile-time/blood/compile-bench-blood
+algorithms/compile-time/blood/compile_bench
+algorithms/compile-time/rust/compile-bench-rust
 algorithms/compile-time/asm/compile-bench-asm
 rss_probe
 
