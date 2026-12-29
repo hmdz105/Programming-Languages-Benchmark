@@ -206,18 +206,21 @@
     </div>
 
     <!-- Sortable Master Table -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-      <div class="px-4 sm:px-5 py-3.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+    <section id="table-section" class="bg-[var(--card)] border border-[var(--border)] rounded-xl">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 rounded-t-xl">
         <h2 id="table-title" class="text-base font-semibold text-[var(--foreground)]">Complete Results Table</h2>
         <span id="table-hint" class="text-xs text-[var(--muted-foreground)]">Click any column header to sort</span>
       </div>
-      <div class="overflow-x-auto scroll-thin">
-        <table class="w-full text-left border-collapse text-xs">
+      <div id="table-scroll" class="overflow-x-auto scroll-thin rounded-b-xl">
+        <table id="results-table" class="w-full text-left border-separate border-spacing-0 text-xs">
           <thead id="table-head"></thead>
           <tbody id="table-body" class="divide-y divide-[var(--card-border)]"></tbody>
         </table>
       </div>
     </section>
+    <div id="sticky-table-head" class="hidden fixed top-0 z-40 overflow-hidden bg-[var(--card)] border-x border-b border-[var(--border)] shadow-md">
+      <table class="text-left border-separate border-spacing-0 text-xs"><thead id="sticky-head-inner"></thead></table>
+    </div>
 
     <!-- Caveats -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2">
@@ -2493,6 +2496,62 @@
         });
       });
     }
+
+    function syncStickyHeader() {
+      const wrap = document.getElementById('table-scroll');
+      const table = document.getElementById('results-table');
+      const head = document.getElementById('table-head');
+      const sticky = document.getElementById('sticky-table-head');
+      const stickyHead = document.getElementById('sticky-head-inner');
+      if (!wrap || !table || !head || !sticky || !stickyHead) return;
+      const wr = wrap.getBoundingClientRect();
+      const headH = head.getBoundingClientRect().height || 38;
+      const show = wr.top < 0 && wr.bottom > headH;
+      if (!show) {
+        sticky.classList.add('hidden');
+        return;
+      }
+      sticky.classList.remove('hidden');
+      sticky.style.left = wr.left + 'px';
+      sticky.style.width = wr.width + 'px';
+      sticky.scrollLeft = wrap.scrollLeft;
+      const stickyTable = sticky.querySelector('table');
+      if (stickyTable) stickyTable.style.width = table.getBoundingClientRect().width + 'px';
+      const origThs = head.querySelectorAll('th');
+      if (stickyHead.dataset.sig !== head.innerHTML) {
+        stickyHead.dataset.sig = head.innerHTML;
+        stickyHead.innerHTML = head.innerHTML;
+        stickyHead.querySelectorAll('th[data-sort]').forEach(th => {
+          th.addEventListener('click', () => {
+            const k = th.dataset.sort;
+            if (state.sortKey === k) state.sortAsc = !state.sortAsc;
+            else { state.sortKey = k; state.sortAsc = (k === 'score' || k === 'coverage') ? false : true; }
+            renderAll();
+          });
+        });
+      }
+      const cloneThs = stickyHead.querySelectorAll('th');
+      origThs.forEach((th, i) => {
+        if (cloneThs[i]) {
+          const w = th.getBoundingClientRect().width + 'px';
+          cloneThs[i].style.width = w;
+          cloneThs[i].style.minWidth = w;
+          cloneThs[i].style.maxWidth = w;
+          cloneThs[i].style.boxSizing = 'border-box';
+        }
+      });
+    }
+
+    window.addEventListener('scroll', syncStickyHeader, { passive: true });
+    window.addEventListener('resize', syncStickyHeader, { passive: true });
+    const _ts = document.getElementById('table-scroll');
+    if (_ts) _ts.addEventListener('scroll', syncStickyHeader, { passive: true });
+
+    const _origRenderAll = renderAll;
+    renderAll = function() {
+      _origRenderAll();
+      syncStickyHeader();
+    };
 
     renderAll();
   </script>
