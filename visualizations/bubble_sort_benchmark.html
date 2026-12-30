@@ -2930,15 +2930,26 @@
       return out;
     }
 
+    const ALL_SUITE_KEYS = [
+      'bubble_sort', 'matrix_mul', 'prime_sieve', 'string_ops',
+      'file_io', 'mem_alloc', 'image_blur', 'video_transcode',
+      'zip_compress', 'byte_search', 'launch_time', 'compile_time', 'memory_rss',
+    ];
+
     const SCORE_MAPS = {
-      bubble_sort: logScoreMap(RAW_DATA.bubble_sort.results, 'median_ms'),
-      matrix_mul:  logScoreMap(RAW_DATA.matrix_mul.results,  'median_ms'),
-      prime_sieve: logScoreMap(RAW_DATA.prime_sieve.results, 'median_ms'),
-      string_ops:  logScoreMap(RAW_DATA.string_ops.results,  'median_ms'),
-      file_io:     logScoreMap(RAW_DATA.file_io.results,     'median_ms'),
-      mem_alloc:   logScoreMap(RAW_DATA.mem_alloc.results,   'median_ms'),
-      launch_time: logScoreMap(RAW_DATA.launch_time,         'median_ms'),
-      memory_rss:  logScoreMap(RAW_DATA.memory_rss,          'peak_rss_mb'),
+      bubble_sort:     logScoreMap(RAW_DATA.bubble_sort.results,     'median_ms'),
+      matrix_mul:      logScoreMap(RAW_DATA.matrix_mul.results,      'median_ms'),
+      prime_sieve:     logScoreMap(RAW_DATA.prime_sieve.results,     'median_ms'),
+      string_ops:      logScoreMap(RAW_DATA.string_ops.results,      'median_ms'),
+      file_io:         logScoreMap(RAW_DATA.file_io.results,         'median_ms'),
+      mem_alloc:       logScoreMap(RAW_DATA.mem_alloc.results,       'median_ms'),
+      image_blur:      logScoreMap(RAW_DATA.image_blur.results,      'median_ms'),
+      video_transcode: logScoreMap(RAW_DATA.video_transcode.results, 'median_ms'),
+      zip_compress:    logScoreMap(RAW_DATA.zip_compress.results,    'median_ms'),
+      byte_search:     logScoreMap(RAW_DATA.byte_search.results,     'median_ms'),
+      launch_time:     logScoreMap(RAW_DATA.launch_time,             'median_ms'),
+      compile_time:    logScoreMap(RAW_DATA.compile_time.results,    'median_ms'),
+      memory_rss:      logScoreMap(RAW_DATA.memory_rss,              'peak_rss_mb'),
     };
 
     function computeOverallRows() {
@@ -2946,11 +2957,13 @@
       const allIds = Object.keys(LANG_META);
       const rows = allIds.map(id => {
         const meta = LANG_META[id];
-        const compKeys = ['bubble_sort', 'matrix_mul', 'prime_sieve', 'string_ops'].filter(k => SCORE_MAPS[k][id] !== undefined);
+        const compKeys = ['bubble_sort', 'matrix_mul', 'prime_sieve', 'string_ops', 'image_blur', 'video_transcode'].filter(k => SCORE_MAPS[k][id] !== undefined);
         const compScore = compKeys.length ? compKeys.reduce((a, k) => a + SCORE_MAPS[k][id], 0) / compKeys.length : null;
+        const ioKeys = ['file_io', 'zip_compress', 'byte_search'].filter(k => SCORE_MAPS[k][id] !== undefined);
+        const ioScore = ioKeys.length ? ioKeys.reduce((a, k) => a + SCORE_MAPS[k][id], 0) / ioKeys.length : null;
         const dims = [
           ['compute', compScore, w.compute],
-          ['io',      SCORE_MAPS.file_io[id] ?? null, w.io],
+          ['io',      ioScore, w.io],
           ['alloc',   SCORE_MAPS.mem_alloc[id] ?? null, w.alloc],
           ['launch',  SCORE_MAPS.launch_time[id] ?? null, w.launch],
           ['rss',     SCORE_MAPS.memory_rss[id] ?? null, w.rss],
@@ -2958,20 +2971,24 @@
         const totalW = dims.reduce((a, [, , wt]) => a + wt, 0) || 1;
         const score = dims.reduce((a, [, s, wt]) => a + s * wt, 0) / totalW;
 
-        const coverage = ['bubble_sort','matrix_mul','prime_sieve','string_ops','file_io','mem_alloc','launch_time','memory_rss']
-          .filter(k => SCORE_MAPS[k][id] !== undefined).length;
+        const coverage = ALL_SUITE_KEYS.filter(k => SCORE_MAPS[k][id] !== undefined).length;
 
         return {
           id, ...meta, score, coverage,
-          bubble_sort: RAW_DATA.bubble_sort.results[id]?.median_ms,
-          matrix_mul:  RAW_DATA.matrix_mul.results[id]?.median_ms,
-          prime_sieve: RAW_DATA.prime_sieve.results[id]?.median_ms,
-          string_ops:  RAW_DATA.string_ops.results[id]?.median_ms,
-          file_io:     RAW_DATA.file_io.results[id]?.median_ms,
-          mem_alloc:   RAW_DATA.mem_alloc.results[id]?.median_ms,
-          launch_time: RAW_DATA.launch_time[id]?.median_ms,
-          peak_rss_mb: RAW_DATA.memory_rss[id]?.peak_rss_mb,
-          peak_rss_kb: RAW_DATA.memory_rss[id]?.peak_rss_kb,
+          bubble_sort:     RAW_DATA.bubble_sort.results[id]?.median_ms,
+          matrix_mul:      RAW_DATA.matrix_mul.results[id]?.median_ms,
+          prime_sieve:     RAW_DATA.prime_sieve.results[id]?.median_ms,
+          string_ops:      RAW_DATA.string_ops.results[id]?.median_ms,
+          file_io:         RAW_DATA.file_io.results[id]?.median_ms,
+          mem_alloc:       RAW_DATA.mem_alloc.results[id]?.median_ms,
+          image_blur:      RAW_DATA.image_blur.results[id]?.median_ms,
+          video_transcode: RAW_DATA.video_transcode.results[id]?.median_ms,
+          zip_compress:    RAW_DATA.zip_compress.results[id]?.median_ms,
+          byte_search:     RAW_DATA.byte_search.results[id]?.median_ms,
+          launch_time:     RAW_DATA.launch_time[id]?.median_ms,
+          compile_time:    RAW_DATA.compile_time.results[id]?.median_ms,
+          peak_rss_mb:     RAW_DATA.memory_rss[id]?.peak_rss_mb,
+          peak_rss_kb:     RAW_DATA.memory_rss[id]?.peak_rss_kb,
           value: score,
         };
       });
@@ -3209,7 +3226,7 @@
         }
         const rightText = isOverall
           ? `<span class="text-xs font-mono tabular-nums font-medium text-[var(--foreground)]">${d.score.toFixed(1)}</span>
-             <span class="hidden sm:inline text-xs font-mono text-[var(--muted-foreground)] w-9 text-right">${d.coverage}/8</span>`
+             <span class="hidden sm:inline text-xs font-mono text-[var(--muted-foreground)] w-9 text-right">${d.coverage}/13</span>`
           : `<span class="text-xs font-mono tabular-nums font-medium text-[var(--foreground)]">${suite.fmt(d.value)}</span>
              <span class="hidden sm:inline text-xs font-mono tabular-nums text-[var(--muted-foreground)] w-11 text-right">${safeRatio(d.value, baseRow.value)}</span>`;
 
@@ -3254,7 +3271,7 @@
         document.getElementById('d-val-label').textContent = 'Overall Score';
         document.getElementById('d-val').textContent = `${d.score.toFixed(1)}`;
         document.getElementById('d-sub-label').textContent = 'Coverage';
-        document.getElementById('d-sub').textContent = `${d.coverage} / 8`;
+        document.getElementById('d-sub').textContent = `${d.coverage} / 13`;
         document.getElementById('d-specs').innerHTML = [
           ['Bubble Sort', fmtMs(d.bubble_sort)],
           ['Matrix Mul',  fmtMs(d.matrix_mul)],
@@ -3297,18 +3314,23 @@
       let cols;
       if (isOverall) {
         cols = [
-          { key: 'rank',        label: '#',           align: 'left',  fmt: r => r.rank },
-          { key: 'name',        label: 'Target',      align: 'left',  fmt: r => `<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full shrink-0" style="background:${CAT_META[r.cat].color}"></span><span class="font-medium text-[var(--foreground)] whitespace-nowrap">${r.name}</span></div>` },
-          { key: 'score',       label: 'Overall',     align: 'right', fmt: r => `<span class="text-[var(--primary)] font-semibold">${r.score.toFixed(1)}</span>` },
-          { key: 'coverage',    label: 'Suites',      align: 'right', fmt: r => `${r.coverage}/8` },
-          { key: 'bubble_sort', label: 'Bubble Sort', align: 'right', fmt: r => fmtMs(r.bubble_sort) },
-          { key: 'matrix_mul',  label: 'Matrix Mul',  align: 'right', fmt: r => fmtMs(r.matrix_mul) },
-          { key: 'prime_sieve', label: 'Prime Sieve', align: 'right', fmt: r => fmtMs(r.prime_sieve) },
-          { key: 'string_ops',  label: 'String Ops',  align: 'right', fmt: r => fmtMs(r.string_ops) },
-          { key: 'file_io',     label: 'File I/O',    align: 'right', fmt: r => fmtMs(r.file_io) },
-          { key: 'mem_alloc',   label: 'Mem Alloc',   align: 'right', fmt: r => fmtMs(r.mem_alloc) },
-          { key: 'launch_time', label: 'Launch',      align: 'right', fmt: r => fmtMs(r.launch_time) },
-          { key: 'peak_rss_mb', label: 'Peak RSS',    align: 'right', fmt: r => `<span class="font-medium text-[var(--foreground)]">${fmtMb(r.peak_rss_mb)}</span>` },
+          { key: 'rank',            label: '#',            align: 'left',  fmt: r => r.rank },
+          { key: 'name',            label: 'Target',       align: 'left',  fmt: r => `<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full shrink-0" style="background:${CAT_META[r.cat].color}"></span><span class="font-medium text-[var(--foreground)] whitespace-nowrap">${r.name}</span></div>` },
+          { key: 'score',           label: 'Overall',      align: 'right', fmt: r => `<span class="text-[var(--primary)] font-semibold">${r.score.toFixed(1)}</span>` },
+          { key: 'coverage',        label: 'Suites',       align: 'right', fmt: r => `${r.coverage}/13` },
+          { key: 'bubble_sort',     label: 'Bubble Sort',  align: 'right', fmt: r => fmtMs(r.bubble_sort) },
+          { key: 'matrix_mul',      label: 'Matrix Mul',   align: 'right', fmt: r => fmtMs(r.matrix_mul) },
+          { key: 'prime_sieve',     label: 'Prime Sieve',  align: 'right', fmt: r => fmtMs(r.prime_sieve) },
+          { key: 'string_ops',      label: 'String Ops',   align: 'right', fmt: r => fmtMs(r.string_ops) },
+          { key: 'file_io',         label: 'File I/O',     align: 'right', fmt: r => fmtMs(r.file_io) },
+          { key: 'mem_alloc',       label: 'Mem Alloc',    align: 'right', fmt: r => fmtMs(r.mem_alloc) },
+          { key: 'image_blur',      label: '4K Blur',      align: 'right', fmt: r => fmtMs(r.image_blur) },
+          { key: 'video_transcode', label: 'AVI→MP4',      align: 'right', fmt: r => fmtMs(r.video_transcode) },
+          { key: 'zip_compress',    label: '200MB ZIP',    align: 'right', fmt: r => fmtMs(r.zip_compress) },
+          { key: 'byte_search',     label: '300MB Search', align: 'right', fmt: r => fmtMs(r.byte_search) },
+          { key: 'launch_time',     label: 'Launch',       align: 'right', fmt: r => fmtMs(r.launch_time) },
+          { key: 'compile_time',    label: 'Compile',      align: 'right', fmt: r => fmtMs(r.compile_time) },
+          { key: 'peak_rss_mb',     label: 'Peak RSS',     align: 'right', fmt: r => `<span class="font-medium text-[var(--foreground)]">${fmtMb(r.peak_rss_mb)}</span>` },
         ];
       } else {
         cols = [
@@ -3328,7 +3350,7 @@
         cols.push({ key: 'peak_rss_mb', label: 'Peak RSS', align: 'right', fmt: r => fmtMb(r.peak_rss_mb) });
       }
 
-      document.getElementById('table-title').textContent = isOverall ? 'Master Comparison Table — All 8 Criteria + Peak RSS' : `${suite.label} — Full Results`;
+      document.getElementById('table-title').textContent = isOverall ? 'Master Comparison Table — All 13 Benchmarks + Overall Score' : `${suite.label} — Full Results`;
       document.getElementById('table-head').innerHTML = `<tr class="text-[var(--muted-foreground)]">` +
         cols.map(c => `<th class="sticky top-0 z-10 px-3 py-2.5 font-medium cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap bg-[var(--card)] border-b border-[var(--border)] text-${c.align}" data-sort="${c.key}">${c.label}${state.sortKey === c.key ? (state.sortAsc ? ' ▲' : ' ▼') : ''}</th>`).join('') + `</tr>`;
       document.querySelectorAll('#table-head th[data-sort]').forEach(th => {
