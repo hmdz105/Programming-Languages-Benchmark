@@ -4,7 +4,7 @@ A reproducible multi-language benchmark suite that implements identical workload
 
 **Live Dashboard:** https://hmdz105.github.io/Programming-Languages-Benchmark/
 
-## Benchmark Suites (9 Criteria + Sortable Overall Score)
+## Benchmark Suites (13 Criteria + Sortable Overall Score)
 
 | Suite | Workload | Targets | Runner |
 | :--- | :--- | :---: | :--- |
@@ -14,6 +14,10 @@ A reproducible multi-language benchmark suite that implements identical workload
 | **String Ops** | Build 100K words (~900 KB ASCII) & count `"ab"` (`1,044`) | 18 | `run_suite.py` |
 | **File I/O** | 16 MB seq write + `fsync`, seq read, and 20K random 4 KB reads | 18 | `run_suite.py` |
 | **Memory Alloc** | 200K varied-size buffers (64 B–4 KB) in a 1,024-slot live ring | 18 | `run_suite.py` |
+| **4K Image Blur** | Load 4K PPM `P6` (24.9 MB), 5-tap separable Gaussian blur, save+`fsync` | 10 | `gen_fixtures.py` |
+| **AVI → MP4** | RIFF AVI demux, BT.601 RGB→YUV420p transcode, ISOBMFF MP4 mux+`fsync` | 7 | `gen_fixtures.py` |
+| **200 MB ZIP** | Compress 200 MB folder (10×20 MB) to `.zip` (DEFLATE level 6) | 7 | `gen_fixtures.py` |
+| **300 MB Search** | Stream 300 MB file for single byte `0xFF` @ offset `314,000,000` | 10 | `gen_fixtures.py` |
 | **Launch Time** | Minimal noop startup (`N = 0`) via minimal C `fork`/`wait4` probe | 22 | `run_suite.py` (`rss_probe.c`) |
 | **Compile Time** | 500-function equal program (~5K–7K LOC), default compiler flags | 16 | `algorithms/compile-time/generate.py` |
 | **Peak RSS** | True child `ru_maxrss` across every suite & `bubble-sort N = 10,000` | 22 | `run_suite.py` (`rss_probe.c`) |
