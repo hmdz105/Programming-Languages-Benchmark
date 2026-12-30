@@ -2114,8 +2114,19 @@
         "peak_rss_mb": 73.46,
         "ratio": 2.01
       },
-      "swift": {
+      "raw-binary": {
         "rank": 4,
+        "median_ms": 389.79,
+        "mean_ms": 389.79,
+        "min_ms": 362.63,
+        "max_ms": 416.95,
+        "wall_med_ms": 399.86,
+        "peak_rss_kb": 72832,
+        "peak_rss_mb": 71.12,
+        "ratio": 2.12
+      },
+      "swift": {
+        "rank": 5,
         "median_ms": 410.52,
         "mean_ms": 410.52,
         "min_ms": 340.14,
@@ -2126,7 +2137,7 @@
         "ratio": 2.23
       },
       "csharp": {
-        "rank": 5,
+        "rank": 6,
         "median_ms": 444.41,
         "mean_ms": 444.41,
         "min_ms": 428.75,
@@ -2136,8 +2147,41 @@
         "peak_rss_mb": 95.69,
         "ratio": 2.42
       },
+      "julia": {
+        "rank": 7,
+        "median_ms": 450.21,
+        "mean_ms": 450.21,
+        "min_ms": 217.26,
+        "max_ms": 683.15,
+        "wall_med_ms": 939.15,
+        "peak_rss_kb": 308768,
+        "peak_rss_mb": 301.53,
+        "ratio": 2.45
+      },
+      "asm": {
+        "rank": 8,
+        "median_ms": 479.66,
+        "mean_ms": 479.66,
+        "min_ms": 376.5,
+        "max_ms": 582.82,
+        "wall_med_ms": 490.48,
+        "peak_rss_kb": 73408,
+        "peak_rss_mb": 71.69,
+        "ratio": 2.61
+      },
+      "c-clang": {
+        "rank": 9,
+        "median_ms": 483.51,
+        "mean_ms": 483.51,
+        "min_ms": 361.99,
+        "max_ms": 605.04,
+        "wall_med_ms": 495.11,
+        "peak_rss_kb": 73472,
+        "peak_rss_mb": 71.75,
+        "ratio": 2.63
+      },
       "c": {
-        "rank": 6,
+        "rank": 10,
         "median_ms": 507.48,
         "mean_ms": 507.48,
         "min_ms": 236.31,
@@ -2147,8 +2191,19 @@
         "peak_rss_mb": 71.75,
         "ratio": 2.76
       },
+      "zig": {
+        "rank": 11,
+        "median_ms": 530.45,
+        "mean_ms": 530.45,
+        "min_ms": 232.3,
+        "max_ms": 828.6,
+        "wall_med_ms": 542.65,
+        "peak_rss_kb": 73728,
+        "peak_rss_mb": 72.0,
+        "ratio": 2.89
+      },
       "javascript": {
-        "rank": 7,
+        "rank": 12,
         "median_ms": 693.95,
         "mean_ms": 693.95,
         "min_ms": 687.7,
@@ -2159,7 +2214,7 @@
         "ratio": 3.77
       },
       "java": {
-        "rank": 8,
+        "rank": 13,
         "median_ms": 701.66,
         "mean_ms": 701.66,
         "min_ms": 605.53,
@@ -2169,8 +2224,19 @@
         "peak_rss_mb": 163.57,
         "ratio": 3.82
       },
+      "cpp-clang": {
+        "rank": 14,
+        "median_ms": 761.25,
+        "mean_ms": 761.25,
+        "min_ms": 361.94,
+        "max_ms": 1160.56,
+        "wall_med_ms": 774.76,
+        "peak_rss_kb": 74624,
+        "peak_rss_mb": 72.88,
+        "ratio": 4.14
+      },
       "pypy": {
-        "rank": 9,
+        "rank": 15,
         "median_ms": 1891.96,
         "mean_ms": 1891.96,
         "min_ms": 1891.96,
@@ -2181,7 +2247,7 @@
         "ratio": 10.29
       },
       "python3.15": {
-        "rank": 10,
+        "rank": 16,
         "median_ms": 56062.6,
         "mean_ms": 56062.6,
         "min_ms": 56062.6,
@@ -2190,14 +2256,36 @@
         "peak_rss_kb": 107840,
         "peak_rss_mb": 105.31,
         "ratio": 304.97
+      },
+      "python3.10": {
+        "rank": 17,
+        "median_ms": 90834.59,
+        "mean_ms": 90834.59,
+        "min_ms": 90834.59,
+        "max_ms": 90834.59,
+        "wall_med_ms": 90865.94,
+        "peak_rss_kb": 103424,
+        "peak_rss_mb": 101.0,
+        "ratio": 494.12
       }
     }
   },
   "video_transcode": {
     "checksum": 436766110,
     "results": {
-      "c": {
+      "zig": {
         "rank": 1,
+        "median_ms": 27.29,
+        "mean_ms": 27.4,
+        "min_ms": 26.61,
+        "max_ms": 28.32,
+        "wall_med_ms": 30.72,
+        "peak_rss_kb": 10880,
+        "peak_rss_mb": 10.62,
+        "ratio": 1.0
+      },
+      "c": {
+        "rank": 2,
         "median_ms": 28.02,
         "mean_ms": 28.21,
         "min_ms": 27.23,
@@ -2205,10 +2293,43 @@
         "wall_med_ms": 32.55,
         "peak_rss_kb": 10624,
         "peak_rss_mb": 10.38,
-        "ratio": 1.0
+        "ratio": 1.03
+      },
+      "asm": {
+        "rank": 3,
+        "median_ms": 31.51,
+        "mean_ms": 31.67,
+        "min_ms": 29.61,
+        "max_ms": 33.88,
+        "wall_med_ms": 34.61,
+        "peak_rss_kb": 10624,
+        "peak_rss_mb": 10.38,
+        "ratio": 1.15
+      },
+      "raw-binary": {
+        "rank": 4,
+        "median_ms": 31.94,
+        "mean_ms": 32.38,
+        "min_ms": 29.81,
+        "max_ms": 35.38,
+        "wall_med_ms": 33.5,
+        "peak_rss_kb": 10112,
+        "peak_rss_mb": 9.88,
+        "ratio": 1.17
+      },
+      "c-clang": {
+        "rank": 5,
+        "median_ms": 33.3,
+        "mean_ms": 32.6,
+        "min_ms": 30.48,
+        "max_ms": 34.03,
+        "wall_med_ms": 36.82,
+        "peak_rss_kb": 10624,
+        "peak_rss_mb": 10.38,
+        "ratio": 1.22
       },
       "rust": {
-        "rank": 2,
+        "rank": 6,
         "median_ms": 35.15,
         "mean_ms": 35.36,
         "min_ms": 33.94,
@@ -2216,10 +2337,10 @@
         "wall_med_ms": 39.77,
         "peak_rss_kb": 11188,
         "peak_rss_mb": 10.93,
-        "ratio": 1.25
+        "ratio": 1.29
       },
       "go": {
-        "rank": 3,
+        "rank": 7,
         "median_ms": 35.23,
         "mean_ms": 35.66,
         "min_ms": 34.44,
@@ -2227,10 +2348,43 @@
         "wall_med_ms": 39.06,
         "peak_rss_kb": 12244,
         "peak_rss_mb": 11.96,
-        "ratio": 1.26
+        "ratio": 1.29
+      },
+      "swift": {
+        "rank": 8,
+        "median_ms": 42.97,
+        "mean_ms": 70.94,
+        "min_ms": 42.36,
+        "max_ms": 127.48,
+        "wall_med_ms": 50.95,
+        "peak_rss_kb": 16948,
+        "peak_rss_mb": 16.55,
+        "ratio": 1.57
+      },
+      "cpp-clang": {
+        "rank": 9,
+        "median_ms": 44.83,
+        "mean_ms": 47.04,
+        "min_ms": 41.84,
+        "max_ms": 54.44,
+        "wall_med_ms": 50.06,
+        "peak_rss_kb": 11648,
+        "peak_rss_mb": 11.38,
+        "ratio": 1.64
+      },
+      "cpp": {
+        "rank": 10,
+        "median_ms": 56.68,
+        "mean_ms": 57.77,
+        "min_ms": 30.31,
+        "max_ms": 86.31,
+        "wall_med_ms": 62.14,
+        "peak_rss_kb": 11648,
+        "peak_rss_mb": 11.38,
+        "ratio": 2.08
       },
       "javascript": {
-        "rank": 4,
+        "rank": 11,
         "median_ms": 65.41,
         "mean_ms": 68.54,
         "min_ms": 61.96,
@@ -2238,10 +2392,10 @@
         "wall_med_ms": 129.82,
         "peak_rss_kb": 38980,
         "peak_rss_mb": 38.07,
-        "ratio": 2.33
+        "ratio": 2.4
       },
       "java": {
-        "rank": 5,
+        "rank": 12,
         "median_ms": 74.46,
         "mean_ms": 80.38,
         "min_ms": 72.82,
@@ -2249,10 +2403,21 @@
         "wall_med_ms": 147.38,
         "peak_rss_kb": 62604,
         "peak_rss_mb": 61.14,
-        "ratio": 2.66
+        "ratio": 2.73
+      },
+      "julia": {
+        "rank": 13,
+        "median_ms": 106.91,
+        "mean_ms": 106.91,
+        "min_ms": 101.49,
+        "max_ms": 112.33,
+        "wall_med_ms": 1144.91,
+        "peak_rss_kb": 257752,
+        "peak_rss_mb": 251.71,
+        "ratio": 3.92
       },
       "pypy": {
-        "rank": 6,
+        "rank": 14,
         "median_ms": 120.17,
         "mean_ms": 120.62,
         "min_ms": 118.3,
@@ -2260,10 +2425,21 @@
         "wall_med_ms": 171.59,
         "peak_rss_kb": 97180,
         "peak_rss_mb": 94.9,
-        "ratio": 4.29
+        "ratio": 4.4
+      },
+      "csharp": {
+        "rank": 15,
+        "median_ms": 120.66,
+        "mean_ms": 111.39,
+        "min_ms": 77.59,
+        "max_ms": 135.9,
+        "wall_med_ms": 184.85,
+        "peak_rss_kb": 33708,
+        "peak_rss_mb": 32.92,
+        "ratio": 4.42
       },
       "python3.15": {
-        "rank": 7,
+        "rank": 16,
         "median_ms": 2758.2,
         "mean_ms": 2758.2,
         "min_ms": 2677.03,
@@ -2271,7 +2447,18 @@
         "wall_med_ms": 2784.69,
         "peak_rss_kb": 27644,
         "peak_rss_mb": 27.0,
-        "ratio": 98.44
+        "ratio": 101.07
+      },
+      "python3.10": {
+        "rank": 17,
+        "median_ms": 4563.79,
+        "mean_ms": 4563.79,
+        "min_ms": 4510.21,
+        "max_ms": 4617.38,
+        "wall_med_ms": 4592.64,
+        "peak_rss_kb": 23296,
+        "peak_rss_mb": 22.75,
+        "ratio": 167.23
       }
     }
   },
@@ -2302,8 +2489,56 @@
         "ratio": 1.11,
         "zip_mb": 0.78
       },
-      "java": {
+      "c-clang": {
         "rank": 3,
+        "median_ms": 1293.41,
+        "mean_ms": 1293.41,
+        "min_ms": 1279.88,
+        "max_ms": 1306.95,
+        "wall_med_ms": 1296.02,
+        "peak_rss_kb": 1024,
+        "peak_rss_mb": 1.0,
+        "ratio": 1.24,
+        "zip_mb": 0.78
+      },
+      "zig": {
+        "rank": 4,
+        "median_ms": 1302.63,
+        "mean_ms": 1302.63,
+        "min_ms": 1300.44,
+        "max_ms": 1304.83,
+        "wall_med_ms": 1305.47,
+        "peak_rss_kb": 1280,
+        "peak_rss_mb": 1.25,
+        "ratio": 1.25,
+        "zip_mb": 0.78
+      },
+      "rust": {
+        "rank": 5,
+        "median_ms": 1304.07,
+        "mean_ms": 1304.07,
+        "min_ms": 1299.81,
+        "max_ms": 1308.33,
+        "wall_med_ms": 1307.2,
+        "peak_rss_kb": 1342,
+        "peak_rss_mb": 1.31,
+        "ratio": 1.25,
+        "zip_mb": 0.78
+      },
+      "asm": {
+        "rank": 6,
+        "median_ms": 1346.39,
+        "mean_ms": 1346.39,
+        "min_ms": 1332.83,
+        "max_ms": 1359.95,
+        "wall_med_ms": 1348.95,
+        "peak_rss_kb": 1024,
+        "peak_rss_mb": 1.0,
+        "ratio": 1.29,
+        "zip_mb": 0.78
+      },
+      "java": {
+        "rank": 7,
         "median_ms": 1352.0,
         "mean_ms": 1352.0,
         "min_ms": 1342.23,
@@ -2315,7 +2550,7 @@
         "zip_mb": 0.74
       },
       "c": {
-        "rank": 4,
+        "rank": 8,
         "median_ms": 1368.66,
         "mean_ms": 1368.66,
         "min_ms": 1327.85,
@@ -2326,8 +2561,20 @@
         "ratio": 1.31,
         "zip_mb": 0.78
       },
+      "python3.10": {
+        "rank": 9,
+        "median_ms": 1453.48,
+        "mean_ms": 1453.48,
+        "min_ms": 1448.86,
+        "max_ms": 1458.1,
+        "wall_med_ms": 1510.52,
+        "peak_rss_kb": 49898,
+        "peak_rss_mb": 48.73,
+        "ratio": 1.39,
+        "zip_mb": 0.78
+      },
       "javascript": {
-        "rank": 5,
+        "rank": 10,
         "median_ms": 1641.88,
         "mean_ms": 1641.88,
         "min_ms": 1639.1,
@@ -2339,7 +2586,7 @@
         "zip_mb": 0.78
       },
       "csharp": {
-        "rank": 6,
+        "rank": 11,
         "median_ms": 2053.95,
         "mean_ms": 2053.95,
         "min_ms": 2037.11,
@@ -2351,7 +2598,7 @@
         "zip_mb": 0.78
       },
       "pypy": {
-        "rank": 7,
+        "rank": 12,
         "median_ms": 2516.01,
         "mean_ms": 2516.01,
         "min_ms": 1924.72,
@@ -2378,8 +2625,19 @@
         "peak_rss_mb": 1.5,
         "ratio": 1.0
       },
-      "cpp": {
+      "c-clang": {
         "rank": 2,
+        "median_ms": 52.04,
+        "mean_ms": 52.37,
+        "min_ms": 51.72,
+        "max_ms": 53.36,
+        "wall_med_ms": 54.43,
+        "peak_rss_kb": 1536,
+        "peak_rss_mb": 1.5,
+        "ratio": 1.01
+      },
+      "cpp": {
+        "rank": 3,
         "median_ms": 52.15,
         "mean_ms": 52.7,
         "min_ms": 52.04,
@@ -2389,8 +2647,19 @@
         "peak_rss_mb": 2.5,
         "ratio": 1.02
       },
+      "cpp-clang": {
+        "rank": 4,
+        "median_ms": 52.57,
+        "mean_ms": 55.84,
+        "min_ms": 50.59,
+        "max_ms": 64.37,
+        "wall_med_ms": 57.41,
+        "peak_rss_kb": 2560,
+        "peak_rss_mb": 2.5,
+        "ratio": 1.02
+      },
       "swift": {
-        "rank": 3,
+        "rank": 5,
         "median_ms": 52.71,
         "mean_ms": 52.7,
         "min_ms": 52.36,
@@ -2400,8 +2669,30 @@
         "peak_rss_mb": 7.88,
         "ratio": 1.03
       },
+      "asm": {
+        "rank": 6,
+        "median_ms": 52.9,
+        "mean_ms": 53.7,
+        "min_ms": 52.57,
+        "max_ms": 55.63,
+        "wall_med_ms": 55.25,
+        "peak_rss_kb": 1536,
+        "peak_rss_mb": 1.5,
+        "ratio": 1.03
+      },
+      "zig": {
+        "rank": 7,
+        "median_ms": 54.79,
+        "mean_ms": 55.03,
+        "min_ms": 53.1,
+        "max_ms": 57.21,
+        "wall_med_ms": 57.28,
+        "peak_rss_kb": 1792,
+        "peak_rss_mb": 1.75,
+        "ratio": 1.07
+      },
       "javascript": {
-        "rank": 4,
+        "rank": 8,
         "median_ms": 55.8,
         "mean_ms": 55.92,
         "min_ms": 55.41,
@@ -2411,8 +2702,19 @@
         "peak_rss_mb": 24.99,
         "ratio": 1.09
       },
+      "python3.10": {
+        "rank": 9,
+        "median_ms": 58.51,
+        "mean_ms": 58.53,
+        "min_ms": 58.02,
+        "max_ms": 59.05,
+        "wall_med_ms": 80.79,
+        "peak_rss_kb": 8020,
+        "peak_rss_mb": 7.83,
+        "ratio": 1.14
+      },
       "go": {
-        "rank": 5,
+        "rank": 10,
         "median_ms": 60.29,
         "mean_ms": 59.92,
         "min_ms": 55.48,
@@ -2423,7 +2725,7 @@
         "ratio": 1.17
       },
       "python3.15": {
-        "rank": 6,
+        "rank": 11,
         "median_ms": 60.82,
         "mean_ms": 61.27,
         "min_ms": 60.58,
@@ -2434,7 +2736,7 @@
         "ratio": 1.19
       },
       "csharp": {
-        "rank": 7,
+        "rank": 12,
         "median_ms": 78.21,
         "mean_ms": 77.18,
         "min_ms": 75.08,
@@ -2445,7 +2747,7 @@
         "ratio": 1.52
       },
       "rust": {
-        "rank": 8,
+        "rank": 13,
         "median_ms": 242.04,
         "mean_ms": 240.35,
         "min_ms": 233.08,
@@ -2456,7 +2758,7 @@
         "ratio": 4.72
       },
       "java": {
-        "rank": 9,
+        "rank": 14,
         "median_ms": 248.83,
         "mean_ms": 252.94,
         "min_ms": 248.45,
@@ -2466,8 +2768,19 @@
         "peak_rss_mb": 42.7,
         "ratio": 4.85
       },
+      "julia": {
+        "rank": 15,
+        "median_ms": 277.01,
+        "mean_ms": 277.01,
+        "min_ms": 271.99,
+        "max_ms": 282.04,
+        "wall_med_ms": 802.04,
+        "peak_rss_kb": 210604,
+        "peak_rss_mb": 205.67,
+        "ratio": 5.4
+      },
       "pypy": {
-        "rank": 10,
+        "rank": 16,
         "median_ms": 550.11,
         "mean_ms": 1000.86,
         "min_ms": 527.82,
@@ -2476,6 +2789,17 @@
         "peak_rss_kb": 239480,
         "peak_rss_mb": 233.87,
         "ratio": 10.72
+      },
+      "raw-binary": {
+        "rank": 17,
+        "median_ms": 553.23,
+        "mean_ms": 553.23,
+        "min_ms": 535.52,
+        "max_ms": 570.94,
+        "wall_med_ms": 553.89,
+        "peak_rss_kb": 1024,
+        "peak_rss_mb": 1.0,
+        "ratio": 10.78
       }
     }
   }
@@ -2537,16 +2861,16 @@
          meta: '22 targets · minimal C fork/wait4 probe (rss_probe.c)',
          caveat: 'Captures cold exec + runtime initialization + exit. Managed/VM runtimes pay one-time startup cost that amortizes away in long-running services.' },
       { id: 'image_blur',      label: '4K Blur',         title: '4K Image Gaussian Blur — Load, 5-Tap Separable Blur, Save+fsync', metricKey: 'median_ms', fmt: fmtMs, checksum: RAW_DATA.image_blur.checksum,
-         meta: '10 targets · 3840×2160 RGB24 PPM P6 (~24.9 MB) · [1,4,6,4,1]/16 · fsync enabled',
+         meta: '17 targets · 3840×2160 RGB24 PPM P6 (~24.9 MB) · [1,4,6,4,1]/16 · fsync enabled',
          caveat: 'Measures raw 24.9 MB image load, separable horizontal+vertical 5-tap integer Gaussian blur with border clamping, and fsynced write. Zero external image codecs.' },
       { id: 'video_transcode', label: 'AVI→MP4',         title: 'Video Transcode — AVI Demux, BT.601 RGB→YUV420p, MP4 Mux+fsync', metricKey: 'median_ms', fmt: fmtMs, checksum: RAW_DATA.video_transcode.checksum,
-         meta: '7 targets · 320×240, 30 frames RIFF AVI (~6.9 MB) → ISOBMFF MP4',
+         meta: '17 targets · 320×240, 30 frames RIFF AVI (~6.9 MB) → ISOBMFF MP4',
          caveat: 'Pure-language AVI chunk demux, BT.601 integer RGB24→YUV420p colorspace conversion, and ISOBMFF ftyp/mdat/moov MP4 muxing. Does not shell out to ffmpeg/libx264 so timings reflect host languages rather than C/asm codec libraries.' },
       { id: 'zip_compress',    label: '200MB ZIP',       title: 'Folder Compression — 200 MB Folder (10×20 MB) → Single .zip', metricKey: 'median_ms', fmt: fmtMs, checksum: RAW_DATA.zip_compress.checksum,
-         meta: '7 targets · 10×20 MB mixed-entropy files · DEFLATE level 6 · fsync enabled',
+         meta: '12 targets · 10×20 MB mixed-entropy files · DEFLATE level 6 · fsync enabled',
          caveat: 'Checksum is the sum of all 10 uncompressed entry CRC32 values. Go uses pure-Go archive/zip; C uses system zlib (-lz); Java, C#, Node.js, and Python use their built-in zip/zlib stdlibs.' },
       { id: 'byte_search',     label: '300MB Search',    title: 'Single-Byte Search — Scan 300 MB File for 0xFF', metricKey: 'median_ms', fmt: fmtMs, checksum: RAW_DATA.byte_search.checksum,
-         meta: '10 targets · 314,572,800 bytes · 1 MB chunks · target offset = 314,000,000',
+         meta: '17 targets · 314,572,800 bytes · 1 MB chunks · target offset = 314,000,000',
          caveat: 'Fast vectorized memchr/bytes.find/IndexByte/Buffer.indexOf implementations (C, C++, Swift, Node, Go, CPython 3.15) finish near ~51–61 ms, while naive scalar byte loops (Java, Rust iterator without memchr crate) take ~242–249 ms.' },
       { id: 'compile_time', label: 'Compile Time',    title: 'Compile Time — 500-Function Equal Code (Default Flags)', metricKey: 'median_ms', fmt: fmtMs, checksum: RAW_DATA.compile_time.checksum,
          meta: '16 compiled targets · 500 functions (~5K–7K LOC) · default compiler flags · 1 warmup + 3 clean builds',
